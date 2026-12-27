@@ -27,7 +27,7 @@ RUN if [ -n "$BUILDTAGS" ]; then \
     go mod tidy -e; \
     fi
 
-RUN GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -tags=${BUILDTAGS} -o /go/bin/riverboat .
+RUN GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -buildvcs=false -tags=${BUILDTAGS} -o /go/bin/riverboat .
 
 FROM cgr.dev/chainguard/bash:latest
 

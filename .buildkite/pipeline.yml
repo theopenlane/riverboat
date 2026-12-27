@@ -188,7 +188,7 @@ steps:
               build-args:
                 - NAME=${APP_NAME}
                 - BUILDTAGS=""
-              secret-file: 'id=id_ed25519,src=$HOME/.ssh/id_ed25519'
+              secret-file: 'id=id_ed25519,src=$BK_HOME/.ssh/id_ed25519'
       - label: ":docker: docker pr build with trust center"
         key: "docker-pr-build-tc"
         agents:
@@ -235,7 +235,7 @@ steps:
               build-args:
                 - NAME=${APP_NAME}
                 - BUILDTAGS=trustcenter
-              secret-file: 'id=id_ed25519,src=$HOME/.ssh/id_ed25519'
+              secret-file: 'id=id_ed25519,src=$BK_HOME/.ssh/id_ed25519'
       - label: ":docker: docker build and publish with tags"
         key: "docker-build"
         agents:
@@ -278,7 +278,7 @@ steps:
               platforms: linux/{{matrix.platform}}
               build-args:
                 - NAME=${APP_NAME}
-              secret-file: 'id=id_ed25519,src=$HOME/.ssh/id_ed25519'
+              secret-file: 'id=id_ed25519,src=$BK_HOME/.ssh/id_ed25519'
       - label: ":docker: docker build and publish with tags includes trust center"
         key: "docker-build-tc"
         agents:
@@ -323,7 +323,7 @@ steps:
               build-args:
                 - NAME=${APP_NAME}
                 - BUILDTAGS=trustcenter
-              secret-file: 'id=id_ed25519,src=$HOME/.ssh/id_ed25519'
+              secret-file: 'id=id_ed25519,src=$BK_HOME/.ssh/id_ed25519'
       - label: ":docker: docker build and publish"
         key: "docker-build-and-tag"
         agents:
@@ -357,7 +357,7 @@ steps:
               platforms: linux/{{matrix.platform}}
               build-args:
                 - NAME=${APP_NAME}
-              secret-file: 'id=id_ed25519,src=$HOME/.ssh/id_ed25519'
+              secret-file: 'id=id_ed25519,src=$BK_HOME/.ssh/id_ed25519'
       - label: ":docker: docker build and publish with trust center"
         key: "docker-build-and-tag-tc"
         agents:
@@ -393,4 +393,4 @@ steps:
               build-args:
                 - NAME=${APP_NAME}
                 - BUILDTAGS=trustcenter
-              secret-file: 'id=id_ed25519,src=$HOME/.ssh/id_ed25519'
+              secret-file: 'id=id_ed25519,src=$BK_HOME/.ssh/id_ed25519'
