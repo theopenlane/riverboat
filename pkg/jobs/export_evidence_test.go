@@ -30,8 +30,8 @@ func newTestEvidenceNode(id, name string, fileIDs []string, controlRefCodes []st
 	for _, fid := range fileIDs {
 		fileEdges = append(fileEdges, &graphclient.GetEvidences_Evidences_Edges_Node_Files_Edges{
 			Node: &graphclient.GetEvidences_Evidences_Edges_Node_Files_Edges_Node{
-				ID:           fid,
-				PresignedURL: new("PLACEHOLDER_URL"),
+				ID:          fid,
+				DownloadURL: new("PLACEHOLDER_URL"),
 			},
 		})
 	}
@@ -139,8 +139,8 @@ func TestExportEvidenceFiles_HappyPathFlat(t *testing.T) {
 	defer dlServer.Close()
 
 	ev1 := newTestEvidenceNode("ev1", "Quarterly Access Review", []string{"f1", "f2"}, []string{"SOC2::CC1.1"})
-	ev1.Files.Edges[0].Node.PresignedURL = new(dlServer.URL + "/file1")
-	ev1.Files.Edges[1].Node.PresignedURL = new(dlServer.URL + "/file2")
+	ev1.Files.Edges[0].Node.DownloadURL = new(dlServer.URL + "/file1")
+	ev1.Files.Edges[1].Node.DownloadURL = new(dlServer.URL + "/file2")
 
 	olMock := olmocks.NewMockGraphClient(t)
 
@@ -244,7 +244,7 @@ func TestExportEvidenceFiles_HappyPathFolder(t *testing.T) {
 	defer dlServer.Close()
 
 	ev1 := newTestEvidenceNode("ev1", "Quarterly Access Review", []string{"f1"}, []string{"SOC2::CC1.1"})
-	ev1.Files.Edges[0].Node.PresignedURL = new(dlServer.URL + "/file1")
+	ev1.Files.Edges[0].Node.DownloadURL = new(dlServer.URL + "/file1")
 
 	olMock := olmocks.NewMockGraphClient(t)
 
@@ -365,7 +365,7 @@ func TestExportEvidenceFiles_FolderWithUncategorized(t *testing.T) {
 	defer dlServer.Close()
 
 	ev1 := newTestEvidenceNode("ev1", "Orphan Evidence", []string{"f1"}, nil)
-	ev1.Files.Edges[0].Node.PresignedURL = new(dlServer.URL + "/file1")
+	ev1.Files.Edges[0].Node.DownloadURL = new(dlServer.URL + "/file1")
 
 	olMock := olmocks.NewMockGraphClient(t)
 
@@ -459,7 +459,7 @@ func TestExportEvidenceFiles_FolderMultipleControls(t *testing.T) {
 	defer dlServer.Close()
 
 	ev1 := newTestEvidenceNode("ev1", "Quarterly Access Review", []string{"f1"}, []string{"SOC2::CC1.1", "ISO27001::A.5.1"})
-	ev1.Files.Edges[0].Node.PresignedURL = new(dlServer.URL + "/file1")
+	ev1.Files.Edges[0].Node.DownloadURL = new(dlServer.URL + "/file1")
 
 	olMock := olmocks.NewMockGraphClient(t)
 
@@ -701,7 +701,7 @@ func TestExportEvidenceFiles_ErrorDownloadingFile(t *testing.T) {
 	defer dlServer.Close()
 
 	ev1 := newTestEvidenceNode("ev1", "Bad Evidence", []string{"f1"}, nil)
-	ev1.Files.Edges[0].Node.PresignedURL = new(dlServer.URL + "/file1")
+	ev1.Files.Edges[0].Node.DownloadURL = new(dlServer.URL + "/file1")
 
 	olMock := olmocks.NewMockGraphClient(t)
 
@@ -770,7 +770,7 @@ func TestExportEvidenceFiles_KeepFileOriginalName(t *testing.T) {
 	defer dlServer.Close()
 
 	ev1 := newTestEvidenceNode("ev1", "Quarterly Access Review", []string{"f1"}, nil)
-	ev1.Files.Edges[0].Node.PresignedURL = new(dlServer.URL + "/file1")
+	ev1.Files.Edges[0].Node.DownloadURL = new(dlServer.URL + "/file1")
 
 	olMock := olmocks.NewMockGraphClient(t)
 

@@ -290,7 +290,7 @@ func buildFileEntries(evidences []*graphclient.GetEvidences_Evidences_Edges_Node
 			}
 
 			fileID := file.Node.ID
-			presignedURL := lo.FromPtrOr(file.Node.PresignedURL, "")
+			presignedURL := lo.FromPtrOr(file.Node.DownloadURL, "")
 
 			detail, ok := fileDetails[fileID]
 			if !ok || detail == nil {
