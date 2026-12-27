@@ -38,25 +38,6 @@ func AddConditionalWorkers(workers *river.Workers, w Workers, insertOnlyClient *
 		return nil, err
 	}
 
-	if err := createPreviewDomainWorkers(w, insertOnlyClient, workers); err != nil {
-		return nil, err
-	}
-
-	if w.CreatePreviewDomainAcmeWorker.Config.Enabled {
-		if err := setAndValidateOpenlaneConfigDefaults(&w.CreatePreviewDomainAcmeWorker.Config.OpenlaneConfig, w.OpenlaneConfig); err != nil {
-			log.Error().Err(err).Msg("failed to set and validate openlane config defaults for preview domain acme worker")
-			return nil, err
-		}
-
-		w.CreatePreviewDomainAcmeWorker.WithRiverClient(insertOnlyClient)
-
-		if err := river.AddWorkerSafely(workers, &w.CreatePreviewDomainAcmeWorker); err != nil {
-			return nil, err
-		}
-
-		log.Info().Msg("worker enabled: create preview domain")
-	}
-
 	// add more workers here
 
 	return workers, nil
@@ -150,51 +131,6 @@ func createPirschDomainWorkers(w Workers, insertOnlyClient *riverqueue.Client, w
 		}
 
 		log.Info().Msg("worker enabled: update pirsch domain")
-	}
-
-	return nil
-}
-
-func createPreviewDomainWorkers(w Workers, insertOnlyClient *riverqueue.Client, workers *river.Workers) error {
-	if w.CreatePreviewDomainWorker.Config.Enabled {
-		if err := setAndValidateOpenlaneConfigDefaults(&w.CreatePreviewDomainWorker.Config.OpenlaneConfig, w.OpenlaneConfig); err != nil {
-			log.Error().Err(err).Msg("failed to set and validate openlane config defaults for create preview domain worker")
-			return err
-		}
-
-		w.CreatePreviewDomainWorker.WithRiverClient(insertOnlyClient)
-
-		if err := river.AddWorkerSafely(workers, &w.CreatePreviewDomainWorker); err != nil {
-			return err
-		}
-
-		log.Info().Str("worker", "create preview domain").Msg("worker enabled: create preview domain")
-	}
-
-	if w.DeletePreviewDomainWorker.Config.Enabled {
-		if err := setAndValidateOpenlaneConfigDefaults(&w.DeletePreviewDomainWorker.Config.OpenlaneConfig, w.OpenlaneConfig); err != nil {
-			log.Error().Err(err).Msg("failed to set and validate openlane config defaults for delete preview domain worker")
-			return err
-		}
-
-		if err := river.AddWorkerSafely(workers, &w.DeletePreviewDomainWorker); err != nil {
-			return err
-		}
-
-		log.Info().Msg("worker enabled: delete preview domain")
-	}
-
-	if w.ValidatePreviewDomainWorker.Config.Enabled {
-		if err := setAndValidateOpenlaneConfigDefaults(&w.ValidatePreviewDomainWorker.Config.OpenlaneConfig, w.OpenlaneConfig); err != nil {
-			log.Error().Err(err).Msg("failed to set and validate openlane config defaults for validate preview domain worker")
-			return err
-		}
-
-		if err := river.AddWorkerSafely(workers, &w.ValidatePreviewDomainWorker); err != nil {
-			return err
-		}
-
-		log.Info().Msg("worker enabled: validate preview domain")
 	}
 
 	return nil

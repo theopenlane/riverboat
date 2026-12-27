@@ -39,16 +39,5 @@ type Workers struct {
 	// UpdatePirschDomainWorker configuration for updating Pirsch domains
 	UpdatePirschDomainWorker corejobs.UpdatePirschDomainWorker `koanf:"updatepirschdomainworker" json:"updatepirschdomainworker"`
 
-	// PreviewDomainWorkers configuration for preview domain workers
-	// CreatePreviewDomainWorker configuration for creating preview domains
-	CreatePreviewDomainWorker corejobs.CreatePreviewDomainWorker `koanf:"createpreviewdomainworker" json:"createpreviewdomainworker"`
-	// DeletePreviewDomainWorker configuration for deleting preview domains
-	DeletePreviewDomainWorker corejobs.DeletePreviewDomainWorker `koanf:"deletepreviewdomainworker" json:"deletepreviewdomainworker"`
-	// ValidatePreviewDomainWorker configuration for validating preview domains
-	ValidatePreviewDomainWorker corejobs.ValidatePreviewDomainWorker `koanf:"validatepreviewdomainworker" json:"validatepreviewdomainworker"`
-
-	// CreatePreviewDomainAcmeWorker for storing the acme content from cloudflare so we can serve it when request
-	CreatePreviewDomainAcmeWorker corejobs.CreatePreviewDomainAcmeWorker `koanf:"createpreviewdomainacmeworker" json:"createpreviewdomainacmeworker"`
-
 	// add more trust center specific workers here
 }

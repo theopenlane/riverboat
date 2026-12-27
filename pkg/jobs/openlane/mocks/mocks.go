@@ -49,6 +49,178 @@ func (_m *MockGraphClient) EXPECT() *MockGraphClient_Expecter {
 	return &MockGraphClient_Expecter{mock: &_m.Mock}
 }
 
+// AddUserToProgramWithRole provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) AddUserToProgramWithRole(ctx context.Context, input graphclient.CreateProgramMembershipInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.AddUserToProgramWithRole, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, input, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, input)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for AddUserToProgramWithRole")
+	}
+
+	var r0 *graphclient.AddUserToProgramWithRole
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphclient.CreateProgramMembershipInput, ...clientv2.RequestInterceptor) (*graphclient.AddUserToProgramWithRole, error)); ok {
+		return returnFunc(ctx, input, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphclient.CreateProgramMembershipInput, ...clientv2.RequestInterceptor) *graphclient.AddUserToProgramWithRole); ok {
+		r0 = returnFunc(ctx, input, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.AddUserToProgramWithRole)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, graphclient.CreateProgramMembershipInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, input, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_AddUserToProgramWithRole_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'AddUserToProgramWithRole'
+type MockGraphClient_AddUserToProgramWithRole_Call struct {
+	*mock.Call
+}
+
+// AddUserToProgramWithRole is a helper method to define mock.On call
+//   - ctx context.Context
+//   - input graphclient.CreateProgramMembershipInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) AddUserToProgramWithRole(ctx any, input any, interceptors ...any) *MockGraphClient_AddUserToProgramWithRole_Call {
+	return &MockGraphClient_AddUserToProgramWithRole_Call{Call: _e.mock.On("AddUserToProgramWithRole",
+		append([]any{ctx, input}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_AddUserToProgramWithRole_Call) Run(run func(ctx context.Context, input graphclient.CreateProgramMembershipInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_AddUserToProgramWithRole_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 graphclient.CreateProgramMembershipInput
+		if args[1] != nil {
+			arg1 = args[1].(graphclient.CreateProgramMembershipInput)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_AddUserToProgramWithRole_Call) Return(addUserToProgramWithRole *graphclient.AddUserToProgramWithRole, err error) *MockGraphClient_AddUserToProgramWithRole_Call {
+	_c.Call.Return(addUserToProgramWithRole, err)
+	return _c
+}
+
+func (_c *MockGraphClient_AddUserToProgramWithRole_Call) RunAndReturn(run func(ctx context.Context, input graphclient.CreateProgramMembershipInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.AddUserToProgramWithRole, error)) *MockGraphClient_AddUserToProgramWithRole_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// AdoptEntity provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) AdoptEntity(ctx context.Context, catalogID string, input *graphclient.CreateEntityInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.AdoptEntity, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, catalogID, input, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, catalogID, input)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for AdoptEntity")
+	}
+
+	var r0 *graphclient.AdoptEntity
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, *graphclient.CreateEntityInput, ...clientv2.RequestInterceptor) (*graphclient.AdoptEntity, error)); ok {
+		return returnFunc(ctx, catalogID, input, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, *graphclient.CreateEntityInput, ...clientv2.RequestInterceptor) *graphclient.AdoptEntity); ok {
+		r0 = returnFunc(ctx, catalogID, input, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.AdoptEntity)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string, *graphclient.CreateEntityInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, catalogID, input, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_AdoptEntity_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'AdoptEntity'
+type MockGraphClient_AdoptEntity_Call struct {
+	*mock.Call
+}
+
+// AdoptEntity is a helper method to define mock.On call
+//   - ctx context.Context
+//   - catalogID string
+//   - input *graphclient.CreateEntityInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) AdoptEntity(ctx any, catalogID any, input any, interceptors ...any) *MockGraphClient_AdoptEntity_Call {
+	return &MockGraphClient_AdoptEntity_Call{Call: _e.mock.On("AdoptEntity",
+		append([]any{ctx, catalogID, input}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_AdoptEntity_Call) Run(run func(ctx context.Context, catalogID string, input *graphclient.CreateEntityInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_AdoptEntity_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 *graphclient.CreateEntityInput
+		if args[2] != nil {
+			arg2 = args[2].(*graphclient.CreateEntityInput)
+		}
+		var arg3 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 3 {
+			variadicArgs = args[3].([]clientv2.RequestInterceptor)
+		}
+		arg3 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_AdoptEntity_Call) Return(adoptEntity *graphclient.AdoptEntity, err error) *MockGraphClient_AdoptEntity_Call {
+	_c.Call.Return(adoptEntity, err)
+	return _c
+}
+
+func (_c *MockGraphClient_AdoptEntity_Call) RunAndReturn(run func(ctx context.Context, catalogID string, input *graphclient.CreateEntityInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.AdoptEntity, error)) *MockGraphClient_AdoptEntity_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // ApproveWorkflowAssignment provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) ApproveWorkflowAssignment(ctx context.Context, id string, interceptors ...clientv2.RequestInterceptor) (*graphclient.ApproveWorkflowAssignment, error) {
 	var tmpRet mock.Arguments
@@ -630,89 +802,6 @@ func (_c *MockGraphClient_CreateAsset_Call) RunAndReturn(run func(ctx context.Co
 	return _c
 }
 
-// CreateBulkAPIToken provides a mock function for the type MockGraphClient
-func (_mock *MockGraphClient) CreateBulkAPIToken(ctx context.Context, input []*graphclient.CreateAPITokenInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkAPIToken, error) {
-	var tmpRet mock.Arguments
-	if len(interceptors) > 0 {
-		tmpRet = _mock.Called(ctx, input, interceptors)
-	} else {
-		tmpRet = _mock.Called(ctx, input)
-	}
-	ret := tmpRet
-
-	if len(ret) == 0 {
-		panic("no return value specified for CreateBulkAPIToken")
-	}
-
-	var r0 *graphclient.CreateBulkAPIToken
-	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context, []*graphclient.CreateAPITokenInput, ...clientv2.RequestInterceptor) (*graphclient.CreateBulkAPIToken, error)); ok {
-		return returnFunc(ctx, input, interceptors...)
-	}
-	if returnFunc, ok := ret.Get(0).(func(context.Context, []*graphclient.CreateAPITokenInput, ...clientv2.RequestInterceptor) *graphclient.CreateBulkAPIToken); ok {
-		r0 = returnFunc(ctx, input, interceptors...)
-	} else {
-		if ret.Get(0) != nil {
-			r0 = ret.Get(0).(*graphclient.CreateBulkAPIToken)
-		}
-	}
-	if returnFunc, ok := ret.Get(1).(func(context.Context, []*graphclient.CreateAPITokenInput, ...clientv2.RequestInterceptor) error); ok {
-		r1 = returnFunc(ctx, input, interceptors...)
-	} else {
-		r1 = ret.Error(1)
-	}
-	return r0, r1
-}
-
-// MockGraphClient_CreateBulkAPIToken_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CreateBulkAPIToken'
-type MockGraphClient_CreateBulkAPIToken_Call struct {
-	*mock.Call
-}
-
-// CreateBulkAPIToken is a helper method to define mock.On call
-//   - ctx context.Context
-//   - input []*graphclient.CreateAPITokenInput
-//   - interceptors ...clientv2.RequestInterceptor
-func (_e *MockGraphClient_Expecter) CreateBulkAPIToken(ctx any, input any, interceptors ...any) *MockGraphClient_CreateBulkAPIToken_Call {
-	return &MockGraphClient_CreateBulkAPIToken_Call{Call: _e.mock.On("CreateBulkAPIToken",
-		append([]any{ctx, input}, interceptors...)...)}
-}
-
-func (_c *MockGraphClient_CreateBulkAPIToken_Call) Run(run func(ctx context.Context, input []*graphclient.CreateAPITokenInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_CreateBulkAPIToken_Call {
-	_c.Call.Run(func(args mock.Arguments) {
-		var arg0 context.Context
-		if args[0] != nil {
-			arg0 = args[0].(context.Context)
-		}
-		var arg1 []*graphclient.CreateAPITokenInput
-		if args[1] != nil {
-			arg1 = args[1].([]*graphclient.CreateAPITokenInput)
-		}
-		var arg2 []clientv2.RequestInterceptor
-		var variadicArgs []clientv2.RequestInterceptor
-		if len(args) > 2 {
-			variadicArgs = args[2].([]clientv2.RequestInterceptor)
-		}
-		arg2 = variadicArgs
-		run(
-			arg0,
-			arg1,
-			arg2...,
-		)
-	})
-	return _c
-}
-
-func (_c *MockGraphClient_CreateBulkAPIToken_Call) Return(createBulkAPIToken *graphclient.CreateBulkAPIToken, err error) *MockGraphClient_CreateBulkAPIToken_Call {
-	_c.Call.Return(createBulkAPIToken, err)
-	return _c
-}
-
-func (_c *MockGraphClient_CreateBulkAPIToken_Call) RunAndReturn(run func(ctx context.Context, input []*graphclient.CreateAPITokenInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkAPIToken, error)) *MockGraphClient_CreateBulkAPIToken_Call {
-	_c.Call.Return(run)
-	return _c
-}
-
 // CreateBulkActionPlan provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) CreateBulkActionPlan(ctx context.Context, input []*graphclient.CreateActionPlanInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkActionPlan, error) {
 	var tmpRet mock.Arguments
@@ -875,89 +964,6 @@ func (_c *MockGraphClient_CreateBulkAsset_Call) Return(createBulkAsset *graphcli
 }
 
 func (_c *MockGraphClient_CreateBulkAsset_Call) RunAndReturn(run func(ctx context.Context, input []*graphclient.CreateAssetInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkAsset, error)) *MockGraphClient_CreateBulkAsset_Call {
-	_c.Call.Return(run)
-	return _c
-}
-
-// CreateBulkCSVAPIToken provides a mock function for the type MockGraphClient
-func (_mock *MockGraphClient) CreateBulkCSVAPIToken(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVAPIToken, error) {
-	var tmpRet mock.Arguments
-	if len(interceptors) > 0 {
-		tmpRet = _mock.Called(ctx, input, interceptors)
-	} else {
-		tmpRet = _mock.Called(ctx, input)
-	}
-	ret := tmpRet
-
-	if len(ret) == 0 {
-		panic("no return value specified for CreateBulkCSVAPIToken")
-	}
-
-	var r0 *graphclient.CreateBulkCSVAPIToken
-	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVAPIToken, error)); ok {
-		return returnFunc(ctx, input, interceptors...)
-	}
-	if returnFunc, ok := ret.Get(0).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) *graphclient.CreateBulkCSVAPIToken); ok {
-		r0 = returnFunc(ctx, input, interceptors...)
-	} else {
-		if ret.Get(0) != nil {
-			r0 = ret.Get(0).(*graphclient.CreateBulkCSVAPIToken)
-		}
-	}
-	if returnFunc, ok := ret.Get(1).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) error); ok {
-		r1 = returnFunc(ctx, input, interceptors...)
-	} else {
-		r1 = ret.Error(1)
-	}
-	return r0, r1
-}
-
-// MockGraphClient_CreateBulkCSVAPIToken_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CreateBulkCSVAPIToken'
-type MockGraphClient_CreateBulkCSVAPIToken_Call struct {
-	*mock.Call
-}
-
-// CreateBulkCSVAPIToken is a helper method to define mock.On call
-//   - ctx context.Context
-//   - input graphql.Upload
-//   - interceptors ...clientv2.RequestInterceptor
-func (_e *MockGraphClient_Expecter) CreateBulkCSVAPIToken(ctx any, input any, interceptors ...any) *MockGraphClient_CreateBulkCSVAPIToken_Call {
-	return &MockGraphClient_CreateBulkCSVAPIToken_Call{Call: _e.mock.On("CreateBulkCSVAPIToken",
-		append([]any{ctx, input}, interceptors...)...)}
-}
-
-func (_c *MockGraphClient_CreateBulkCSVAPIToken_Call) Run(run func(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_CreateBulkCSVAPIToken_Call {
-	_c.Call.Run(func(args mock.Arguments) {
-		var arg0 context.Context
-		if args[0] != nil {
-			arg0 = args[0].(context.Context)
-		}
-		var arg1 graphql.Upload
-		if args[1] != nil {
-			arg1 = args[1].(graphql.Upload)
-		}
-		var arg2 []clientv2.RequestInterceptor
-		var variadicArgs []clientv2.RequestInterceptor
-		if len(args) > 2 {
-			variadicArgs = args[2].([]clientv2.RequestInterceptor)
-		}
-		arg2 = variadicArgs
-		run(
-			arg0,
-			arg1,
-			arg2...,
-		)
-	})
-	return _c
-}
-
-func (_c *MockGraphClient_CreateBulkCSVAPIToken_Call) Return(createBulkCSVAPIToken *graphclient.CreateBulkCSVAPIToken, err error) *MockGraphClient_CreateBulkCSVAPIToken_Call {
-	_c.Call.Return(createBulkCSVAPIToken, err)
-	return _c
-}
-
-func (_c *MockGraphClient_CreateBulkCSVAPIToken_Call) RunAndReturn(run func(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVAPIToken, error)) *MockGraphClient_CreateBulkCSVAPIToken_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -1871,89 +1877,6 @@ func (_c *MockGraphClient_CreateBulkCSVCustomTypeEnum_Call) Return(createBulkCSV
 }
 
 func (_c *MockGraphClient_CreateBulkCSVCustomTypeEnum_Call) RunAndReturn(run func(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVCustomTypeEnum, error)) *MockGraphClient_CreateBulkCSVCustomTypeEnum_Call {
-	_c.Call.Return(run)
-	return _c
-}
-
-// CreateBulkCSVDNSVerification provides a mock function for the type MockGraphClient
-func (_mock *MockGraphClient) CreateBulkCSVDNSVerification(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVDNSVerification, error) {
-	var tmpRet mock.Arguments
-	if len(interceptors) > 0 {
-		tmpRet = _mock.Called(ctx, input, interceptors)
-	} else {
-		tmpRet = _mock.Called(ctx, input)
-	}
-	ret := tmpRet
-
-	if len(ret) == 0 {
-		panic("no return value specified for CreateBulkCSVDNSVerification")
-	}
-
-	var r0 *graphclient.CreateBulkCSVDNSVerification
-	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVDNSVerification, error)); ok {
-		return returnFunc(ctx, input, interceptors...)
-	}
-	if returnFunc, ok := ret.Get(0).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) *graphclient.CreateBulkCSVDNSVerification); ok {
-		r0 = returnFunc(ctx, input, interceptors...)
-	} else {
-		if ret.Get(0) != nil {
-			r0 = ret.Get(0).(*graphclient.CreateBulkCSVDNSVerification)
-		}
-	}
-	if returnFunc, ok := ret.Get(1).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) error); ok {
-		r1 = returnFunc(ctx, input, interceptors...)
-	} else {
-		r1 = ret.Error(1)
-	}
-	return r0, r1
-}
-
-// MockGraphClient_CreateBulkCSVDNSVerification_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CreateBulkCSVDNSVerification'
-type MockGraphClient_CreateBulkCSVDNSVerification_Call struct {
-	*mock.Call
-}
-
-// CreateBulkCSVDNSVerification is a helper method to define mock.On call
-//   - ctx context.Context
-//   - input graphql.Upload
-//   - interceptors ...clientv2.RequestInterceptor
-func (_e *MockGraphClient_Expecter) CreateBulkCSVDNSVerification(ctx any, input any, interceptors ...any) *MockGraphClient_CreateBulkCSVDNSVerification_Call {
-	return &MockGraphClient_CreateBulkCSVDNSVerification_Call{Call: _e.mock.On("CreateBulkCSVDNSVerification",
-		append([]any{ctx, input}, interceptors...)...)}
-}
-
-func (_c *MockGraphClient_CreateBulkCSVDNSVerification_Call) Run(run func(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_CreateBulkCSVDNSVerification_Call {
-	_c.Call.Run(func(args mock.Arguments) {
-		var arg0 context.Context
-		if args[0] != nil {
-			arg0 = args[0].(context.Context)
-		}
-		var arg1 graphql.Upload
-		if args[1] != nil {
-			arg1 = args[1].(graphql.Upload)
-		}
-		var arg2 []clientv2.RequestInterceptor
-		var variadicArgs []clientv2.RequestInterceptor
-		if len(args) > 2 {
-			variadicArgs = args[2].([]clientv2.RequestInterceptor)
-		}
-		arg2 = variadicArgs
-		run(
-			arg0,
-			arg1,
-			arg2...,
-		)
-	})
-	return _c
-}
-
-func (_c *MockGraphClient_CreateBulkCSVDNSVerification_Call) Return(createBulkCSVDNSVerification *graphclient.CreateBulkCSVDNSVerification, err error) *MockGraphClient_CreateBulkCSVDNSVerification_Call {
-	_c.Call.Return(createBulkCSVDNSVerification, err)
-	return _c
-}
-
-func (_c *MockGraphClient_CreateBulkCSVDNSVerification_Call) RunAndReturn(run func(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVDNSVerification, error)) *MockGraphClient_CreateBulkCSVDNSVerification_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -3120,89 +3043,6 @@ func (_c *MockGraphClient_CreateBulkCSVGroupSetting_Call) RunAndReturn(run func(
 	return _c
 }
 
-// CreateBulkCSVHush provides a mock function for the type MockGraphClient
-func (_mock *MockGraphClient) CreateBulkCSVHush(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVHush, error) {
-	var tmpRet mock.Arguments
-	if len(interceptors) > 0 {
-		tmpRet = _mock.Called(ctx, input, interceptors)
-	} else {
-		tmpRet = _mock.Called(ctx, input)
-	}
-	ret := tmpRet
-
-	if len(ret) == 0 {
-		panic("no return value specified for CreateBulkCSVHush")
-	}
-
-	var r0 *graphclient.CreateBulkCSVHush
-	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVHush, error)); ok {
-		return returnFunc(ctx, input, interceptors...)
-	}
-	if returnFunc, ok := ret.Get(0).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) *graphclient.CreateBulkCSVHush); ok {
-		r0 = returnFunc(ctx, input, interceptors...)
-	} else {
-		if ret.Get(0) != nil {
-			r0 = ret.Get(0).(*graphclient.CreateBulkCSVHush)
-		}
-	}
-	if returnFunc, ok := ret.Get(1).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) error); ok {
-		r1 = returnFunc(ctx, input, interceptors...)
-	} else {
-		r1 = ret.Error(1)
-	}
-	return r0, r1
-}
-
-// MockGraphClient_CreateBulkCSVHush_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CreateBulkCSVHush'
-type MockGraphClient_CreateBulkCSVHush_Call struct {
-	*mock.Call
-}
-
-// CreateBulkCSVHush is a helper method to define mock.On call
-//   - ctx context.Context
-//   - input graphql.Upload
-//   - interceptors ...clientv2.RequestInterceptor
-func (_e *MockGraphClient_Expecter) CreateBulkCSVHush(ctx any, input any, interceptors ...any) *MockGraphClient_CreateBulkCSVHush_Call {
-	return &MockGraphClient_CreateBulkCSVHush_Call{Call: _e.mock.On("CreateBulkCSVHush",
-		append([]any{ctx, input}, interceptors...)...)}
-}
-
-func (_c *MockGraphClient_CreateBulkCSVHush_Call) Run(run func(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_CreateBulkCSVHush_Call {
-	_c.Call.Run(func(args mock.Arguments) {
-		var arg0 context.Context
-		if args[0] != nil {
-			arg0 = args[0].(context.Context)
-		}
-		var arg1 graphql.Upload
-		if args[1] != nil {
-			arg1 = args[1].(graphql.Upload)
-		}
-		var arg2 []clientv2.RequestInterceptor
-		var variadicArgs []clientv2.RequestInterceptor
-		if len(args) > 2 {
-			variadicArgs = args[2].([]clientv2.RequestInterceptor)
-		}
-		arg2 = variadicArgs
-		run(
-			arg0,
-			arg1,
-			arg2...,
-		)
-	})
-	return _c
-}
-
-func (_c *MockGraphClient_CreateBulkCSVHush_Call) Return(createBulkCSVHush *graphclient.CreateBulkCSVHush, err error) *MockGraphClient_CreateBulkCSVHush_Call {
-	_c.Call.Return(createBulkCSVHush, err)
-	return _c
-}
-
-func (_c *MockGraphClient_CreateBulkCSVHush_Call) RunAndReturn(run func(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVHush, error)) *MockGraphClient_CreateBulkCSVHush_Call {
-	_c.Call.Return(run)
-	return _c
-}
-
 // CreateBulkCSVIdentityHolder provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) CreateBulkCSVIdentityHolder(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVIdentityHolder, error) {
 	var tmpRet mock.Arguments
@@ -3448,89 +3288,6 @@ func (_c *MockGraphClient_CreateBulkCSVInvite_Call) Return(createBulkCSVInvite *
 }
 
 func (_c *MockGraphClient_CreateBulkCSVInvite_Call) RunAndReturn(run func(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVInvite, error)) *MockGraphClient_CreateBulkCSVInvite_Call {
-	_c.Call.Return(run)
-	return _c
-}
-
-// CreateBulkCSVMappableDomain provides a mock function for the type MockGraphClient
-func (_mock *MockGraphClient) CreateBulkCSVMappableDomain(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVMappableDomain, error) {
-	var tmpRet mock.Arguments
-	if len(interceptors) > 0 {
-		tmpRet = _mock.Called(ctx, input, interceptors)
-	} else {
-		tmpRet = _mock.Called(ctx, input)
-	}
-	ret := tmpRet
-
-	if len(ret) == 0 {
-		panic("no return value specified for CreateBulkCSVMappableDomain")
-	}
-
-	var r0 *graphclient.CreateBulkCSVMappableDomain
-	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVMappableDomain, error)); ok {
-		return returnFunc(ctx, input, interceptors...)
-	}
-	if returnFunc, ok := ret.Get(0).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) *graphclient.CreateBulkCSVMappableDomain); ok {
-		r0 = returnFunc(ctx, input, interceptors...)
-	} else {
-		if ret.Get(0) != nil {
-			r0 = ret.Get(0).(*graphclient.CreateBulkCSVMappableDomain)
-		}
-	}
-	if returnFunc, ok := ret.Get(1).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) error); ok {
-		r1 = returnFunc(ctx, input, interceptors...)
-	} else {
-		r1 = ret.Error(1)
-	}
-	return r0, r1
-}
-
-// MockGraphClient_CreateBulkCSVMappableDomain_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CreateBulkCSVMappableDomain'
-type MockGraphClient_CreateBulkCSVMappableDomain_Call struct {
-	*mock.Call
-}
-
-// CreateBulkCSVMappableDomain is a helper method to define mock.On call
-//   - ctx context.Context
-//   - input graphql.Upload
-//   - interceptors ...clientv2.RequestInterceptor
-func (_e *MockGraphClient_Expecter) CreateBulkCSVMappableDomain(ctx any, input any, interceptors ...any) *MockGraphClient_CreateBulkCSVMappableDomain_Call {
-	return &MockGraphClient_CreateBulkCSVMappableDomain_Call{Call: _e.mock.On("CreateBulkCSVMappableDomain",
-		append([]any{ctx, input}, interceptors...)...)}
-}
-
-func (_c *MockGraphClient_CreateBulkCSVMappableDomain_Call) Run(run func(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_CreateBulkCSVMappableDomain_Call {
-	_c.Call.Run(func(args mock.Arguments) {
-		var arg0 context.Context
-		if args[0] != nil {
-			arg0 = args[0].(context.Context)
-		}
-		var arg1 graphql.Upload
-		if args[1] != nil {
-			arg1 = args[1].(graphql.Upload)
-		}
-		var arg2 []clientv2.RequestInterceptor
-		var variadicArgs []clientv2.RequestInterceptor
-		if len(args) > 2 {
-			variadicArgs = args[2].([]clientv2.RequestInterceptor)
-		}
-		arg2 = variadicArgs
-		run(
-			arg0,
-			arg1,
-			arg2...,
-		)
-	})
-	return _c
-}
-
-func (_c *MockGraphClient_CreateBulkCSVMappableDomain_Call) Return(createBulkCSVMappableDomain *graphclient.CreateBulkCSVMappableDomain, err error) *MockGraphClient_CreateBulkCSVMappableDomain_Call {
-	_c.Call.Return(createBulkCSVMappableDomain, err)
-	return _c
-}
-
-func (_c *MockGraphClient_CreateBulkCSVMappableDomain_Call) RunAndReturn(run func(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVMappableDomain, error)) *MockGraphClient_CreateBulkCSVMappableDomain_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -3950,89 +3707,6 @@ func (_c *MockGraphClient_CreateBulkCSVOrgMembership_Call) RunAndReturn(run func
 	return _c
 }
 
-// CreateBulkCSVOrganizationSetting provides a mock function for the type MockGraphClient
-func (_mock *MockGraphClient) CreateBulkCSVOrganizationSetting(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVOrganizationSetting, error) {
-	var tmpRet mock.Arguments
-	if len(interceptors) > 0 {
-		tmpRet = _mock.Called(ctx, input, interceptors)
-	} else {
-		tmpRet = _mock.Called(ctx, input)
-	}
-	ret := tmpRet
-
-	if len(ret) == 0 {
-		panic("no return value specified for CreateBulkCSVOrganizationSetting")
-	}
-
-	var r0 *graphclient.CreateBulkCSVOrganizationSetting
-	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVOrganizationSetting, error)); ok {
-		return returnFunc(ctx, input, interceptors...)
-	}
-	if returnFunc, ok := ret.Get(0).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) *graphclient.CreateBulkCSVOrganizationSetting); ok {
-		r0 = returnFunc(ctx, input, interceptors...)
-	} else {
-		if ret.Get(0) != nil {
-			r0 = ret.Get(0).(*graphclient.CreateBulkCSVOrganizationSetting)
-		}
-	}
-	if returnFunc, ok := ret.Get(1).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) error); ok {
-		r1 = returnFunc(ctx, input, interceptors...)
-	} else {
-		r1 = ret.Error(1)
-	}
-	return r0, r1
-}
-
-// MockGraphClient_CreateBulkCSVOrganizationSetting_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CreateBulkCSVOrganizationSetting'
-type MockGraphClient_CreateBulkCSVOrganizationSetting_Call struct {
-	*mock.Call
-}
-
-// CreateBulkCSVOrganizationSetting is a helper method to define mock.On call
-//   - ctx context.Context
-//   - input graphql.Upload
-//   - interceptors ...clientv2.RequestInterceptor
-func (_e *MockGraphClient_Expecter) CreateBulkCSVOrganizationSetting(ctx any, input any, interceptors ...any) *MockGraphClient_CreateBulkCSVOrganizationSetting_Call {
-	return &MockGraphClient_CreateBulkCSVOrganizationSetting_Call{Call: _e.mock.On("CreateBulkCSVOrganizationSetting",
-		append([]any{ctx, input}, interceptors...)...)}
-}
-
-func (_c *MockGraphClient_CreateBulkCSVOrganizationSetting_Call) Run(run func(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_CreateBulkCSVOrganizationSetting_Call {
-	_c.Call.Run(func(args mock.Arguments) {
-		var arg0 context.Context
-		if args[0] != nil {
-			arg0 = args[0].(context.Context)
-		}
-		var arg1 graphql.Upload
-		if args[1] != nil {
-			arg1 = args[1].(graphql.Upload)
-		}
-		var arg2 []clientv2.RequestInterceptor
-		var variadicArgs []clientv2.RequestInterceptor
-		if len(args) > 2 {
-			variadicArgs = args[2].([]clientv2.RequestInterceptor)
-		}
-		arg2 = variadicArgs
-		run(
-			arg0,
-			arg1,
-			arg2...,
-		)
-	})
-	return _c
-}
-
-func (_c *MockGraphClient_CreateBulkCSVOrganizationSetting_Call) Return(createBulkCSVOrganizationSetting *graphclient.CreateBulkCSVOrganizationSetting, err error) *MockGraphClient_CreateBulkCSVOrganizationSetting_Call {
-	_c.Call.Return(createBulkCSVOrganizationSetting, err)
-	return _c
-}
-
-func (_c *MockGraphClient_CreateBulkCSVOrganizationSetting_Call) RunAndReturn(run func(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVOrganizationSetting, error)) *MockGraphClient_CreateBulkCSVOrganizationSetting_Call {
-	_c.Call.Return(run)
-	return _c
-}
-
 // CreateBulkCSVPlatform provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) CreateBulkCSVPlatform(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVPlatform, error) {
 	var tmpRet mock.Arguments
@@ -4278,6 +3952,89 @@ func (_c *MockGraphClient_CreateBulkCSVProgram_Call) Return(createBulkCSVProgram
 }
 
 func (_c *MockGraphClient_CreateBulkCSVProgram_Call) RunAndReturn(run func(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVProgram, error)) *MockGraphClient_CreateBulkCSVProgram_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// CreateBulkCSVProgramMembers provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) CreateBulkCSVProgramMembers(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVProgramMembers, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, input, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, input)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for CreateBulkCSVProgramMembers")
+	}
+
+	var r0 *graphclient.CreateBulkCSVProgramMembers
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVProgramMembers, error)); ok {
+		return returnFunc(ctx, input, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) *graphclient.CreateBulkCSVProgramMembers); ok {
+		r0 = returnFunc(ctx, input, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.CreateBulkCSVProgramMembers)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, input, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_CreateBulkCSVProgramMembers_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CreateBulkCSVProgramMembers'
+type MockGraphClient_CreateBulkCSVProgramMembers_Call struct {
+	*mock.Call
+}
+
+// CreateBulkCSVProgramMembers is a helper method to define mock.On call
+//   - ctx context.Context
+//   - input graphql.Upload
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) CreateBulkCSVProgramMembers(ctx any, input any, interceptors ...any) *MockGraphClient_CreateBulkCSVProgramMembers_Call {
+	return &MockGraphClient_CreateBulkCSVProgramMembers_Call{Call: _e.mock.On("CreateBulkCSVProgramMembers",
+		append([]any{ctx, input}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_CreateBulkCSVProgramMembers_Call) Run(run func(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_CreateBulkCSVProgramMembers_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 graphql.Upload
+		if args[1] != nil {
+			arg1 = args[1].(graphql.Upload)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_CreateBulkCSVProgramMembers_Call) Return(createBulkCSVProgramMembers *graphclient.CreateBulkCSVProgramMembers, err error) *MockGraphClient_CreateBulkCSVProgramMembers_Call {
+	_c.Call.Return(createBulkCSVProgramMembers, err)
+	return _c
+}
+
+func (_c *MockGraphClient_CreateBulkCSVProgramMembers_Call) RunAndReturn(run func(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVProgramMembers, error)) *MockGraphClient_CreateBulkCSVProgramMembers_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -4610,6 +4367,89 @@ func (_c *MockGraphClient_CreateBulkCSVRisk_Call) Return(createBulkCSVRisk *grap
 }
 
 func (_c *MockGraphClient_CreateBulkCSVRisk_Call) RunAndReturn(run func(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVRisk, error)) *MockGraphClient_CreateBulkCSVRisk_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// CreateBulkCSVSLADefinition provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) CreateBulkCSVSLADefinition(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVSLADefinition, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, input, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, input)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for CreateBulkCSVSLADefinition")
+	}
+
+	var r0 *graphclient.CreateBulkCSVSLADefinition
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVSLADefinition, error)); ok {
+		return returnFunc(ctx, input, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) *graphclient.CreateBulkCSVSLADefinition); ok {
+		r0 = returnFunc(ctx, input, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.CreateBulkCSVSLADefinition)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, input, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_CreateBulkCSVSLADefinition_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CreateBulkCSVSLADefinition'
+type MockGraphClient_CreateBulkCSVSLADefinition_Call struct {
+	*mock.Call
+}
+
+// CreateBulkCSVSLADefinition is a helper method to define mock.On call
+//   - ctx context.Context
+//   - input graphql.Upload
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) CreateBulkCSVSLADefinition(ctx any, input any, interceptors ...any) *MockGraphClient_CreateBulkCSVSLADefinition_Call {
+	return &MockGraphClient_CreateBulkCSVSLADefinition_Call{Call: _e.mock.On("CreateBulkCSVSLADefinition",
+		append([]any{ctx, input}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_CreateBulkCSVSLADefinition_Call) Run(run func(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_CreateBulkCSVSLADefinition_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 graphql.Upload
+		if args[1] != nil {
+			arg1 = args[1].(graphql.Upload)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_CreateBulkCSVSLADefinition_Call) Return(createBulkCSVSLADefinition *graphclient.CreateBulkCSVSLADefinition, err error) *MockGraphClient_CreateBulkCSVSLADefinition_Call {
+	_c.Call.Return(createBulkCSVSLADefinition, err)
+	return _c
+}
+
+func (_c *MockGraphClient_CreateBulkCSVSLADefinition_Call) RunAndReturn(run func(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVSLADefinition, error)) *MockGraphClient_CreateBulkCSVSLADefinition_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -5361,6 +5201,172 @@ func (_c *MockGraphClient_CreateBulkCSVTrustCenterCompliance_Call) RunAndReturn(
 	return _c
 }
 
+// CreateBulkCSVTrustCenterEntity provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) CreateBulkCSVTrustCenterEntity(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVTrustCenterEntity, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, input, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, input)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for CreateBulkCSVTrustCenterEntity")
+	}
+
+	var r0 *graphclient.CreateBulkCSVTrustCenterEntity
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVTrustCenterEntity, error)); ok {
+		return returnFunc(ctx, input, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) *graphclient.CreateBulkCSVTrustCenterEntity); ok {
+		r0 = returnFunc(ctx, input, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.CreateBulkCSVTrustCenterEntity)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, input, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_CreateBulkCSVTrustCenterEntity_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CreateBulkCSVTrustCenterEntity'
+type MockGraphClient_CreateBulkCSVTrustCenterEntity_Call struct {
+	*mock.Call
+}
+
+// CreateBulkCSVTrustCenterEntity is a helper method to define mock.On call
+//   - ctx context.Context
+//   - input graphql.Upload
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) CreateBulkCSVTrustCenterEntity(ctx any, input any, interceptors ...any) *MockGraphClient_CreateBulkCSVTrustCenterEntity_Call {
+	return &MockGraphClient_CreateBulkCSVTrustCenterEntity_Call{Call: _e.mock.On("CreateBulkCSVTrustCenterEntity",
+		append([]any{ctx, input}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_CreateBulkCSVTrustCenterEntity_Call) Run(run func(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_CreateBulkCSVTrustCenterEntity_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 graphql.Upload
+		if args[1] != nil {
+			arg1 = args[1].(graphql.Upload)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_CreateBulkCSVTrustCenterEntity_Call) Return(createBulkCSVTrustCenterEntity *graphclient.CreateBulkCSVTrustCenterEntity, err error) *MockGraphClient_CreateBulkCSVTrustCenterEntity_Call {
+	_c.Call.Return(createBulkCSVTrustCenterEntity, err)
+	return _c
+}
+
+func (_c *MockGraphClient_CreateBulkCSVTrustCenterEntity_Call) RunAndReturn(run func(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVTrustCenterEntity, error)) *MockGraphClient_CreateBulkCSVTrustCenterEntity_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// CreateBulkCSVTrustCenterFaq provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) CreateBulkCSVTrustCenterFaq(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVTrustCenterFaq, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, input, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, input)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for CreateBulkCSVTrustCenterFaq")
+	}
+
+	var r0 *graphclient.CreateBulkCSVTrustCenterFaq
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVTrustCenterFaq, error)); ok {
+		return returnFunc(ctx, input, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) *graphclient.CreateBulkCSVTrustCenterFaq); ok {
+		r0 = returnFunc(ctx, input, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.CreateBulkCSVTrustCenterFaq)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, input, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_CreateBulkCSVTrustCenterFaq_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CreateBulkCSVTrustCenterFaq'
+type MockGraphClient_CreateBulkCSVTrustCenterFaq_Call struct {
+	*mock.Call
+}
+
+// CreateBulkCSVTrustCenterFaq is a helper method to define mock.On call
+//   - ctx context.Context
+//   - input graphql.Upload
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) CreateBulkCSVTrustCenterFaq(ctx any, input any, interceptors ...any) *MockGraphClient_CreateBulkCSVTrustCenterFaq_Call {
+	return &MockGraphClient_CreateBulkCSVTrustCenterFaq_Call{Call: _e.mock.On("CreateBulkCSVTrustCenterFaq",
+		append([]any{ctx, input}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_CreateBulkCSVTrustCenterFaq_Call) Run(run func(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_CreateBulkCSVTrustCenterFaq_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 graphql.Upload
+		if args[1] != nil {
+			arg1 = args[1].(graphql.Upload)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_CreateBulkCSVTrustCenterFaq_Call) Return(createBulkCSVTrustCenterFaq *graphclient.CreateBulkCSVTrustCenterFaq, err error) *MockGraphClient_CreateBulkCSVTrustCenterFaq_Call {
+	_c.Call.Return(createBulkCSVTrustCenterFaq, err)
+	return _c
+}
+
+func (_c *MockGraphClient_CreateBulkCSVTrustCenterFaq_Call) RunAndReturn(run func(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVTrustCenterFaq, error)) *MockGraphClient_CreateBulkCSVTrustCenterFaq_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // CreateBulkCSVTrustCenterNDARequest provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) CreateBulkCSVTrustCenterNDARequest(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVTrustCenterNDARequest, error) {
 	var tmpRet mock.Arguments
@@ -5523,6 +5529,172 @@ func (_c *MockGraphClient_CreateBulkCSVTrustCenterSubprocessor_Call) Return(crea
 }
 
 func (_c *MockGraphClient_CreateBulkCSVTrustCenterSubprocessor_Call) RunAndReturn(run func(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVTrustCenterSubprocessor, error)) *MockGraphClient_CreateBulkCSVTrustCenterSubprocessor_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// CreateBulkCSVVendorRiskScore provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) CreateBulkCSVVendorRiskScore(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVVendorRiskScore, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, input, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, input)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for CreateBulkCSVVendorRiskScore")
+	}
+
+	var r0 *graphclient.CreateBulkCSVVendorRiskScore
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVVendorRiskScore, error)); ok {
+		return returnFunc(ctx, input, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) *graphclient.CreateBulkCSVVendorRiskScore); ok {
+		r0 = returnFunc(ctx, input, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.CreateBulkCSVVendorRiskScore)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, input, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_CreateBulkCSVVendorRiskScore_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CreateBulkCSVVendorRiskScore'
+type MockGraphClient_CreateBulkCSVVendorRiskScore_Call struct {
+	*mock.Call
+}
+
+// CreateBulkCSVVendorRiskScore is a helper method to define mock.On call
+//   - ctx context.Context
+//   - input graphql.Upload
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) CreateBulkCSVVendorRiskScore(ctx any, input any, interceptors ...any) *MockGraphClient_CreateBulkCSVVendorRiskScore_Call {
+	return &MockGraphClient_CreateBulkCSVVendorRiskScore_Call{Call: _e.mock.On("CreateBulkCSVVendorRiskScore",
+		append([]any{ctx, input}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_CreateBulkCSVVendorRiskScore_Call) Run(run func(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_CreateBulkCSVVendorRiskScore_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 graphql.Upload
+		if args[1] != nil {
+			arg1 = args[1].(graphql.Upload)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_CreateBulkCSVVendorRiskScore_Call) Return(createBulkCSVVendorRiskScore *graphclient.CreateBulkCSVVendorRiskScore, err error) *MockGraphClient_CreateBulkCSVVendorRiskScore_Call {
+	_c.Call.Return(createBulkCSVVendorRiskScore, err)
+	return _c
+}
+
+func (_c *MockGraphClient_CreateBulkCSVVendorRiskScore_Call) RunAndReturn(run func(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVVendorRiskScore, error)) *MockGraphClient_CreateBulkCSVVendorRiskScore_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// CreateBulkCSVVendorScoringConfig provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) CreateBulkCSVVendorScoringConfig(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVVendorScoringConfig, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, input, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, input)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for CreateBulkCSVVendorScoringConfig")
+	}
+
+	var r0 *graphclient.CreateBulkCSVVendorScoringConfig
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVVendorScoringConfig, error)); ok {
+		return returnFunc(ctx, input, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) *graphclient.CreateBulkCSVVendorScoringConfig); ok {
+		r0 = returnFunc(ctx, input, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.CreateBulkCSVVendorScoringConfig)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, input, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_CreateBulkCSVVendorScoringConfig_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CreateBulkCSVVendorScoringConfig'
+type MockGraphClient_CreateBulkCSVVendorScoringConfig_Call struct {
+	*mock.Call
+}
+
+// CreateBulkCSVVendorScoringConfig is a helper method to define mock.On call
+//   - ctx context.Context
+//   - input graphql.Upload
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) CreateBulkCSVVendorScoringConfig(ctx any, input any, interceptors ...any) *MockGraphClient_CreateBulkCSVVendorScoringConfig_Call {
+	return &MockGraphClient_CreateBulkCSVVendorScoringConfig_Call{Call: _e.mock.On("CreateBulkCSVVendorScoringConfig",
+		append([]any{ctx, input}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_CreateBulkCSVVendorScoringConfig_Call) Run(run func(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_CreateBulkCSVVendorScoringConfig_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 graphql.Upload
+		if args[1] != nil {
+			arg1 = args[1].(graphql.Upload)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_CreateBulkCSVVendorScoringConfig_Call) Return(createBulkCSVVendorScoringConfig *graphclient.CreateBulkCSVVendorScoringConfig, err error) *MockGraphClient_CreateBulkCSVVendorScoringConfig_Call {
+	_c.Call.Return(createBulkCSVVendorScoringConfig, err)
+	return _c
+}
+
+func (_c *MockGraphClient_CreateBulkCSVVendorScoringConfig_Call) RunAndReturn(run func(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCSVVendorScoringConfig, error)) *MockGraphClient_CreateBulkCSVVendorScoringConfig_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -6436,89 +6608,6 @@ func (_c *MockGraphClient_CreateBulkCustomTypeEnum_Call) Return(createBulkCustom
 }
 
 func (_c *MockGraphClient_CreateBulkCustomTypeEnum_Call) RunAndReturn(run func(ctx context.Context, input []*graphclient.CreateCustomTypeEnumInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkCustomTypeEnum, error)) *MockGraphClient_CreateBulkCustomTypeEnum_Call {
-	_c.Call.Return(run)
-	return _c
-}
-
-// CreateBulkDNSVerification provides a mock function for the type MockGraphClient
-func (_mock *MockGraphClient) CreateBulkDNSVerification(ctx context.Context, input []*graphclient.CreateDNSVerificationInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkDNSVerification, error) {
-	var tmpRet mock.Arguments
-	if len(interceptors) > 0 {
-		tmpRet = _mock.Called(ctx, input, interceptors)
-	} else {
-		tmpRet = _mock.Called(ctx, input)
-	}
-	ret := tmpRet
-
-	if len(ret) == 0 {
-		panic("no return value specified for CreateBulkDNSVerification")
-	}
-
-	var r0 *graphclient.CreateBulkDNSVerification
-	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context, []*graphclient.CreateDNSVerificationInput, ...clientv2.RequestInterceptor) (*graphclient.CreateBulkDNSVerification, error)); ok {
-		return returnFunc(ctx, input, interceptors...)
-	}
-	if returnFunc, ok := ret.Get(0).(func(context.Context, []*graphclient.CreateDNSVerificationInput, ...clientv2.RequestInterceptor) *graphclient.CreateBulkDNSVerification); ok {
-		r0 = returnFunc(ctx, input, interceptors...)
-	} else {
-		if ret.Get(0) != nil {
-			r0 = ret.Get(0).(*graphclient.CreateBulkDNSVerification)
-		}
-	}
-	if returnFunc, ok := ret.Get(1).(func(context.Context, []*graphclient.CreateDNSVerificationInput, ...clientv2.RequestInterceptor) error); ok {
-		r1 = returnFunc(ctx, input, interceptors...)
-	} else {
-		r1 = ret.Error(1)
-	}
-	return r0, r1
-}
-
-// MockGraphClient_CreateBulkDNSVerification_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CreateBulkDNSVerification'
-type MockGraphClient_CreateBulkDNSVerification_Call struct {
-	*mock.Call
-}
-
-// CreateBulkDNSVerification is a helper method to define mock.On call
-//   - ctx context.Context
-//   - input []*graphclient.CreateDNSVerificationInput
-//   - interceptors ...clientv2.RequestInterceptor
-func (_e *MockGraphClient_Expecter) CreateBulkDNSVerification(ctx any, input any, interceptors ...any) *MockGraphClient_CreateBulkDNSVerification_Call {
-	return &MockGraphClient_CreateBulkDNSVerification_Call{Call: _e.mock.On("CreateBulkDNSVerification",
-		append([]any{ctx, input}, interceptors...)...)}
-}
-
-func (_c *MockGraphClient_CreateBulkDNSVerification_Call) Run(run func(ctx context.Context, input []*graphclient.CreateDNSVerificationInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_CreateBulkDNSVerification_Call {
-	_c.Call.Run(func(args mock.Arguments) {
-		var arg0 context.Context
-		if args[0] != nil {
-			arg0 = args[0].(context.Context)
-		}
-		var arg1 []*graphclient.CreateDNSVerificationInput
-		if args[1] != nil {
-			arg1 = args[1].([]*graphclient.CreateDNSVerificationInput)
-		}
-		var arg2 []clientv2.RequestInterceptor
-		var variadicArgs []clientv2.RequestInterceptor
-		if len(args) > 2 {
-			variadicArgs = args[2].([]clientv2.RequestInterceptor)
-		}
-		arg2 = variadicArgs
-		run(
-			arg0,
-			arg1,
-			arg2...,
-		)
-	})
-	return _c
-}
-
-func (_c *MockGraphClient_CreateBulkDNSVerification_Call) Return(createBulkDNSVerification *graphclient.CreateBulkDNSVerification, err error) *MockGraphClient_CreateBulkDNSVerification_Call {
-	_c.Call.Return(createBulkDNSVerification, err)
-	return _c
-}
-
-func (_c *MockGraphClient_CreateBulkDNSVerification_Call) RunAndReturn(run func(ctx context.Context, input []*graphclient.CreateDNSVerificationInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkDNSVerification, error)) *MockGraphClient_CreateBulkDNSVerification_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -7685,89 +7774,6 @@ func (_c *MockGraphClient_CreateBulkGroupSetting_Call) RunAndReturn(run func(ctx
 	return _c
 }
 
-// CreateBulkHush provides a mock function for the type MockGraphClient
-func (_mock *MockGraphClient) CreateBulkHush(ctx context.Context, input []*graphclient.CreateHushInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkHush, error) {
-	var tmpRet mock.Arguments
-	if len(interceptors) > 0 {
-		tmpRet = _mock.Called(ctx, input, interceptors)
-	} else {
-		tmpRet = _mock.Called(ctx, input)
-	}
-	ret := tmpRet
-
-	if len(ret) == 0 {
-		panic("no return value specified for CreateBulkHush")
-	}
-
-	var r0 *graphclient.CreateBulkHush
-	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context, []*graphclient.CreateHushInput, ...clientv2.RequestInterceptor) (*graphclient.CreateBulkHush, error)); ok {
-		return returnFunc(ctx, input, interceptors...)
-	}
-	if returnFunc, ok := ret.Get(0).(func(context.Context, []*graphclient.CreateHushInput, ...clientv2.RequestInterceptor) *graphclient.CreateBulkHush); ok {
-		r0 = returnFunc(ctx, input, interceptors...)
-	} else {
-		if ret.Get(0) != nil {
-			r0 = ret.Get(0).(*graphclient.CreateBulkHush)
-		}
-	}
-	if returnFunc, ok := ret.Get(1).(func(context.Context, []*graphclient.CreateHushInput, ...clientv2.RequestInterceptor) error); ok {
-		r1 = returnFunc(ctx, input, interceptors...)
-	} else {
-		r1 = ret.Error(1)
-	}
-	return r0, r1
-}
-
-// MockGraphClient_CreateBulkHush_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CreateBulkHush'
-type MockGraphClient_CreateBulkHush_Call struct {
-	*mock.Call
-}
-
-// CreateBulkHush is a helper method to define mock.On call
-//   - ctx context.Context
-//   - input []*graphclient.CreateHushInput
-//   - interceptors ...clientv2.RequestInterceptor
-func (_e *MockGraphClient_Expecter) CreateBulkHush(ctx any, input any, interceptors ...any) *MockGraphClient_CreateBulkHush_Call {
-	return &MockGraphClient_CreateBulkHush_Call{Call: _e.mock.On("CreateBulkHush",
-		append([]any{ctx, input}, interceptors...)...)}
-}
-
-func (_c *MockGraphClient_CreateBulkHush_Call) Run(run func(ctx context.Context, input []*graphclient.CreateHushInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_CreateBulkHush_Call {
-	_c.Call.Run(func(args mock.Arguments) {
-		var arg0 context.Context
-		if args[0] != nil {
-			arg0 = args[0].(context.Context)
-		}
-		var arg1 []*graphclient.CreateHushInput
-		if args[1] != nil {
-			arg1 = args[1].([]*graphclient.CreateHushInput)
-		}
-		var arg2 []clientv2.RequestInterceptor
-		var variadicArgs []clientv2.RequestInterceptor
-		if len(args) > 2 {
-			variadicArgs = args[2].([]clientv2.RequestInterceptor)
-		}
-		arg2 = variadicArgs
-		run(
-			arg0,
-			arg1,
-			arg2...,
-		)
-	})
-	return _c
-}
-
-func (_c *MockGraphClient_CreateBulkHush_Call) Return(createBulkHush *graphclient.CreateBulkHush, err error) *MockGraphClient_CreateBulkHush_Call {
-	_c.Call.Return(createBulkHush, err)
-	return _c
-}
-
-func (_c *MockGraphClient_CreateBulkHush_Call) RunAndReturn(run func(ctx context.Context, input []*graphclient.CreateHushInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkHush, error)) *MockGraphClient_CreateBulkHush_Call {
-	_c.Call.Return(run)
-	return _c
-}
-
 // CreateBulkIdentityHolder provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) CreateBulkIdentityHolder(ctx context.Context, input []*graphclient.CreateIdentityHolderInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkIdentityHolder, error) {
 	var tmpRet mock.Arguments
@@ -8013,89 +8019,6 @@ func (_c *MockGraphClient_CreateBulkInvite_Call) Return(createBulkInvite *graphc
 }
 
 func (_c *MockGraphClient_CreateBulkInvite_Call) RunAndReturn(run func(ctx context.Context, input []*graphclient.CreateInviteInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkInvite, error)) *MockGraphClient_CreateBulkInvite_Call {
-	_c.Call.Return(run)
-	return _c
-}
-
-// CreateBulkMappableDomain provides a mock function for the type MockGraphClient
-func (_mock *MockGraphClient) CreateBulkMappableDomain(ctx context.Context, input []*graphclient.CreateMappableDomainInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkMappableDomain, error) {
-	var tmpRet mock.Arguments
-	if len(interceptors) > 0 {
-		tmpRet = _mock.Called(ctx, input, interceptors)
-	} else {
-		tmpRet = _mock.Called(ctx, input)
-	}
-	ret := tmpRet
-
-	if len(ret) == 0 {
-		panic("no return value specified for CreateBulkMappableDomain")
-	}
-
-	var r0 *graphclient.CreateBulkMappableDomain
-	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context, []*graphclient.CreateMappableDomainInput, ...clientv2.RequestInterceptor) (*graphclient.CreateBulkMappableDomain, error)); ok {
-		return returnFunc(ctx, input, interceptors...)
-	}
-	if returnFunc, ok := ret.Get(0).(func(context.Context, []*graphclient.CreateMappableDomainInput, ...clientv2.RequestInterceptor) *graphclient.CreateBulkMappableDomain); ok {
-		r0 = returnFunc(ctx, input, interceptors...)
-	} else {
-		if ret.Get(0) != nil {
-			r0 = ret.Get(0).(*graphclient.CreateBulkMappableDomain)
-		}
-	}
-	if returnFunc, ok := ret.Get(1).(func(context.Context, []*graphclient.CreateMappableDomainInput, ...clientv2.RequestInterceptor) error); ok {
-		r1 = returnFunc(ctx, input, interceptors...)
-	} else {
-		r1 = ret.Error(1)
-	}
-	return r0, r1
-}
-
-// MockGraphClient_CreateBulkMappableDomain_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CreateBulkMappableDomain'
-type MockGraphClient_CreateBulkMappableDomain_Call struct {
-	*mock.Call
-}
-
-// CreateBulkMappableDomain is a helper method to define mock.On call
-//   - ctx context.Context
-//   - input []*graphclient.CreateMappableDomainInput
-//   - interceptors ...clientv2.RequestInterceptor
-func (_e *MockGraphClient_Expecter) CreateBulkMappableDomain(ctx any, input any, interceptors ...any) *MockGraphClient_CreateBulkMappableDomain_Call {
-	return &MockGraphClient_CreateBulkMappableDomain_Call{Call: _e.mock.On("CreateBulkMappableDomain",
-		append([]any{ctx, input}, interceptors...)...)}
-}
-
-func (_c *MockGraphClient_CreateBulkMappableDomain_Call) Run(run func(ctx context.Context, input []*graphclient.CreateMappableDomainInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_CreateBulkMappableDomain_Call {
-	_c.Call.Run(func(args mock.Arguments) {
-		var arg0 context.Context
-		if args[0] != nil {
-			arg0 = args[0].(context.Context)
-		}
-		var arg1 []*graphclient.CreateMappableDomainInput
-		if args[1] != nil {
-			arg1 = args[1].([]*graphclient.CreateMappableDomainInput)
-		}
-		var arg2 []clientv2.RequestInterceptor
-		var variadicArgs []clientv2.RequestInterceptor
-		if len(args) > 2 {
-			variadicArgs = args[2].([]clientv2.RequestInterceptor)
-		}
-		arg2 = variadicArgs
-		run(
-			arg0,
-			arg1,
-			arg2...,
-		)
-	})
-	return _c
-}
-
-func (_c *MockGraphClient_CreateBulkMappableDomain_Call) Return(createBulkMappableDomain *graphclient.CreateBulkMappableDomain, err error) *MockGraphClient_CreateBulkMappableDomain_Call {
-	_c.Call.Return(createBulkMappableDomain, err)
-	return _c
-}
-
-func (_c *MockGraphClient_CreateBulkMappableDomain_Call) RunAndReturn(run func(ctx context.Context, input []*graphclient.CreateMappableDomainInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkMappableDomain, error)) *MockGraphClient_CreateBulkMappableDomain_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -8515,89 +8438,6 @@ func (_c *MockGraphClient_CreateBulkOrgMembership_Call) RunAndReturn(run func(ct
 	return _c
 }
 
-// CreateBulkOrganizationSetting provides a mock function for the type MockGraphClient
-func (_mock *MockGraphClient) CreateBulkOrganizationSetting(ctx context.Context, input []*graphclient.CreateOrganizationSettingInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkOrganizationSetting, error) {
-	var tmpRet mock.Arguments
-	if len(interceptors) > 0 {
-		tmpRet = _mock.Called(ctx, input, interceptors)
-	} else {
-		tmpRet = _mock.Called(ctx, input)
-	}
-	ret := tmpRet
-
-	if len(ret) == 0 {
-		panic("no return value specified for CreateBulkOrganizationSetting")
-	}
-
-	var r0 *graphclient.CreateBulkOrganizationSetting
-	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context, []*graphclient.CreateOrganizationSettingInput, ...clientv2.RequestInterceptor) (*graphclient.CreateBulkOrganizationSetting, error)); ok {
-		return returnFunc(ctx, input, interceptors...)
-	}
-	if returnFunc, ok := ret.Get(0).(func(context.Context, []*graphclient.CreateOrganizationSettingInput, ...clientv2.RequestInterceptor) *graphclient.CreateBulkOrganizationSetting); ok {
-		r0 = returnFunc(ctx, input, interceptors...)
-	} else {
-		if ret.Get(0) != nil {
-			r0 = ret.Get(0).(*graphclient.CreateBulkOrganizationSetting)
-		}
-	}
-	if returnFunc, ok := ret.Get(1).(func(context.Context, []*graphclient.CreateOrganizationSettingInput, ...clientv2.RequestInterceptor) error); ok {
-		r1 = returnFunc(ctx, input, interceptors...)
-	} else {
-		r1 = ret.Error(1)
-	}
-	return r0, r1
-}
-
-// MockGraphClient_CreateBulkOrganizationSetting_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CreateBulkOrganizationSetting'
-type MockGraphClient_CreateBulkOrganizationSetting_Call struct {
-	*mock.Call
-}
-
-// CreateBulkOrganizationSetting is a helper method to define mock.On call
-//   - ctx context.Context
-//   - input []*graphclient.CreateOrganizationSettingInput
-//   - interceptors ...clientv2.RequestInterceptor
-func (_e *MockGraphClient_Expecter) CreateBulkOrganizationSetting(ctx any, input any, interceptors ...any) *MockGraphClient_CreateBulkOrganizationSetting_Call {
-	return &MockGraphClient_CreateBulkOrganizationSetting_Call{Call: _e.mock.On("CreateBulkOrganizationSetting",
-		append([]any{ctx, input}, interceptors...)...)}
-}
-
-func (_c *MockGraphClient_CreateBulkOrganizationSetting_Call) Run(run func(ctx context.Context, input []*graphclient.CreateOrganizationSettingInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_CreateBulkOrganizationSetting_Call {
-	_c.Call.Run(func(args mock.Arguments) {
-		var arg0 context.Context
-		if args[0] != nil {
-			arg0 = args[0].(context.Context)
-		}
-		var arg1 []*graphclient.CreateOrganizationSettingInput
-		if args[1] != nil {
-			arg1 = args[1].([]*graphclient.CreateOrganizationSettingInput)
-		}
-		var arg2 []clientv2.RequestInterceptor
-		var variadicArgs []clientv2.RequestInterceptor
-		if len(args) > 2 {
-			variadicArgs = args[2].([]clientv2.RequestInterceptor)
-		}
-		arg2 = variadicArgs
-		run(
-			arg0,
-			arg1,
-			arg2...,
-		)
-	})
-	return _c
-}
-
-func (_c *MockGraphClient_CreateBulkOrganizationSetting_Call) Return(createBulkOrganizationSetting *graphclient.CreateBulkOrganizationSetting, err error) *MockGraphClient_CreateBulkOrganizationSetting_Call {
-	_c.Call.Return(createBulkOrganizationSetting, err)
-	return _c
-}
-
-func (_c *MockGraphClient_CreateBulkOrganizationSetting_Call) RunAndReturn(run func(ctx context.Context, input []*graphclient.CreateOrganizationSettingInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkOrganizationSetting, error)) *MockGraphClient_CreateBulkOrganizationSetting_Call {
-	_c.Call.Return(run)
-	return _c
-}
-
 // CreateBulkPlatform provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) CreateBulkPlatform(ctx context.Context, input []*graphclient.CreatePlatformInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkPlatform, error) {
 	var tmpRet mock.Arguments
@@ -8843,6 +8683,89 @@ func (_c *MockGraphClient_CreateBulkProgram_Call) Return(createBulkProgram *grap
 }
 
 func (_c *MockGraphClient_CreateBulkProgram_Call) RunAndReturn(run func(ctx context.Context, input []*graphclient.CreateProgramInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkProgram, error)) *MockGraphClient_CreateBulkProgram_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// CreateBulkProgramMembers provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) CreateBulkProgramMembers(ctx context.Context, input []*graphclient.CreateProgramMembershipInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkProgramMembers, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, input, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, input)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for CreateBulkProgramMembers")
+	}
+
+	var r0 *graphclient.CreateBulkProgramMembers
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []*graphclient.CreateProgramMembershipInput, ...clientv2.RequestInterceptor) (*graphclient.CreateBulkProgramMembers, error)); ok {
+		return returnFunc(ctx, input, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []*graphclient.CreateProgramMembershipInput, ...clientv2.RequestInterceptor) *graphclient.CreateBulkProgramMembers); ok {
+		r0 = returnFunc(ctx, input, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.CreateBulkProgramMembers)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, []*graphclient.CreateProgramMembershipInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, input, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_CreateBulkProgramMembers_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CreateBulkProgramMembers'
+type MockGraphClient_CreateBulkProgramMembers_Call struct {
+	*mock.Call
+}
+
+// CreateBulkProgramMembers is a helper method to define mock.On call
+//   - ctx context.Context
+//   - input []*graphclient.CreateProgramMembershipInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) CreateBulkProgramMembers(ctx any, input any, interceptors ...any) *MockGraphClient_CreateBulkProgramMembers_Call {
+	return &MockGraphClient_CreateBulkProgramMembers_Call{Call: _e.mock.On("CreateBulkProgramMembers",
+		append([]any{ctx, input}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_CreateBulkProgramMembers_Call) Run(run func(ctx context.Context, input []*graphclient.CreateProgramMembershipInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_CreateBulkProgramMembers_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 []*graphclient.CreateProgramMembershipInput
+		if args[1] != nil {
+			arg1 = args[1].([]*graphclient.CreateProgramMembershipInput)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_CreateBulkProgramMembers_Call) Return(createBulkProgramMembers *graphclient.CreateBulkProgramMembers, err error) *MockGraphClient_CreateBulkProgramMembers_Call {
+	_c.Call.Return(createBulkProgramMembers, err)
+	return _c
+}
+
+func (_c *MockGraphClient_CreateBulkProgramMembers_Call) RunAndReturn(run func(ctx context.Context, input []*graphclient.CreateProgramMembershipInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkProgramMembers, error)) *MockGraphClient_CreateBulkProgramMembers_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -9175,6 +9098,89 @@ func (_c *MockGraphClient_CreateBulkRisk_Call) Return(createBulkRisk *graphclien
 }
 
 func (_c *MockGraphClient_CreateBulkRisk_Call) RunAndReturn(run func(ctx context.Context, input []*graphclient.CreateRiskInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkRisk, error)) *MockGraphClient_CreateBulkRisk_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// CreateBulkSLADefinition provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) CreateBulkSLADefinition(ctx context.Context, input []*graphclient.CreateSLADefinitionInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkSLADefinition, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, input, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, input)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for CreateBulkSLADefinition")
+	}
+
+	var r0 *graphclient.CreateBulkSLADefinition
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []*graphclient.CreateSLADefinitionInput, ...clientv2.RequestInterceptor) (*graphclient.CreateBulkSLADefinition, error)); ok {
+		return returnFunc(ctx, input, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []*graphclient.CreateSLADefinitionInput, ...clientv2.RequestInterceptor) *graphclient.CreateBulkSLADefinition); ok {
+		r0 = returnFunc(ctx, input, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.CreateBulkSLADefinition)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, []*graphclient.CreateSLADefinitionInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, input, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_CreateBulkSLADefinition_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CreateBulkSLADefinition'
+type MockGraphClient_CreateBulkSLADefinition_Call struct {
+	*mock.Call
+}
+
+// CreateBulkSLADefinition is a helper method to define mock.On call
+//   - ctx context.Context
+//   - input []*graphclient.CreateSLADefinitionInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) CreateBulkSLADefinition(ctx any, input any, interceptors ...any) *MockGraphClient_CreateBulkSLADefinition_Call {
+	return &MockGraphClient_CreateBulkSLADefinition_Call{Call: _e.mock.On("CreateBulkSLADefinition",
+		append([]any{ctx, input}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_CreateBulkSLADefinition_Call) Run(run func(ctx context.Context, input []*graphclient.CreateSLADefinitionInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_CreateBulkSLADefinition_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 []*graphclient.CreateSLADefinitionInput
+		if args[1] != nil {
+			arg1 = args[1].([]*graphclient.CreateSLADefinitionInput)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_CreateBulkSLADefinition_Call) Return(createBulkSLADefinition *graphclient.CreateBulkSLADefinition, err error) *MockGraphClient_CreateBulkSLADefinition_Call {
+	_c.Call.Return(createBulkSLADefinition, err)
+	return _c
+}
+
+func (_c *MockGraphClient_CreateBulkSLADefinition_Call) RunAndReturn(run func(ctx context.Context, input []*graphclient.CreateSLADefinitionInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkSLADefinition, error)) *MockGraphClient_CreateBulkSLADefinition_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -9926,6 +9932,172 @@ func (_c *MockGraphClient_CreateBulkTrustCenterCompliance_Call) RunAndReturn(run
 	return _c
 }
 
+// CreateBulkTrustCenterEntity provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) CreateBulkTrustCenterEntity(ctx context.Context, input []*graphclient.CreateTrustCenterEntityInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkTrustCenterEntity, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, input, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, input)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for CreateBulkTrustCenterEntity")
+	}
+
+	var r0 *graphclient.CreateBulkTrustCenterEntity
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []*graphclient.CreateTrustCenterEntityInput, ...clientv2.RequestInterceptor) (*graphclient.CreateBulkTrustCenterEntity, error)); ok {
+		return returnFunc(ctx, input, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []*graphclient.CreateTrustCenterEntityInput, ...clientv2.RequestInterceptor) *graphclient.CreateBulkTrustCenterEntity); ok {
+		r0 = returnFunc(ctx, input, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.CreateBulkTrustCenterEntity)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, []*graphclient.CreateTrustCenterEntityInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, input, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_CreateBulkTrustCenterEntity_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CreateBulkTrustCenterEntity'
+type MockGraphClient_CreateBulkTrustCenterEntity_Call struct {
+	*mock.Call
+}
+
+// CreateBulkTrustCenterEntity is a helper method to define mock.On call
+//   - ctx context.Context
+//   - input []*graphclient.CreateTrustCenterEntityInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) CreateBulkTrustCenterEntity(ctx any, input any, interceptors ...any) *MockGraphClient_CreateBulkTrustCenterEntity_Call {
+	return &MockGraphClient_CreateBulkTrustCenterEntity_Call{Call: _e.mock.On("CreateBulkTrustCenterEntity",
+		append([]any{ctx, input}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_CreateBulkTrustCenterEntity_Call) Run(run func(ctx context.Context, input []*graphclient.CreateTrustCenterEntityInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_CreateBulkTrustCenterEntity_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 []*graphclient.CreateTrustCenterEntityInput
+		if args[1] != nil {
+			arg1 = args[1].([]*graphclient.CreateTrustCenterEntityInput)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_CreateBulkTrustCenterEntity_Call) Return(createBulkTrustCenterEntity *graphclient.CreateBulkTrustCenterEntity, err error) *MockGraphClient_CreateBulkTrustCenterEntity_Call {
+	_c.Call.Return(createBulkTrustCenterEntity, err)
+	return _c
+}
+
+func (_c *MockGraphClient_CreateBulkTrustCenterEntity_Call) RunAndReturn(run func(ctx context.Context, input []*graphclient.CreateTrustCenterEntityInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkTrustCenterEntity, error)) *MockGraphClient_CreateBulkTrustCenterEntity_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// CreateBulkTrustCenterFaq provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) CreateBulkTrustCenterFaq(ctx context.Context, input []*graphclient.CreateTrustCenterFAQInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkTrustCenterFaq, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, input, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, input)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for CreateBulkTrustCenterFaq")
+	}
+
+	var r0 *graphclient.CreateBulkTrustCenterFaq
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []*graphclient.CreateTrustCenterFAQInput, ...clientv2.RequestInterceptor) (*graphclient.CreateBulkTrustCenterFaq, error)); ok {
+		return returnFunc(ctx, input, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []*graphclient.CreateTrustCenterFAQInput, ...clientv2.RequestInterceptor) *graphclient.CreateBulkTrustCenterFaq); ok {
+		r0 = returnFunc(ctx, input, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.CreateBulkTrustCenterFaq)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, []*graphclient.CreateTrustCenterFAQInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, input, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_CreateBulkTrustCenterFaq_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CreateBulkTrustCenterFaq'
+type MockGraphClient_CreateBulkTrustCenterFaq_Call struct {
+	*mock.Call
+}
+
+// CreateBulkTrustCenterFaq is a helper method to define mock.On call
+//   - ctx context.Context
+//   - input []*graphclient.CreateTrustCenterFAQInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) CreateBulkTrustCenterFaq(ctx any, input any, interceptors ...any) *MockGraphClient_CreateBulkTrustCenterFaq_Call {
+	return &MockGraphClient_CreateBulkTrustCenterFaq_Call{Call: _e.mock.On("CreateBulkTrustCenterFaq",
+		append([]any{ctx, input}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_CreateBulkTrustCenterFaq_Call) Run(run func(ctx context.Context, input []*graphclient.CreateTrustCenterFAQInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_CreateBulkTrustCenterFaq_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 []*graphclient.CreateTrustCenterFAQInput
+		if args[1] != nil {
+			arg1 = args[1].([]*graphclient.CreateTrustCenterFAQInput)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_CreateBulkTrustCenterFaq_Call) Return(createBulkTrustCenterFaq *graphclient.CreateBulkTrustCenterFaq, err error) *MockGraphClient_CreateBulkTrustCenterFaq_Call {
+	_c.Call.Return(createBulkTrustCenterFaq, err)
+	return _c
+}
+
+func (_c *MockGraphClient_CreateBulkTrustCenterFaq_Call) RunAndReturn(run func(ctx context.Context, input []*graphclient.CreateTrustCenterFAQInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkTrustCenterFaq, error)) *MockGraphClient_CreateBulkTrustCenterFaq_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // CreateBulkTrustCenterNDARequest provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) CreateBulkTrustCenterNDARequest(ctx context.Context, input []*graphclient.CreateTrustCenterNDARequestInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkTrustCenterNDARequest, error) {
 	var tmpRet mock.Arguments
@@ -10088,6 +10260,172 @@ func (_c *MockGraphClient_CreateBulkTrustCenterSubprocessor_Call) Return(createB
 }
 
 func (_c *MockGraphClient_CreateBulkTrustCenterSubprocessor_Call) RunAndReturn(run func(ctx context.Context, input []*graphclient.CreateTrustCenterSubprocessorInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkTrustCenterSubprocessor, error)) *MockGraphClient_CreateBulkTrustCenterSubprocessor_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// CreateBulkVendorRiskScore provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) CreateBulkVendorRiskScore(ctx context.Context, input []*graphclient.CreateVendorRiskScoreInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkVendorRiskScore, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, input, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, input)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for CreateBulkVendorRiskScore")
+	}
+
+	var r0 *graphclient.CreateBulkVendorRiskScore
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []*graphclient.CreateVendorRiskScoreInput, ...clientv2.RequestInterceptor) (*graphclient.CreateBulkVendorRiskScore, error)); ok {
+		return returnFunc(ctx, input, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []*graphclient.CreateVendorRiskScoreInput, ...clientv2.RequestInterceptor) *graphclient.CreateBulkVendorRiskScore); ok {
+		r0 = returnFunc(ctx, input, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.CreateBulkVendorRiskScore)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, []*graphclient.CreateVendorRiskScoreInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, input, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_CreateBulkVendorRiskScore_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CreateBulkVendorRiskScore'
+type MockGraphClient_CreateBulkVendorRiskScore_Call struct {
+	*mock.Call
+}
+
+// CreateBulkVendorRiskScore is a helper method to define mock.On call
+//   - ctx context.Context
+//   - input []*graphclient.CreateVendorRiskScoreInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) CreateBulkVendorRiskScore(ctx any, input any, interceptors ...any) *MockGraphClient_CreateBulkVendorRiskScore_Call {
+	return &MockGraphClient_CreateBulkVendorRiskScore_Call{Call: _e.mock.On("CreateBulkVendorRiskScore",
+		append([]any{ctx, input}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_CreateBulkVendorRiskScore_Call) Run(run func(ctx context.Context, input []*graphclient.CreateVendorRiskScoreInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_CreateBulkVendorRiskScore_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 []*graphclient.CreateVendorRiskScoreInput
+		if args[1] != nil {
+			arg1 = args[1].([]*graphclient.CreateVendorRiskScoreInput)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_CreateBulkVendorRiskScore_Call) Return(createBulkVendorRiskScore *graphclient.CreateBulkVendorRiskScore, err error) *MockGraphClient_CreateBulkVendorRiskScore_Call {
+	_c.Call.Return(createBulkVendorRiskScore, err)
+	return _c
+}
+
+func (_c *MockGraphClient_CreateBulkVendorRiskScore_Call) RunAndReturn(run func(ctx context.Context, input []*graphclient.CreateVendorRiskScoreInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkVendorRiskScore, error)) *MockGraphClient_CreateBulkVendorRiskScore_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// CreateBulkVendorScoringConfig provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) CreateBulkVendorScoringConfig(ctx context.Context, input []*graphclient.CreateVendorScoringConfigInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkVendorScoringConfig, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, input, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, input)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for CreateBulkVendorScoringConfig")
+	}
+
+	var r0 *graphclient.CreateBulkVendorScoringConfig
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []*graphclient.CreateVendorScoringConfigInput, ...clientv2.RequestInterceptor) (*graphclient.CreateBulkVendorScoringConfig, error)); ok {
+		return returnFunc(ctx, input, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []*graphclient.CreateVendorScoringConfigInput, ...clientv2.RequestInterceptor) *graphclient.CreateBulkVendorScoringConfig); ok {
+		r0 = returnFunc(ctx, input, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.CreateBulkVendorScoringConfig)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, []*graphclient.CreateVendorScoringConfigInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, input, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_CreateBulkVendorScoringConfig_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CreateBulkVendorScoringConfig'
+type MockGraphClient_CreateBulkVendorScoringConfig_Call struct {
+	*mock.Call
+}
+
+// CreateBulkVendorScoringConfig is a helper method to define mock.On call
+//   - ctx context.Context
+//   - input []*graphclient.CreateVendorScoringConfigInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) CreateBulkVendorScoringConfig(ctx any, input any, interceptors ...any) *MockGraphClient_CreateBulkVendorScoringConfig_Call {
+	return &MockGraphClient_CreateBulkVendorScoringConfig_Call{Call: _e.mock.On("CreateBulkVendorScoringConfig",
+		append([]any{ctx, input}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_CreateBulkVendorScoringConfig_Call) Run(run func(ctx context.Context, input []*graphclient.CreateVendorScoringConfigInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_CreateBulkVendorScoringConfig_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 []*graphclient.CreateVendorScoringConfigInput
+		if args[1] != nil {
+			arg1 = args[1].([]*graphclient.CreateVendorScoringConfigInput)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_CreateBulkVendorScoringConfig_Call) Return(createBulkVendorScoringConfig *graphclient.CreateBulkVendorScoringConfig, err error) *MockGraphClient_CreateBulkVendorScoringConfig_Call {
+	_c.Call.Return(createBulkVendorScoringConfig, err)
+	return _c
+}
+
+func (_c *MockGraphClient_CreateBulkVendorScoringConfig_Call) RunAndReturn(run func(ctx context.Context, input []*graphclient.CreateVendorScoringConfigInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateBulkVendorScoringConfig, error)) *MockGraphClient_CreateBulkVendorScoringConfig_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -14432,6 +14770,89 @@ func (_c *MockGraphClient_CreateRemediation_Call) RunAndReturn(run func(ctx cont
 	return _c
 }
 
+// CreateReport provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) CreateReport(ctx context.Context, input graphclient.CreateReportInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateReport, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, input, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, input)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for CreateReport")
+	}
+
+	var r0 *graphclient.CreateReport
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphclient.CreateReportInput, ...clientv2.RequestInterceptor) (*graphclient.CreateReport, error)); ok {
+		return returnFunc(ctx, input, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphclient.CreateReportInput, ...clientv2.RequestInterceptor) *graphclient.CreateReport); ok {
+		r0 = returnFunc(ctx, input, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.CreateReport)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, graphclient.CreateReportInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, input, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_CreateReport_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CreateReport'
+type MockGraphClient_CreateReport_Call struct {
+	*mock.Call
+}
+
+// CreateReport is a helper method to define mock.On call
+//   - ctx context.Context
+//   - input graphclient.CreateReportInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) CreateReport(ctx any, input any, interceptors ...any) *MockGraphClient_CreateReport_Call {
+	return &MockGraphClient_CreateReport_Call{Call: _e.mock.On("CreateReport",
+		append([]any{ctx, input}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_CreateReport_Call) Run(run func(ctx context.Context, input graphclient.CreateReportInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_CreateReport_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 graphclient.CreateReportInput
+		if args[1] != nil {
+			arg1 = args[1].(graphclient.CreateReportInput)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_CreateReport_Call) Return(createReport *graphclient.CreateReport, err error) *MockGraphClient_CreateReport_Call {
+	_c.Call.Return(createReport, err)
+	return _c
+}
+
+func (_c *MockGraphClient_CreateReport_Call) RunAndReturn(run func(ctx context.Context, input graphclient.CreateReportInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateReport, error)) *MockGraphClient_CreateReport_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // CreateReview provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) CreateReview(ctx context.Context, input graphclient.CreateReviewInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateReview, error) {
 	var tmpRet mock.Arguments
@@ -14598,6 +15019,89 @@ func (_c *MockGraphClient_CreateRisk_Call) RunAndReturn(run func(ctx context.Con
 	return _c
 }
 
+// CreateSLADefinition provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) CreateSLADefinition(ctx context.Context, input graphclient.CreateSLADefinitionInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateSLADefinition, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, input, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, input)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for CreateSLADefinition")
+	}
+
+	var r0 *graphclient.CreateSLADefinition
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphclient.CreateSLADefinitionInput, ...clientv2.RequestInterceptor) (*graphclient.CreateSLADefinition, error)); ok {
+		return returnFunc(ctx, input, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphclient.CreateSLADefinitionInput, ...clientv2.RequestInterceptor) *graphclient.CreateSLADefinition); ok {
+		r0 = returnFunc(ctx, input, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.CreateSLADefinition)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, graphclient.CreateSLADefinitionInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, input, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_CreateSLADefinition_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CreateSLADefinition'
+type MockGraphClient_CreateSLADefinition_Call struct {
+	*mock.Call
+}
+
+// CreateSLADefinition is a helper method to define mock.On call
+//   - ctx context.Context
+//   - input graphclient.CreateSLADefinitionInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) CreateSLADefinition(ctx any, input any, interceptors ...any) *MockGraphClient_CreateSLADefinition_Call {
+	return &MockGraphClient_CreateSLADefinition_Call{Call: _e.mock.On("CreateSLADefinition",
+		append([]any{ctx, input}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_CreateSLADefinition_Call) Run(run func(ctx context.Context, input graphclient.CreateSLADefinitionInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_CreateSLADefinition_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 graphclient.CreateSLADefinitionInput
+		if args[1] != nil {
+			arg1 = args[1].(graphclient.CreateSLADefinitionInput)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_CreateSLADefinition_Call) Return(createSLADefinition *graphclient.CreateSLADefinition, err error) *MockGraphClient_CreateSLADefinition_Call {
+	_c.Call.Return(createSLADefinition, err)
+	return _c
+}
+
+func (_c *MockGraphClient_CreateSLADefinition_Call) RunAndReturn(run func(ctx context.Context, input graphclient.CreateSLADefinitionInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateSLADefinition, error)) *MockGraphClient_CreateSLADefinition_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // CreateScan provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) CreateScan(ctx context.Context, input graphclient.CreateScanInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateScan, error) {
 	var tmpRet mock.Arguments
@@ -14677,6 +15181,89 @@ func (_c *MockGraphClient_CreateScan_Call) Return(createScan *graphclient.Create
 }
 
 func (_c *MockGraphClient_CreateScan_Call) RunAndReturn(run func(ctx context.Context, input graphclient.CreateScanInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateScan, error)) *MockGraphClient_CreateScan_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// CreateShareLink provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) CreateShareLink(ctx context.Context, input graphclient.CreateShareLinkInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateShareLink, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, input, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, input)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for CreateShareLink")
+	}
+
+	var r0 *graphclient.CreateShareLink
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphclient.CreateShareLinkInput, ...clientv2.RequestInterceptor) (*graphclient.CreateShareLink, error)); ok {
+		return returnFunc(ctx, input, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphclient.CreateShareLinkInput, ...clientv2.RequestInterceptor) *graphclient.CreateShareLink); ok {
+		r0 = returnFunc(ctx, input, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.CreateShareLink)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, graphclient.CreateShareLinkInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, input, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_CreateShareLink_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CreateShareLink'
+type MockGraphClient_CreateShareLink_Call struct {
+	*mock.Call
+}
+
+// CreateShareLink is a helper method to define mock.On call
+//   - ctx context.Context
+//   - input graphclient.CreateShareLinkInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) CreateShareLink(ctx any, input any, interceptors ...any) *MockGraphClient_CreateShareLink_Call {
+	return &MockGraphClient_CreateShareLink_Call{Call: _e.mock.On("CreateShareLink",
+		append([]any{ctx, input}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_CreateShareLink_Call) Run(run func(ctx context.Context, input graphclient.CreateShareLinkInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_CreateShareLink_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 graphclient.CreateShareLinkInput
+		if args[1] != nil {
+			arg1 = args[1].(graphclient.CreateShareLinkInput)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_CreateShareLink_Call) Return(createShareLink *graphclient.CreateShareLink, err error) *MockGraphClient_CreateShareLink_Call {
+	_c.Call.Return(createShareLink, err)
+	return _c
+}
+
+func (_c *MockGraphClient_CreateShareLink_Call) RunAndReturn(run func(ctx context.Context, input graphclient.CreateShareLinkInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateShareLink, error)) *MockGraphClient_CreateShareLink_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -15784,6 +16371,184 @@ func (_c *MockGraphClient_CreateTrustCenterDomain_Call) RunAndReturn(run func(ct
 	return _c
 }
 
+// CreateTrustCenterEntity provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) CreateTrustCenterEntity(ctx context.Context, input graphclient.CreateTrustCenterEntityInput, logoFile *graphql.Upload, logoFileMetadata *graphclient.FileMetadataInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateTrustCenterEntity, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, input, logoFile, logoFileMetadata, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, input, logoFile, logoFileMetadata)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for CreateTrustCenterEntity")
+	}
+
+	var r0 *graphclient.CreateTrustCenterEntity
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphclient.CreateTrustCenterEntityInput, *graphql.Upload, *graphclient.FileMetadataInput, ...clientv2.RequestInterceptor) (*graphclient.CreateTrustCenterEntity, error)); ok {
+		return returnFunc(ctx, input, logoFile, logoFileMetadata, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphclient.CreateTrustCenterEntityInput, *graphql.Upload, *graphclient.FileMetadataInput, ...clientv2.RequestInterceptor) *graphclient.CreateTrustCenterEntity); ok {
+		r0 = returnFunc(ctx, input, logoFile, logoFileMetadata, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.CreateTrustCenterEntity)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, graphclient.CreateTrustCenterEntityInput, *graphql.Upload, *graphclient.FileMetadataInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, input, logoFile, logoFileMetadata, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_CreateTrustCenterEntity_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CreateTrustCenterEntity'
+type MockGraphClient_CreateTrustCenterEntity_Call struct {
+	*mock.Call
+}
+
+// CreateTrustCenterEntity is a helper method to define mock.On call
+//   - ctx context.Context
+//   - input graphclient.CreateTrustCenterEntityInput
+//   - logoFile *graphql.Upload
+//   - logoFileMetadata *graphclient.FileMetadataInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) CreateTrustCenterEntity(ctx any, input any, logoFile any, logoFileMetadata any, interceptors ...any) *MockGraphClient_CreateTrustCenterEntity_Call {
+	return &MockGraphClient_CreateTrustCenterEntity_Call{Call: _e.mock.On("CreateTrustCenterEntity",
+		append([]any{ctx, input, logoFile, logoFileMetadata}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_CreateTrustCenterEntity_Call) Run(run func(ctx context.Context, input graphclient.CreateTrustCenterEntityInput, logoFile *graphql.Upload, logoFileMetadata *graphclient.FileMetadataInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_CreateTrustCenterEntity_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 graphclient.CreateTrustCenterEntityInput
+		if args[1] != nil {
+			arg1 = args[1].(graphclient.CreateTrustCenterEntityInput)
+		}
+		var arg2 *graphql.Upload
+		if args[2] != nil {
+			arg2 = args[2].(*graphql.Upload)
+		}
+		var arg3 *graphclient.FileMetadataInput
+		if args[3] != nil {
+			arg3 = args[3].(*graphclient.FileMetadataInput)
+		}
+		var arg4 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 4 {
+			variadicArgs = args[4].([]clientv2.RequestInterceptor)
+		}
+		arg4 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_CreateTrustCenterEntity_Call) Return(createTrustCenterEntity *graphclient.CreateTrustCenterEntity, err error) *MockGraphClient_CreateTrustCenterEntity_Call {
+	_c.Call.Return(createTrustCenterEntity, err)
+	return _c
+}
+
+func (_c *MockGraphClient_CreateTrustCenterEntity_Call) RunAndReturn(run func(ctx context.Context, input graphclient.CreateTrustCenterEntityInput, logoFile *graphql.Upload, logoFileMetadata *graphclient.FileMetadataInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateTrustCenterEntity, error)) *MockGraphClient_CreateTrustCenterEntity_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// CreateTrustCenterFaq provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) CreateTrustCenterFaq(ctx context.Context, input graphclient.CreateTrustCenterFAQInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateTrustCenterFaq, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, input, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, input)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for CreateTrustCenterFaq")
+	}
+
+	var r0 *graphclient.CreateTrustCenterFaq
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphclient.CreateTrustCenterFAQInput, ...clientv2.RequestInterceptor) (*graphclient.CreateTrustCenterFaq, error)); ok {
+		return returnFunc(ctx, input, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphclient.CreateTrustCenterFAQInput, ...clientv2.RequestInterceptor) *graphclient.CreateTrustCenterFaq); ok {
+		r0 = returnFunc(ctx, input, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.CreateTrustCenterFaq)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, graphclient.CreateTrustCenterFAQInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, input, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_CreateTrustCenterFaq_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CreateTrustCenterFaq'
+type MockGraphClient_CreateTrustCenterFaq_Call struct {
+	*mock.Call
+}
+
+// CreateTrustCenterFaq is a helper method to define mock.On call
+//   - ctx context.Context
+//   - input graphclient.CreateTrustCenterFAQInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) CreateTrustCenterFaq(ctx any, input any, interceptors ...any) *MockGraphClient_CreateTrustCenterFaq_Call {
+	return &MockGraphClient_CreateTrustCenterFaq_Call{Call: _e.mock.On("CreateTrustCenterFaq",
+		append([]any{ctx, input}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_CreateTrustCenterFaq_Call) Run(run func(ctx context.Context, input graphclient.CreateTrustCenterFAQInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_CreateTrustCenterFaq_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 graphclient.CreateTrustCenterFAQInput
+		if args[1] != nil {
+			arg1 = args[1].(graphclient.CreateTrustCenterFAQInput)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_CreateTrustCenterFaq_Call) Return(createTrustCenterFaq *graphclient.CreateTrustCenterFaq, err error) *MockGraphClient_CreateTrustCenterFaq_Call {
+	_c.Call.Return(createTrustCenterFaq, err)
+	return _c
+}
+
+func (_c *MockGraphClient_CreateTrustCenterFaq_Call) RunAndReturn(run func(ctx context.Context, input graphclient.CreateTrustCenterFAQInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateTrustCenterFaq, error)) *MockGraphClient_CreateTrustCenterFaq_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // CreateTrustCenterNDARequest provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) CreateTrustCenterNDARequest(ctx context.Context, input graphclient.CreateTrustCenterNDARequestInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateTrustCenterNDARequest, error) {
 	var tmpRet mock.Arguments
@@ -16634,6 +17399,172 @@ func (_c *MockGraphClient_CreateUserSetting_Call) Return(createUserSetting *grap
 }
 
 func (_c *MockGraphClient_CreateUserSetting_Call) RunAndReturn(run func(ctx context.Context, input graphclient.CreateUserSettingInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateUserSetting, error)) *MockGraphClient_CreateUserSetting_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// CreateVendorRiskScore provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) CreateVendorRiskScore(ctx context.Context, input graphclient.CreateVendorRiskScoreInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateVendorRiskScore, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, input, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, input)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for CreateVendorRiskScore")
+	}
+
+	var r0 *graphclient.CreateVendorRiskScore
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphclient.CreateVendorRiskScoreInput, ...clientv2.RequestInterceptor) (*graphclient.CreateVendorRiskScore, error)); ok {
+		return returnFunc(ctx, input, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphclient.CreateVendorRiskScoreInput, ...clientv2.RequestInterceptor) *graphclient.CreateVendorRiskScore); ok {
+		r0 = returnFunc(ctx, input, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.CreateVendorRiskScore)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, graphclient.CreateVendorRiskScoreInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, input, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_CreateVendorRiskScore_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CreateVendorRiskScore'
+type MockGraphClient_CreateVendorRiskScore_Call struct {
+	*mock.Call
+}
+
+// CreateVendorRiskScore is a helper method to define mock.On call
+//   - ctx context.Context
+//   - input graphclient.CreateVendorRiskScoreInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) CreateVendorRiskScore(ctx any, input any, interceptors ...any) *MockGraphClient_CreateVendorRiskScore_Call {
+	return &MockGraphClient_CreateVendorRiskScore_Call{Call: _e.mock.On("CreateVendorRiskScore",
+		append([]any{ctx, input}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_CreateVendorRiskScore_Call) Run(run func(ctx context.Context, input graphclient.CreateVendorRiskScoreInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_CreateVendorRiskScore_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 graphclient.CreateVendorRiskScoreInput
+		if args[1] != nil {
+			arg1 = args[1].(graphclient.CreateVendorRiskScoreInput)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_CreateVendorRiskScore_Call) Return(createVendorRiskScore *graphclient.CreateVendorRiskScore, err error) *MockGraphClient_CreateVendorRiskScore_Call {
+	_c.Call.Return(createVendorRiskScore, err)
+	return _c
+}
+
+func (_c *MockGraphClient_CreateVendorRiskScore_Call) RunAndReturn(run func(ctx context.Context, input graphclient.CreateVendorRiskScoreInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateVendorRiskScore, error)) *MockGraphClient_CreateVendorRiskScore_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// CreateVendorScoringConfig provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) CreateVendorScoringConfig(ctx context.Context, input graphclient.CreateVendorScoringConfigInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateVendorScoringConfig, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, input, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, input)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for CreateVendorScoringConfig")
+	}
+
+	var r0 *graphclient.CreateVendorScoringConfig
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphclient.CreateVendorScoringConfigInput, ...clientv2.RequestInterceptor) (*graphclient.CreateVendorScoringConfig, error)); ok {
+		return returnFunc(ctx, input, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphclient.CreateVendorScoringConfigInput, ...clientv2.RequestInterceptor) *graphclient.CreateVendorScoringConfig); ok {
+		r0 = returnFunc(ctx, input, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.CreateVendorScoringConfig)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, graphclient.CreateVendorScoringConfigInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, input, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_CreateVendorScoringConfig_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CreateVendorScoringConfig'
+type MockGraphClient_CreateVendorScoringConfig_Call struct {
+	*mock.Call
+}
+
+// CreateVendorScoringConfig is a helper method to define mock.On call
+//   - ctx context.Context
+//   - input graphclient.CreateVendorScoringConfigInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) CreateVendorScoringConfig(ctx any, input any, interceptors ...any) *MockGraphClient_CreateVendorScoringConfig_Call {
+	return &MockGraphClient_CreateVendorScoringConfig_Call{Call: _e.mock.On("CreateVendorScoringConfig",
+		append([]any{ctx, input}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_CreateVendorScoringConfig_Call) Run(run func(ctx context.Context, input graphclient.CreateVendorScoringConfigInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_CreateVendorScoringConfig_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 graphclient.CreateVendorScoringConfigInput
+		if args[1] != nil {
+			arg1 = args[1].(graphclient.CreateVendorScoringConfigInput)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_CreateVendorScoringConfig_Call) Return(createVendorScoringConfig *graphclient.CreateVendorScoringConfig, err error) *MockGraphClient_CreateVendorScoringConfig_Call {
+	_c.Call.Return(createVendorScoringConfig, err)
+	return _c
+}
+
+func (_c *MockGraphClient_CreateVendorScoringConfig_Call) RunAndReturn(run func(ctx context.Context, input graphclient.CreateVendorScoringConfigInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.CreateVendorScoringConfig, error)) *MockGraphClient_CreateVendorScoringConfig_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -17717,6 +18648,89 @@ func (_c *MockGraphClient_DeleteBulkNotificationTemplate_Call) RunAndReturn(run 
 	return _c
 }
 
+// DeleteBulkSLADefinition provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) DeleteBulkSLADefinition(ctx context.Context, ids []string, interceptors ...clientv2.RequestInterceptor) (*graphclient.DeleteBulkSLADefinition, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, ids, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, ids)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for DeleteBulkSLADefinition")
+	}
+
+	var r0 *graphclient.DeleteBulkSLADefinition
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []string, ...clientv2.RequestInterceptor) (*graphclient.DeleteBulkSLADefinition, error)); ok {
+		return returnFunc(ctx, ids, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []string, ...clientv2.RequestInterceptor) *graphclient.DeleteBulkSLADefinition); ok {
+		r0 = returnFunc(ctx, ids, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.DeleteBulkSLADefinition)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, []string, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, ids, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_DeleteBulkSLADefinition_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DeleteBulkSLADefinition'
+type MockGraphClient_DeleteBulkSLADefinition_Call struct {
+	*mock.Call
+}
+
+// DeleteBulkSLADefinition is a helper method to define mock.On call
+//   - ctx context.Context
+//   - ids []string
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) DeleteBulkSLADefinition(ctx any, ids any, interceptors ...any) *MockGraphClient_DeleteBulkSLADefinition_Call {
+	return &MockGraphClient_DeleteBulkSLADefinition_Call{Call: _e.mock.On("DeleteBulkSLADefinition",
+		append([]any{ctx, ids}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_DeleteBulkSLADefinition_Call) Run(run func(ctx context.Context, ids []string, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_DeleteBulkSLADefinition_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 []string
+		if args[1] != nil {
+			arg1 = args[1].([]string)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_DeleteBulkSLADefinition_Call) Return(deleteBulkSLADefinition *graphclient.DeleteBulkSLADefinition, err error) *MockGraphClient_DeleteBulkSLADefinition_Call {
+	_c.Call.Return(deleteBulkSLADefinition, err)
+	return _c
+}
+
+func (_c *MockGraphClient_DeleteBulkSLADefinition_Call) RunAndReturn(run func(ctx context.Context, ids []string, interceptors ...clientv2.RequestInterceptor) (*graphclient.DeleteBulkSLADefinition, error)) *MockGraphClient_DeleteBulkSLADefinition_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // DeleteBulkSubprocessor provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) DeleteBulkSubprocessor(ctx context.Context, ids []string, interceptors ...clientv2.RequestInterceptor) (*graphclient.DeleteBulkSubprocessor, error) {
 	var tmpRet mock.Arguments
@@ -17883,6 +18897,89 @@ func (_c *MockGraphClient_DeleteBulkSystemDetail_Call) RunAndReturn(run func(ctx
 	return _c
 }
 
+// DeleteBulkTrustCenterFaq provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) DeleteBulkTrustCenterFaq(ctx context.Context, ids []string, interceptors ...clientv2.RequestInterceptor) (*graphclient.DeleteBulkTrustCenterFaq, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, ids, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, ids)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for DeleteBulkTrustCenterFaq")
+	}
+
+	var r0 *graphclient.DeleteBulkTrustCenterFaq
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []string, ...clientv2.RequestInterceptor) (*graphclient.DeleteBulkTrustCenterFaq, error)); ok {
+		return returnFunc(ctx, ids, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []string, ...clientv2.RequestInterceptor) *graphclient.DeleteBulkTrustCenterFaq); ok {
+		r0 = returnFunc(ctx, ids, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.DeleteBulkTrustCenterFaq)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, []string, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, ids, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_DeleteBulkTrustCenterFaq_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DeleteBulkTrustCenterFaq'
+type MockGraphClient_DeleteBulkTrustCenterFaq_Call struct {
+	*mock.Call
+}
+
+// DeleteBulkTrustCenterFaq is a helper method to define mock.On call
+//   - ctx context.Context
+//   - ids []string
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) DeleteBulkTrustCenterFaq(ctx any, ids any, interceptors ...any) *MockGraphClient_DeleteBulkTrustCenterFaq_Call {
+	return &MockGraphClient_DeleteBulkTrustCenterFaq_Call{Call: _e.mock.On("DeleteBulkTrustCenterFaq",
+		append([]any{ctx, ids}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_DeleteBulkTrustCenterFaq_Call) Run(run func(ctx context.Context, ids []string, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_DeleteBulkTrustCenterFaq_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 []string
+		if args[1] != nil {
+			arg1 = args[1].([]string)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_DeleteBulkTrustCenterFaq_Call) Return(deleteBulkTrustCenterFaq *graphclient.DeleteBulkTrustCenterFaq, err error) *MockGraphClient_DeleteBulkTrustCenterFaq_Call {
+	_c.Call.Return(deleteBulkTrustCenterFaq, err)
+	return _c
+}
+
+func (_c *MockGraphClient_DeleteBulkTrustCenterFaq_Call) RunAndReturn(run func(ctx context.Context, ids []string, interceptors ...clientv2.RequestInterceptor) (*graphclient.DeleteBulkTrustCenterFaq, error)) *MockGraphClient_DeleteBulkTrustCenterFaq_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // DeleteBulkTrustCenterSubprocessor provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) DeleteBulkTrustCenterSubprocessor(ctx context.Context, ids []string, interceptors ...clientv2.RequestInterceptor) (*graphclient.DeleteBulkTrustCenterSubprocessor, error) {
 	var tmpRet mock.Arguments
@@ -17962,6 +19059,172 @@ func (_c *MockGraphClient_DeleteBulkTrustCenterSubprocessor_Call) Return(deleteB
 }
 
 func (_c *MockGraphClient_DeleteBulkTrustCenterSubprocessor_Call) RunAndReturn(run func(ctx context.Context, ids []string, interceptors ...clientv2.RequestInterceptor) (*graphclient.DeleteBulkTrustCenterSubprocessor, error)) *MockGraphClient_DeleteBulkTrustCenterSubprocessor_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// DeleteBulkVendorRiskScore provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) DeleteBulkVendorRiskScore(ctx context.Context, ids []string, interceptors ...clientv2.RequestInterceptor) (*graphclient.DeleteBulkVendorRiskScore, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, ids, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, ids)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for DeleteBulkVendorRiskScore")
+	}
+
+	var r0 *graphclient.DeleteBulkVendorRiskScore
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []string, ...clientv2.RequestInterceptor) (*graphclient.DeleteBulkVendorRiskScore, error)); ok {
+		return returnFunc(ctx, ids, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []string, ...clientv2.RequestInterceptor) *graphclient.DeleteBulkVendorRiskScore); ok {
+		r0 = returnFunc(ctx, ids, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.DeleteBulkVendorRiskScore)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, []string, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, ids, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_DeleteBulkVendorRiskScore_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DeleteBulkVendorRiskScore'
+type MockGraphClient_DeleteBulkVendorRiskScore_Call struct {
+	*mock.Call
+}
+
+// DeleteBulkVendorRiskScore is a helper method to define mock.On call
+//   - ctx context.Context
+//   - ids []string
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) DeleteBulkVendorRiskScore(ctx any, ids any, interceptors ...any) *MockGraphClient_DeleteBulkVendorRiskScore_Call {
+	return &MockGraphClient_DeleteBulkVendorRiskScore_Call{Call: _e.mock.On("DeleteBulkVendorRiskScore",
+		append([]any{ctx, ids}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_DeleteBulkVendorRiskScore_Call) Run(run func(ctx context.Context, ids []string, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_DeleteBulkVendorRiskScore_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 []string
+		if args[1] != nil {
+			arg1 = args[1].([]string)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_DeleteBulkVendorRiskScore_Call) Return(deleteBulkVendorRiskScore *graphclient.DeleteBulkVendorRiskScore, err error) *MockGraphClient_DeleteBulkVendorRiskScore_Call {
+	_c.Call.Return(deleteBulkVendorRiskScore, err)
+	return _c
+}
+
+func (_c *MockGraphClient_DeleteBulkVendorRiskScore_Call) RunAndReturn(run func(ctx context.Context, ids []string, interceptors ...clientv2.RequestInterceptor) (*graphclient.DeleteBulkVendorRiskScore, error)) *MockGraphClient_DeleteBulkVendorRiskScore_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// DeleteBulkVendorScoringConfig provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) DeleteBulkVendorScoringConfig(ctx context.Context, ids []string, interceptors ...clientv2.RequestInterceptor) (*graphclient.DeleteBulkVendorScoringConfig, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, ids, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, ids)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for DeleteBulkVendorScoringConfig")
+	}
+
+	var r0 *graphclient.DeleteBulkVendorScoringConfig
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []string, ...clientv2.RequestInterceptor) (*graphclient.DeleteBulkVendorScoringConfig, error)); ok {
+		return returnFunc(ctx, ids, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []string, ...clientv2.RequestInterceptor) *graphclient.DeleteBulkVendorScoringConfig); ok {
+		r0 = returnFunc(ctx, ids, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.DeleteBulkVendorScoringConfig)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, []string, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, ids, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_DeleteBulkVendorScoringConfig_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DeleteBulkVendorScoringConfig'
+type MockGraphClient_DeleteBulkVendorScoringConfig_Call struct {
+	*mock.Call
+}
+
+// DeleteBulkVendorScoringConfig is a helper method to define mock.On call
+//   - ctx context.Context
+//   - ids []string
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) DeleteBulkVendorScoringConfig(ctx any, ids any, interceptors ...any) *MockGraphClient_DeleteBulkVendorScoringConfig_Call {
+	return &MockGraphClient_DeleteBulkVendorScoringConfig_Call{Call: _e.mock.On("DeleteBulkVendorScoringConfig",
+		append([]any{ctx, ids}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_DeleteBulkVendorScoringConfig_Call) Run(run func(ctx context.Context, ids []string, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_DeleteBulkVendorScoringConfig_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 []string
+		if args[1] != nil {
+			arg1 = args[1].([]string)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_DeleteBulkVendorScoringConfig_Call) Return(deleteBulkVendorScoringConfig *graphclient.DeleteBulkVendorScoringConfig, err error) *MockGraphClient_DeleteBulkVendorScoringConfig_Call {
+	_c.Call.Return(deleteBulkVendorScoringConfig, err)
+	return _c
+}
+
+func (_c *MockGraphClient_DeleteBulkVendorScoringConfig_Call) RunAndReturn(run func(ctx context.Context, ids []string, interceptors ...clientv2.RequestInterceptor) (*graphclient.DeleteBulkVendorScoringConfig, error)) *MockGraphClient_DeleteBulkVendorScoringConfig_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -18792,6 +20055,89 @@ func (_c *MockGraphClient_DeleteDNSVerification_Call) Return(deleteDNSVerificati
 }
 
 func (_c *MockGraphClient_DeleteDNSVerification_Call) RunAndReturn(run func(ctx context.Context, deleteDNSVerificationID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.DeleteDNSVerification, error)) *MockGraphClient_DeleteDNSVerification_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// DeleteDemoData provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) DeleteDemoData(ctx context.Context, input graphclient.DeleteDemoDataInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.DeleteDemoData, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, input, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, input)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for DeleteDemoData")
+	}
+
+	var r0 *graphclient.DeleteDemoData
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphclient.DeleteDemoDataInput, ...clientv2.RequestInterceptor) (*graphclient.DeleteDemoData, error)); ok {
+		return returnFunc(ctx, input, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphclient.DeleteDemoDataInput, ...clientv2.RequestInterceptor) *graphclient.DeleteDemoData); ok {
+		r0 = returnFunc(ctx, input, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.DeleteDemoData)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, graphclient.DeleteDemoDataInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, input, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_DeleteDemoData_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DeleteDemoData'
+type MockGraphClient_DeleteDemoData_Call struct {
+	*mock.Call
+}
+
+// DeleteDemoData is a helper method to define mock.On call
+//   - ctx context.Context
+//   - input graphclient.DeleteDemoDataInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) DeleteDemoData(ctx any, input any, interceptors ...any) *MockGraphClient_DeleteDemoData_Call {
+	return &MockGraphClient_DeleteDemoData_Call{Call: _e.mock.On("DeleteDemoData",
+		append([]any{ctx, input}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_DeleteDemoData_Call) Run(run func(ctx context.Context, input graphclient.DeleteDemoDataInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_DeleteDemoData_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 graphclient.DeleteDemoDataInput
+		if args[1] != nil {
+			arg1 = args[1].(graphclient.DeleteDemoDataInput)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_DeleteDemoData_Call) Return(deleteDemoData *graphclient.DeleteDemoData, err error) *MockGraphClient_DeleteDemoData_Call {
+	_c.Call.Return(deleteDemoData, err)
+	return _c
+}
+
+func (_c *MockGraphClient_DeleteDemoData_Call) RunAndReturn(run func(ctx context.Context, input graphclient.DeleteDemoDataInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.DeleteDemoData, error)) *MockGraphClient_DeleteDemoData_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -21867,6 +23213,89 @@ func (_c *MockGraphClient_DeleteRemediation_Call) RunAndReturn(run func(ctx cont
 	return _c
 }
 
+// DeleteReport provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) DeleteReport(ctx context.Context, deleteReportID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.DeleteReport, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, deleteReportID, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, deleteReportID)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for DeleteReport")
+	}
+
+	var r0 *graphclient.DeleteReport
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...clientv2.RequestInterceptor) (*graphclient.DeleteReport, error)); ok {
+		return returnFunc(ctx, deleteReportID, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...clientv2.RequestInterceptor) *graphclient.DeleteReport); ok {
+		r0 = returnFunc(ctx, deleteReportID, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.DeleteReport)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, deleteReportID, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_DeleteReport_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DeleteReport'
+type MockGraphClient_DeleteReport_Call struct {
+	*mock.Call
+}
+
+// DeleteReport is a helper method to define mock.On call
+//   - ctx context.Context
+//   - deleteReportID string
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) DeleteReport(ctx any, deleteReportID any, interceptors ...any) *MockGraphClient_DeleteReport_Call {
+	return &MockGraphClient_DeleteReport_Call{Call: _e.mock.On("DeleteReport",
+		append([]any{ctx, deleteReportID}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_DeleteReport_Call) Run(run func(ctx context.Context, deleteReportID string, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_DeleteReport_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_DeleteReport_Call) Return(deleteReport *graphclient.DeleteReport, err error) *MockGraphClient_DeleteReport_Call {
+	_c.Call.Return(deleteReport, err)
+	return _c
+}
+
+func (_c *MockGraphClient_DeleteReport_Call) RunAndReturn(run func(ctx context.Context, deleteReportID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.DeleteReport, error)) *MockGraphClient_DeleteReport_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // DeleteReview provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) DeleteReview(ctx context.Context, deleteReviewID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.DeleteReview, error) {
 	var tmpRet mock.Arguments
@@ -22033,6 +23462,89 @@ func (_c *MockGraphClient_DeleteRisk_Call) RunAndReturn(run func(ctx context.Con
 	return _c
 }
 
+// DeleteSLADefinition provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) DeleteSLADefinition(ctx context.Context, deleteSLADefinitionID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.DeleteSLADefinition, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, deleteSLADefinitionID, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, deleteSLADefinitionID)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for DeleteSLADefinition")
+	}
+
+	var r0 *graphclient.DeleteSLADefinition
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...clientv2.RequestInterceptor) (*graphclient.DeleteSLADefinition, error)); ok {
+		return returnFunc(ctx, deleteSLADefinitionID, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...clientv2.RequestInterceptor) *graphclient.DeleteSLADefinition); ok {
+		r0 = returnFunc(ctx, deleteSLADefinitionID, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.DeleteSLADefinition)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, deleteSLADefinitionID, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_DeleteSLADefinition_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DeleteSLADefinition'
+type MockGraphClient_DeleteSLADefinition_Call struct {
+	*mock.Call
+}
+
+// DeleteSLADefinition is a helper method to define mock.On call
+//   - ctx context.Context
+//   - deleteSLADefinitionID string
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) DeleteSLADefinition(ctx any, deleteSLADefinitionID any, interceptors ...any) *MockGraphClient_DeleteSLADefinition_Call {
+	return &MockGraphClient_DeleteSLADefinition_Call{Call: _e.mock.On("DeleteSLADefinition",
+		append([]any{ctx, deleteSLADefinitionID}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_DeleteSLADefinition_Call) Run(run func(ctx context.Context, deleteSLADefinitionID string, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_DeleteSLADefinition_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_DeleteSLADefinition_Call) Return(deleteSLADefinition *graphclient.DeleteSLADefinition, err error) *MockGraphClient_DeleteSLADefinition_Call {
+	_c.Call.Return(deleteSLADefinition, err)
+	return _c
+}
+
+func (_c *MockGraphClient_DeleteSLADefinition_Call) RunAndReturn(run func(ctx context.Context, deleteSLADefinitionID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.DeleteSLADefinition, error)) *MockGraphClient_DeleteSLADefinition_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // DeleteScan provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) DeleteScan(ctx context.Context, deleteScanID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.DeleteScan, error) {
 	var tmpRet mock.Arguments
@@ -22112,6 +23624,89 @@ func (_c *MockGraphClient_DeleteScan_Call) Return(deleteScan *graphclient.Delete
 }
 
 func (_c *MockGraphClient_DeleteScan_Call) RunAndReturn(run func(ctx context.Context, deleteScanID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.DeleteScan, error)) *MockGraphClient_DeleteScan_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// DeleteShareLink provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) DeleteShareLink(ctx context.Context, deleteShareLinkID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.DeleteShareLink, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, deleteShareLinkID, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, deleteShareLinkID)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for DeleteShareLink")
+	}
+
+	var r0 *graphclient.DeleteShareLink
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...clientv2.RequestInterceptor) (*graphclient.DeleteShareLink, error)); ok {
+		return returnFunc(ctx, deleteShareLinkID, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...clientv2.RequestInterceptor) *graphclient.DeleteShareLink); ok {
+		r0 = returnFunc(ctx, deleteShareLinkID, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.DeleteShareLink)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, deleteShareLinkID, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_DeleteShareLink_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DeleteShareLink'
+type MockGraphClient_DeleteShareLink_Call struct {
+	*mock.Call
+}
+
+// DeleteShareLink is a helper method to define mock.On call
+//   - ctx context.Context
+//   - deleteShareLinkID string
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) DeleteShareLink(ctx any, deleteShareLinkID any, interceptors ...any) *MockGraphClient_DeleteShareLink_Call {
+	return &MockGraphClient_DeleteShareLink_Call{Call: _e.mock.On("DeleteShareLink",
+		append([]any{ctx, deleteShareLinkID}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_DeleteShareLink_Call) Run(run func(ctx context.Context, deleteShareLinkID string, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_DeleteShareLink_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_DeleteShareLink_Call) Return(deleteShareLink *graphclient.DeleteShareLink, err error) *MockGraphClient_DeleteShareLink_Call {
+	_c.Call.Return(deleteShareLink, err)
+	return _c
+}
+
+func (_c *MockGraphClient_DeleteShareLink_Call) RunAndReturn(run func(ctx context.Context, deleteShareLinkID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.DeleteShareLink, error)) *MockGraphClient_DeleteShareLink_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -23035,6 +24630,172 @@ func (_c *MockGraphClient_DeleteTrustCenterDoc_Call) RunAndReturn(run func(ctx c
 	return _c
 }
 
+// DeleteTrustCenterEntity provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) DeleteTrustCenterEntity(ctx context.Context, deleteTrustCenterEntityID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.DeleteTrustCenterEntity, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, deleteTrustCenterEntityID, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, deleteTrustCenterEntityID)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for DeleteTrustCenterEntity")
+	}
+
+	var r0 *graphclient.DeleteTrustCenterEntity
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...clientv2.RequestInterceptor) (*graphclient.DeleteTrustCenterEntity, error)); ok {
+		return returnFunc(ctx, deleteTrustCenterEntityID, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...clientv2.RequestInterceptor) *graphclient.DeleteTrustCenterEntity); ok {
+		r0 = returnFunc(ctx, deleteTrustCenterEntityID, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.DeleteTrustCenterEntity)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, deleteTrustCenterEntityID, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_DeleteTrustCenterEntity_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DeleteTrustCenterEntity'
+type MockGraphClient_DeleteTrustCenterEntity_Call struct {
+	*mock.Call
+}
+
+// DeleteTrustCenterEntity is a helper method to define mock.On call
+//   - ctx context.Context
+//   - deleteTrustCenterEntityID string
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) DeleteTrustCenterEntity(ctx any, deleteTrustCenterEntityID any, interceptors ...any) *MockGraphClient_DeleteTrustCenterEntity_Call {
+	return &MockGraphClient_DeleteTrustCenterEntity_Call{Call: _e.mock.On("DeleteTrustCenterEntity",
+		append([]any{ctx, deleteTrustCenterEntityID}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_DeleteTrustCenterEntity_Call) Run(run func(ctx context.Context, deleteTrustCenterEntityID string, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_DeleteTrustCenterEntity_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_DeleteTrustCenterEntity_Call) Return(deleteTrustCenterEntity *graphclient.DeleteTrustCenterEntity, err error) *MockGraphClient_DeleteTrustCenterEntity_Call {
+	_c.Call.Return(deleteTrustCenterEntity, err)
+	return _c
+}
+
+func (_c *MockGraphClient_DeleteTrustCenterEntity_Call) RunAndReturn(run func(ctx context.Context, deleteTrustCenterEntityID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.DeleteTrustCenterEntity, error)) *MockGraphClient_DeleteTrustCenterEntity_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// DeleteTrustCenterFaq provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) DeleteTrustCenterFaq(ctx context.Context, deleteTrustCenterFAQId string, interceptors ...clientv2.RequestInterceptor) (*graphclient.DeleteTrustCenterFaq, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, deleteTrustCenterFAQId, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, deleteTrustCenterFAQId)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for DeleteTrustCenterFaq")
+	}
+
+	var r0 *graphclient.DeleteTrustCenterFaq
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...clientv2.RequestInterceptor) (*graphclient.DeleteTrustCenterFaq, error)); ok {
+		return returnFunc(ctx, deleteTrustCenterFAQId, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...clientv2.RequestInterceptor) *graphclient.DeleteTrustCenterFaq); ok {
+		r0 = returnFunc(ctx, deleteTrustCenterFAQId, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.DeleteTrustCenterFaq)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, deleteTrustCenterFAQId, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_DeleteTrustCenterFaq_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DeleteTrustCenterFaq'
+type MockGraphClient_DeleteTrustCenterFaq_Call struct {
+	*mock.Call
+}
+
+// DeleteTrustCenterFaq is a helper method to define mock.On call
+//   - ctx context.Context
+//   - deleteTrustCenterFAQId string
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) DeleteTrustCenterFaq(ctx any, deleteTrustCenterFAQId any, interceptors ...any) *MockGraphClient_DeleteTrustCenterFaq_Call {
+	return &MockGraphClient_DeleteTrustCenterFaq_Call{Call: _e.mock.On("DeleteTrustCenterFaq",
+		append([]any{ctx, deleteTrustCenterFAQId}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_DeleteTrustCenterFaq_Call) Run(run func(ctx context.Context, deleteTrustCenterFAQId string, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_DeleteTrustCenterFaq_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_DeleteTrustCenterFaq_Call) Return(deleteTrustCenterFaq *graphclient.DeleteTrustCenterFaq, err error) *MockGraphClient_DeleteTrustCenterFaq_Call {
+	_c.Call.Return(deleteTrustCenterFaq, err)
+	return _c
+}
+
+func (_c *MockGraphClient_DeleteTrustCenterFaq_Call) RunAndReturn(run func(ctx context.Context, deleteTrustCenterFAQId string, interceptors ...clientv2.RequestInterceptor) (*graphclient.DeleteTrustCenterFaq, error)) *MockGraphClient_DeleteTrustCenterFaq_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // DeleteTrustCenterNDARequest provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) DeleteTrustCenterNDARequest(ctx context.Context, deleteTrustCenterNDARequestID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.DeleteTrustCenterNDARequest, error) {
 	var tmpRet mock.Arguments
@@ -23450,6 +25211,172 @@ func (_c *MockGraphClient_DeleteUser_Call) RunAndReturn(run func(ctx context.Con
 	return _c
 }
 
+// DeleteVendorRiskScore provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) DeleteVendorRiskScore(ctx context.Context, deleteVendorRiskScoreID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.DeleteVendorRiskScore, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, deleteVendorRiskScoreID, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, deleteVendorRiskScoreID)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for DeleteVendorRiskScore")
+	}
+
+	var r0 *graphclient.DeleteVendorRiskScore
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...clientv2.RequestInterceptor) (*graphclient.DeleteVendorRiskScore, error)); ok {
+		return returnFunc(ctx, deleteVendorRiskScoreID, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...clientv2.RequestInterceptor) *graphclient.DeleteVendorRiskScore); ok {
+		r0 = returnFunc(ctx, deleteVendorRiskScoreID, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.DeleteVendorRiskScore)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, deleteVendorRiskScoreID, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_DeleteVendorRiskScore_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DeleteVendorRiskScore'
+type MockGraphClient_DeleteVendorRiskScore_Call struct {
+	*mock.Call
+}
+
+// DeleteVendorRiskScore is a helper method to define mock.On call
+//   - ctx context.Context
+//   - deleteVendorRiskScoreID string
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) DeleteVendorRiskScore(ctx any, deleteVendorRiskScoreID any, interceptors ...any) *MockGraphClient_DeleteVendorRiskScore_Call {
+	return &MockGraphClient_DeleteVendorRiskScore_Call{Call: _e.mock.On("DeleteVendorRiskScore",
+		append([]any{ctx, deleteVendorRiskScoreID}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_DeleteVendorRiskScore_Call) Run(run func(ctx context.Context, deleteVendorRiskScoreID string, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_DeleteVendorRiskScore_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_DeleteVendorRiskScore_Call) Return(deleteVendorRiskScore *graphclient.DeleteVendorRiskScore, err error) *MockGraphClient_DeleteVendorRiskScore_Call {
+	_c.Call.Return(deleteVendorRiskScore, err)
+	return _c
+}
+
+func (_c *MockGraphClient_DeleteVendorRiskScore_Call) RunAndReturn(run func(ctx context.Context, deleteVendorRiskScoreID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.DeleteVendorRiskScore, error)) *MockGraphClient_DeleteVendorRiskScore_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// DeleteVendorScoringConfig provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) DeleteVendorScoringConfig(ctx context.Context, deleteVendorScoringConfigID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.DeleteVendorScoringConfig, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, deleteVendorScoringConfigID, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, deleteVendorScoringConfigID)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for DeleteVendorScoringConfig")
+	}
+
+	var r0 *graphclient.DeleteVendorScoringConfig
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...clientv2.RequestInterceptor) (*graphclient.DeleteVendorScoringConfig, error)); ok {
+		return returnFunc(ctx, deleteVendorScoringConfigID, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...clientv2.RequestInterceptor) *graphclient.DeleteVendorScoringConfig); ok {
+		r0 = returnFunc(ctx, deleteVendorScoringConfigID, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.DeleteVendorScoringConfig)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, deleteVendorScoringConfigID, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_DeleteVendorScoringConfig_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DeleteVendorScoringConfig'
+type MockGraphClient_DeleteVendorScoringConfig_Call struct {
+	*mock.Call
+}
+
+// DeleteVendorScoringConfig is a helper method to define mock.On call
+//   - ctx context.Context
+//   - deleteVendorScoringConfigID string
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) DeleteVendorScoringConfig(ctx any, deleteVendorScoringConfigID any, interceptors ...any) *MockGraphClient_DeleteVendorScoringConfig_Call {
+	return &MockGraphClient_DeleteVendorScoringConfig_Call{Call: _e.mock.On("DeleteVendorScoringConfig",
+		append([]any{ctx, deleteVendorScoringConfigID}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_DeleteVendorScoringConfig_Call) Run(run func(ctx context.Context, deleteVendorScoringConfigID string, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_DeleteVendorScoringConfig_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_DeleteVendorScoringConfig_Call) Return(deleteVendorScoringConfig *graphclient.DeleteVendorScoringConfig, err error) *MockGraphClient_DeleteVendorScoringConfig_Call {
+	_c.Call.Return(deleteVendorScoringConfig, err)
+	return _c
+}
+
+func (_c *MockGraphClient_DeleteVendorScoringConfig_Call) RunAndReturn(run func(ctx context.Context, deleteVendorScoringConfigID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.DeleteVendorScoringConfig, error)) *MockGraphClient_DeleteVendorScoringConfig_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // DeleteVulnerability provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) DeleteVulnerability(ctx context.Context, deleteVulnerabilityID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.DeleteVulnerability, error) {
 	var tmpRet mock.Arguments
@@ -23699,6 +25626,173 @@ func (_c *MockGraphClient_DeleteWorkflowDefinition_Call) RunAndReturn(run func(c
 	return _c
 }
 
+// FindRecords provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) FindRecords(ctx context.Context, q string, first int64, after *string, controls bool, subcontrols bool, programs bool, evidence bool, policies bool, procedures bool, risks bool, tasks bool, vendors bool, assets bool, vulnerabilities bool, findings bool, interceptors ...clientv2.RequestInterceptor) (*graphclient.FindRecords, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, q, first, after, controls, subcontrols, programs, evidence, policies, procedures, risks, tasks, vendors, assets, vulnerabilities, findings, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, q, first, after, controls, subcontrols, programs, evidence, policies, procedures, risks, tasks, vendors, assets, vulnerabilities, findings)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for FindRecords")
+	}
+
+	var r0 *graphclient.FindRecords
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, int64, *string, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, ...clientv2.RequestInterceptor) (*graphclient.FindRecords, error)); ok {
+		return returnFunc(ctx, q, first, after, controls, subcontrols, programs, evidence, policies, procedures, risks, tasks, vendors, assets, vulnerabilities, findings, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, int64, *string, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, ...clientv2.RequestInterceptor) *graphclient.FindRecords); ok {
+		r0 = returnFunc(ctx, q, first, after, controls, subcontrols, programs, evidence, policies, procedures, risks, tasks, vendors, assets, vulnerabilities, findings, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.FindRecords)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string, int64, *string, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, bool, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, q, first, after, controls, subcontrols, programs, evidence, policies, procedures, risks, tasks, vendors, assets, vulnerabilities, findings, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_FindRecords_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'FindRecords'
+type MockGraphClient_FindRecords_Call struct {
+	*mock.Call
+}
+
+// FindRecords is a helper method to define mock.On call
+//   - ctx context.Context
+//   - q string
+//   - first int64
+//   - after *string
+//   - controls bool
+//   - subcontrols bool
+//   - programs bool
+//   - evidence bool
+//   - policies bool
+//   - procedures bool
+//   - risks bool
+//   - tasks bool
+//   - vendors bool
+//   - assets bool
+//   - vulnerabilities bool
+//   - findings bool
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) FindRecords(ctx any, q any, first any, after any, controls any, subcontrols any, programs any, evidence any, policies any, procedures any, risks any, tasks any, vendors any, assets any, vulnerabilities any, findings any, interceptors ...any) *MockGraphClient_FindRecords_Call {
+	return &MockGraphClient_FindRecords_Call{Call: _e.mock.On("FindRecords",
+		append([]any{ctx, q, first, after, controls, subcontrols, programs, evidence, policies, procedures, risks, tasks, vendors, assets, vulnerabilities, findings}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_FindRecords_Call) Run(run func(ctx context.Context, q string, first int64, after *string, controls bool, subcontrols bool, programs bool, evidence bool, policies bool, procedures bool, risks bool, tasks bool, vendors bool, assets bool, vulnerabilities bool, findings bool, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_FindRecords_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 int64
+		if args[2] != nil {
+			arg2 = args[2].(int64)
+		}
+		var arg3 *string
+		if args[3] != nil {
+			arg3 = args[3].(*string)
+		}
+		var arg4 bool
+		if args[4] != nil {
+			arg4 = args[4].(bool)
+		}
+		var arg5 bool
+		if args[5] != nil {
+			arg5 = args[5].(bool)
+		}
+		var arg6 bool
+		if args[6] != nil {
+			arg6 = args[6].(bool)
+		}
+		var arg7 bool
+		if args[7] != nil {
+			arg7 = args[7].(bool)
+		}
+		var arg8 bool
+		if args[8] != nil {
+			arg8 = args[8].(bool)
+		}
+		var arg9 bool
+		if args[9] != nil {
+			arg9 = args[9].(bool)
+		}
+		var arg10 bool
+		if args[10] != nil {
+			arg10 = args[10].(bool)
+		}
+		var arg11 bool
+		if args[11] != nil {
+			arg11 = args[11].(bool)
+		}
+		var arg12 bool
+		if args[12] != nil {
+			arg12 = args[12].(bool)
+		}
+		var arg13 bool
+		if args[13] != nil {
+			arg13 = args[13].(bool)
+		}
+		var arg14 bool
+		if args[14] != nil {
+			arg14 = args[14].(bool)
+		}
+		var arg15 bool
+		if args[15] != nil {
+			arg15 = args[15].(bool)
+		}
+		var arg16 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 16 {
+			variadicArgs = args[16].([]clientv2.RequestInterceptor)
+		}
+		arg16 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4,
+			arg5,
+			arg6,
+			arg7,
+			arg8,
+			arg9,
+			arg10,
+			arg11,
+			arg12,
+			arg13,
+			arg14,
+			arg15,
+			arg16...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_FindRecords_Call) Return(findRecords *graphclient.FindRecords, err error) *MockGraphClient_FindRecords_Call {
+	_c.Call.Return(findRecords, err)
+	return _c
+}
+
+func (_c *MockGraphClient_FindRecords_Call) RunAndReturn(run func(ctx context.Context, q string, first int64, after *string, controls bool, subcontrols bool, programs bool, evidence bool, policies bool, procedures bool, risks bool, tasks bool, vendors bool, assets bool, vulnerabilities bool, findings bool, interceptors ...clientv2.RequestInterceptor) (*graphclient.FindRecords, error)) *MockGraphClient_FindRecords_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // GetAPITokenByID provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) GetAPITokenByID(ctx context.Context, apiTokenID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetAPITokenByID, error) {
 	var tmpRet mock.Arguments
@@ -23783,12 +25877,12 @@ func (_c *MockGraphClient_GetAPITokenByID_Call) RunAndReturn(run func(ctx contex
 }
 
 // GetAPITokens provides a mock function for the type MockGraphClient
-func (_mock *MockGraphClient) GetAPITokens(ctx context.Context, first *int64, last *int64, where *graphclient.APITokenWhereInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetAPITokens, error) {
+func (_mock *MockGraphClient) GetAPITokens(ctx context.Context, where *graphclient.APITokenWhereInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetAPITokens, error) {
 	var tmpRet mock.Arguments
 	if len(interceptors) > 0 {
-		tmpRet = _mock.Called(ctx, first, last, where, interceptors)
+		tmpRet = _mock.Called(ctx, where, interceptors)
 	} else {
-		tmpRet = _mock.Called(ctx, first, last, where)
+		tmpRet = _mock.Called(ctx, where)
 	}
 	ret := tmpRet
 
@@ -23798,18 +25892,18 @@ func (_mock *MockGraphClient) GetAPITokens(ctx context.Context, first *int64, la
 
 	var r0 *graphclient.GetAPITokens
 	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *graphclient.APITokenWhereInput, ...clientv2.RequestInterceptor) (*graphclient.GetAPITokens, error)); ok {
-		return returnFunc(ctx, first, last, where, interceptors...)
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *graphclient.APITokenWhereInput, ...clientv2.RequestInterceptor) (*graphclient.GetAPITokens, error)); ok {
+		return returnFunc(ctx, where, interceptors...)
 	}
-	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *graphclient.APITokenWhereInput, ...clientv2.RequestInterceptor) *graphclient.GetAPITokens); ok {
-		r0 = returnFunc(ctx, first, last, where, interceptors...)
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *graphclient.APITokenWhereInput, ...clientv2.RequestInterceptor) *graphclient.GetAPITokens); ok {
+		r0 = returnFunc(ctx, where, interceptors...)
 	} else {
 		if ret.Get(0) != nil {
 			r0 = ret.Get(0).(*graphclient.GetAPITokens)
 		}
 	}
-	if returnFunc, ok := ret.Get(1).(func(context.Context, *int64, *int64, *graphclient.APITokenWhereInput, ...clientv2.RequestInterceptor) error); ok {
-		r1 = returnFunc(ctx, first, last, where, interceptors...)
+	if returnFunc, ok := ret.Get(1).(func(context.Context, *graphclient.APITokenWhereInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, where, interceptors...)
 	} else {
 		r1 = ret.Error(1)
 	}
@@ -23823,45 +25917,33 @@ type MockGraphClient_GetAPITokens_Call struct {
 
 // GetAPITokens is a helper method to define mock.On call
 //   - ctx context.Context
-//   - first *int64
-//   - last *int64
 //   - where *graphclient.APITokenWhereInput
 //   - interceptors ...clientv2.RequestInterceptor
-func (_e *MockGraphClient_Expecter) GetAPITokens(ctx any, first any, last any, where any, interceptors ...any) *MockGraphClient_GetAPITokens_Call {
+func (_e *MockGraphClient_Expecter) GetAPITokens(ctx any, where any, interceptors ...any) *MockGraphClient_GetAPITokens_Call {
 	return &MockGraphClient_GetAPITokens_Call{Call: _e.mock.On("GetAPITokens",
-		append([]any{ctx, first, last, where}, interceptors...)...)}
+		append([]any{ctx, where}, interceptors...)...)}
 }
 
-func (_c *MockGraphClient_GetAPITokens_Call) Run(run func(ctx context.Context, first *int64, last *int64, where *graphclient.APITokenWhereInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetAPITokens_Call {
+func (_c *MockGraphClient_GetAPITokens_Call) Run(run func(ctx context.Context, where *graphclient.APITokenWhereInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetAPITokens_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
 			arg0 = args[0].(context.Context)
 		}
-		var arg1 *int64
+		var arg1 *graphclient.APITokenWhereInput
 		if args[1] != nil {
-			arg1 = args[1].(*int64)
+			arg1 = args[1].(*graphclient.APITokenWhereInput)
 		}
-		var arg2 *int64
-		if args[2] != nil {
-			arg2 = args[2].(*int64)
-		}
-		var arg3 *graphclient.APITokenWhereInput
-		if args[3] != nil {
-			arg3 = args[3].(*graphclient.APITokenWhereInput)
-		}
-		var arg4 []clientv2.RequestInterceptor
+		var arg2 []clientv2.RequestInterceptor
 		var variadicArgs []clientv2.RequestInterceptor
-		if len(args) > 4 {
-			variadicArgs = args[4].([]clientv2.RequestInterceptor)
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
 		}
-		arg4 = variadicArgs
+		arg2 = variadicArgs
 		run(
 			arg0,
 			arg1,
-			arg2,
-			arg3,
-			arg4...,
+			arg2...,
 		)
 	})
 	return _c
@@ -23872,7 +25954,7 @@ func (_c *MockGraphClient_GetAPITokens_Call) Return(getAPITokens *graphclient.Ge
 	return _c
 }
 
-func (_c *MockGraphClient_GetAPITokens_Call) RunAndReturn(run func(ctx context.Context, first *int64, last *int64, where *graphclient.APITokenWhereInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetAPITokens, error)) *MockGraphClient_GetAPITokens_Call {
+func (_c *MockGraphClient_GetAPITokens_Call) RunAndReturn(run func(ctx context.Context, where *graphclient.APITokenWhereInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetAPITokens, error)) *MockGraphClient_GetAPITokens_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -23961,12 +26043,12 @@ func (_c *MockGraphClient_GetActionPlanByID_Call) RunAndReturn(run func(ctx cont
 }
 
 // GetActionPlans provides a mock function for the type MockGraphClient
-func (_mock *MockGraphClient) GetActionPlans(ctx context.Context, first *int64, last *int64, after *string, before *string, where *graphclient.ActionPlanWhereInput, orderBy []*graphclient.ActionPlanOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetActionPlans, error) {
+func (_mock *MockGraphClient) GetActionPlans(ctx context.Context, where *graphclient.ActionPlanWhereInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetActionPlans, error) {
 	var tmpRet mock.Arguments
 	if len(interceptors) > 0 {
-		tmpRet = _mock.Called(ctx, first, last, after, before, where, orderBy, interceptors)
+		tmpRet = _mock.Called(ctx, where, interceptors)
 	} else {
-		tmpRet = _mock.Called(ctx, first, last, after, before, where, orderBy)
+		tmpRet = _mock.Called(ctx, where)
 	}
 	ret := tmpRet
 
@@ -23976,18 +26058,18 @@ func (_mock *MockGraphClient) GetActionPlans(ctx context.Context, first *int64, 
 
 	var r0 *graphclient.GetActionPlans
 	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *string, *string, *graphclient.ActionPlanWhereInput, []*graphclient.ActionPlanOrder, ...clientv2.RequestInterceptor) (*graphclient.GetActionPlans, error)); ok {
-		return returnFunc(ctx, first, last, after, before, where, orderBy, interceptors...)
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *graphclient.ActionPlanWhereInput, ...clientv2.RequestInterceptor) (*graphclient.GetActionPlans, error)); ok {
+		return returnFunc(ctx, where, interceptors...)
 	}
-	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *string, *string, *graphclient.ActionPlanWhereInput, []*graphclient.ActionPlanOrder, ...clientv2.RequestInterceptor) *graphclient.GetActionPlans); ok {
-		r0 = returnFunc(ctx, first, last, after, before, where, orderBy, interceptors...)
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *graphclient.ActionPlanWhereInput, ...clientv2.RequestInterceptor) *graphclient.GetActionPlans); ok {
+		r0 = returnFunc(ctx, where, interceptors...)
 	} else {
 		if ret.Get(0) != nil {
 			r0 = ret.Get(0).(*graphclient.GetActionPlans)
 		}
 	}
-	if returnFunc, ok := ret.Get(1).(func(context.Context, *int64, *int64, *string, *string, *graphclient.ActionPlanWhereInput, []*graphclient.ActionPlanOrder, ...clientv2.RequestInterceptor) error); ok {
-		r1 = returnFunc(ctx, first, last, after, before, where, orderBy, interceptors...)
+	if returnFunc, ok := ret.Get(1).(func(context.Context, *graphclient.ActionPlanWhereInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, where, interceptors...)
 	} else {
 		r1 = ret.Error(1)
 	}
@@ -24001,63 +26083,33 @@ type MockGraphClient_GetActionPlans_Call struct {
 
 // GetActionPlans is a helper method to define mock.On call
 //   - ctx context.Context
-//   - first *int64
-//   - last *int64
-//   - after *string
-//   - before *string
 //   - where *graphclient.ActionPlanWhereInput
-//   - orderBy []*graphclient.ActionPlanOrder
 //   - interceptors ...clientv2.RequestInterceptor
-func (_e *MockGraphClient_Expecter) GetActionPlans(ctx any, first any, last any, after any, before any, where any, orderBy any, interceptors ...any) *MockGraphClient_GetActionPlans_Call {
+func (_e *MockGraphClient_Expecter) GetActionPlans(ctx any, where any, interceptors ...any) *MockGraphClient_GetActionPlans_Call {
 	return &MockGraphClient_GetActionPlans_Call{Call: _e.mock.On("GetActionPlans",
-		append([]any{ctx, first, last, after, before, where, orderBy}, interceptors...)...)}
+		append([]any{ctx, where}, interceptors...)...)}
 }
 
-func (_c *MockGraphClient_GetActionPlans_Call) Run(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, where *graphclient.ActionPlanWhereInput, orderBy []*graphclient.ActionPlanOrder, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetActionPlans_Call {
+func (_c *MockGraphClient_GetActionPlans_Call) Run(run func(ctx context.Context, where *graphclient.ActionPlanWhereInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetActionPlans_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
 			arg0 = args[0].(context.Context)
 		}
-		var arg1 *int64
+		var arg1 *graphclient.ActionPlanWhereInput
 		if args[1] != nil {
-			arg1 = args[1].(*int64)
+			arg1 = args[1].(*graphclient.ActionPlanWhereInput)
 		}
-		var arg2 *int64
-		if args[2] != nil {
-			arg2 = args[2].(*int64)
-		}
-		var arg3 *string
-		if args[3] != nil {
-			arg3 = args[3].(*string)
-		}
-		var arg4 *string
-		if args[4] != nil {
-			arg4 = args[4].(*string)
-		}
-		var arg5 *graphclient.ActionPlanWhereInput
-		if args[5] != nil {
-			arg5 = args[5].(*graphclient.ActionPlanWhereInput)
-		}
-		var arg6 []*graphclient.ActionPlanOrder
-		if args[6] != nil {
-			arg6 = args[6].([]*graphclient.ActionPlanOrder)
-		}
-		var arg7 []clientv2.RequestInterceptor
+		var arg2 []clientv2.RequestInterceptor
 		var variadicArgs []clientv2.RequestInterceptor
-		if len(args) > 7 {
-			variadicArgs = args[7].([]clientv2.RequestInterceptor)
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
 		}
-		arg7 = variadicArgs
+		arg2 = variadicArgs
 		run(
 			arg0,
 			arg1,
-			arg2,
-			arg3,
-			arg4,
-			arg5,
-			arg6,
-			arg7...,
+			arg2...,
 		)
 	})
 	return _c
@@ -24068,7 +26120,7 @@ func (_c *MockGraphClient_GetActionPlans_Call) Return(getActionPlans *graphclien
 	return _c
 }
 
-func (_c *MockGraphClient_GetActionPlans_Call) RunAndReturn(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, where *graphclient.ActionPlanWhereInput, orderBy []*graphclient.ActionPlanOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetActionPlans, error)) *MockGraphClient_GetActionPlans_Call {
+func (_c *MockGraphClient_GetActionPlans_Call) RunAndReturn(run func(ctx context.Context, where *graphclient.ActionPlanWhereInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetActionPlans, error)) *MockGraphClient_GetActionPlans_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -28674,6 +30726,83 @@ func (_c *MockGraphClient_GetAllOrgSubscriptions_Call) RunAndReturn(run func(ctx
 	return _c
 }
 
+// GetAllOrganizationBrandingSettings provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetAllOrganizationBrandingSettings(ctx context.Context, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetAllOrganizationBrandingSettings, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetAllOrganizationBrandingSettings")
+	}
+
+	var r0 *graphclient.GetAllOrganizationBrandingSettings
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, ...clientv2.RequestInterceptor) (*graphclient.GetAllOrganizationBrandingSettings, error)); ok {
+		return returnFunc(ctx, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, ...clientv2.RequestInterceptor) *graphclient.GetAllOrganizationBrandingSettings); ok {
+		r0 = returnFunc(ctx, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetAllOrganizationBrandingSettings)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetAllOrganizationBrandingSettings_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetAllOrganizationBrandingSettings'
+type MockGraphClient_GetAllOrganizationBrandingSettings_Call struct {
+	*mock.Call
+}
+
+// GetAllOrganizationBrandingSettings is a helper method to define mock.On call
+//   - ctx context.Context
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetAllOrganizationBrandingSettings(ctx any, interceptors ...any) *MockGraphClient_GetAllOrganizationBrandingSettings_Call {
+	return &MockGraphClient_GetAllOrganizationBrandingSettings_Call{Call: _e.mock.On("GetAllOrganizationBrandingSettings",
+		append([]any{ctx}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetAllOrganizationBrandingSettings_Call) Run(run func(ctx context.Context, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetAllOrganizationBrandingSettings_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 1 {
+			variadicArgs = args[1].([]clientv2.RequestInterceptor)
+		}
+		arg1 = variadicArgs
+		run(
+			arg0,
+			arg1...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetAllOrganizationBrandingSettings_Call) Return(getAllOrganizationBrandingSettings *graphclient.GetAllOrganizationBrandingSettings, err error) *MockGraphClient_GetAllOrganizationBrandingSettings_Call {
+	_c.Call.Return(getAllOrganizationBrandingSettings, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetAllOrganizationBrandingSettings_Call) RunAndReturn(run func(ctx context.Context, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetAllOrganizationBrandingSettings, error)) *MockGraphClient_GetAllOrganizationBrandingSettings_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // GetAllOrganizationSettings provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) GetAllOrganizationSettings(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.OrganizationSettingOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetAllOrganizationSettings, error) {
 	var tmpRet mock.Arguments
@@ -29530,6 +31659,113 @@ func (_c *MockGraphClient_GetAllRemediations_Call) RunAndReturn(run func(ctx con
 	return _c
 }
 
+// GetAllReports provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetAllReports(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.ReportOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetAllReports, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, first, last, after, before, orderBy, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, first, last, after, before, orderBy)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetAllReports")
+	}
+
+	var r0 *graphclient.GetAllReports
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *string, *string, []*graphclient.ReportOrder, ...clientv2.RequestInterceptor) (*graphclient.GetAllReports, error)); ok {
+		return returnFunc(ctx, first, last, after, before, orderBy, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *string, *string, []*graphclient.ReportOrder, ...clientv2.RequestInterceptor) *graphclient.GetAllReports); ok {
+		r0 = returnFunc(ctx, first, last, after, before, orderBy, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetAllReports)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, *int64, *int64, *string, *string, []*graphclient.ReportOrder, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, first, last, after, before, orderBy, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetAllReports_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetAllReports'
+type MockGraphClient_GetAllReports_Call struct {
+	*mock.Call
+}
+
+// GetAllReports is a helper method to define mock.On call
+//   - ctx context.Context
+//   - first *int64
+//   - last *int64
+//   - after *string
+//   - before *string
+//   - orderBy []*graphclient.ReportOrder
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetAllReports(ctx any, first any, last any, after any, before any, orderBy any, interceptors ...any) *MockGraphClient_GetAllReports_Call {
+	return &MockGraphClient_GetAllReports_Call{Call: _e.mock.On("GetAllReports",
+		append([]any{ctx, first, last, after, before, orderBy}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetAllReports_Call) Run(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.ReportOrder, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetAllReports_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 *int64
+		if args[1] != nil {
+			arg1 = args[1].(*int64)
+		}
+		var arg2 *int64
+		if args[2] != nil {
+			arg2 = args[2].(*int64)
+		}
+		var arg3 *string
+		if args[3] != nil {
+			arg3 = args[3].(*string)
+		}
+		var arg4 *string
+		if args[4] != nil {
+			arg4 = args[4].(*string)
+		}
+		var arg5 []*graphclient.ReportOrder
+		if args[5] != nil {
+			arg5 = args[5].([]*graphclient.ReportOrder)
+		}
+		var arg6 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 6 {
+			variadicArgs = args[6].([]clientv2.RequestInterceptor)
+		}
+		arg6 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4,
+			arg5,
+			arg6...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetAllReports_Call) Return(getAllReports *graphclient.GetAllReports, err error) *MockGraphClient_GetAllReports_Call {
+	_c.Call.Return(getAllReports, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetAllReports_Call) RunAndReturn(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.ReportOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetAllReports, error)) *MockGraphClient_GetAllReports_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // GetAllReviews provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) GetAllReviews(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.ReviewOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetAllReviews, error) {
 	var tmpRet mock.Arguments
@@ -29744,6 +31980,113 @@ func (_c *MockGraphClient_GetAllRisks_Call) RunAndReturn(run func(ctx context.Co
 	return _c
 }
 
+// GetAllSLADefinitions provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetAllSLADefinitions(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.SLADefinitionOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetAllSLADefinitions, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, first, last, after, before, orderBy, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, first, last, after, before, orderBy)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetAllSLADefinitions")
+	}
+
+	var r0 *graphclient.GetAllSLADefinitions
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *string, *string, []*graphclient.SLADefinitionOrder, ...clientv2.RequestInterceptor) (*graphclient.GetAllSLADefinitions, error)); ok {
+		return returnFunc(ctx, first, last, after, before, orderBy, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *string, *string, []*graphclient.SLADefinitionOrder, ...clientv2.RequestInterceptor) *graphclient.GetAllSLADefinitions); ok {
+		r0 = returnFunc(ctx, first, last, after, before, orderBy, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetAllSLADefinitions)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, *int64, *int64, *string, *string, []*graphclient.SLADefinitionOrder, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, first, last, after, before, orderBy, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetAllSLADefinitions_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetAllSLADefinitions'
+type MockGraphClient_GetAllSLADefinitions_Call struct {
+	*mock.Call
+}
+
+// GetAllSLADefinitions is a helper method to define mock.On call
+//   - ctx context.Context
+//   - first *int64
+//   - last *int64
+//   - after *string
+//   - before *string
+//   - orderBy []*graphclient.SLADefinitionOrder
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetAllSLADefinitions(ctx any, first any, last any, after any, before any, orderBy any, interceptors ...any) *MockGraphClient_GetAllSLADefinitions_Call {
+	return &MockGraphClient_GetAllSLADefinitions_Call{Call: _e.mock.On("GetAllSLADefinitions",
+		append([]any{ctx, first, last, after, before, orderBy}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetAllSLADefinitions_Call) Run(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.SLADefinitionOrder, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetAllSLADefinitions_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 *int64
+		if args[1] != nil {
+			arg1 = args[1].(*int64)
+		}
+		var arg2 *int64
+		if args[2] != nil {
+			arg2 = args[2].(*int64)
+		}
+		var arg3 *string
+		if args[3] != nil {
+			arg3 = args[3].(*string)
+		}
+		var arg4 *string
+		if args[4] != nil {
+			arg4 = args[4].(*string)
+		}
+		var arg5 []*graphclient.SLADefinitionOrder
+		if args[5] != nil {
+			arg5 = args[5].([]*graphclient.SLADefinitionOrder)
+		}
+		var arg6 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 6 {
+			variadicArgs = args[6].([]clientv2.RequestInterceptor)
+		}
+		arg6 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4,
+			arg5,
+			arg6...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetAllSLADefinitions_Call) Return(getAllSLADefinitions *graphclient.GetAllSLADefinitions, err error) *MockGraphClient_GetAllSLADefinitions_Call {
+	_c.Call.Return(getAllSLADefinitions, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetAllSLADefinitions_Call) RunAndReturn(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.SLADefinitionOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetAllSLADefinitions, error)) *MockGraphClient_GetAllSLADefinitions_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // GetAllScans provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) GetAllScans(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.ScanOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetAllScans, error) {
 	var tmpRet mock.Arguments
@@ -29847,6 +32190,113 @@ func (_c *MockGraphClient_GetAllScans_Call) Return(getAllScans *graphclient.GetA
 }
 
 func (_c *MockGraphClient_GetAllScans_Call) RunAndReturn(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.ScanOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetAllScans, error)) *MockGraphClient_GetAllScans_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// GetAllShareLinks provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetAllShareLinks(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.ShareLinkOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetAllShareLinks, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, first, last, after, before, orderBy, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, first, last, after, before, orderBy)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetAllShareLinks")
+	}
+
+	var r0 *graphclient.GetAllShareLinks
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *string, *string, []*graphclient.ShareLinkOrder, ...clientv2.RequestInterceptor) (*graphclient.GetAllShareLinks, error)); ok {
+		return returnFunc(ctx, first, last, after, before, orderBy, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *string, *string, []*graphclient.ShareLinkOrder, ...clientv2.RequestInterceptor) *graphclient.GetAllShareLinks); ok {
+		r0 = returnFunc(ctx, first, last, after, before, orderBy, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetAllShareLinks)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, *int64, *int64, *string, *string, []*graphclient.ShareLinkOrder, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, first, last, after, before, orderBy, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetAllShareLinks_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetAllShareLinks'
+type MockGraphClient_GetAllShareLinks_Call struct {
+	*mock.Call
+}
+
+// GetAllShareLinks is a helper method to define mock.On call
+//   - ctx context.Context
+//   - first *int64
+//   - last *int64
+//   - after *string
+//   - before *string
+//   - orderBy []*graphclient.ShareLinkOrder
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetAllShareLinks(ctx any, first any, last any, after any, before any, orderBy any, interceptors ...any) *MockGraphClient_GetAllShareLinks_Call {
+	return &MockGraphClient_GetAllShareLinks_Call{Call: _e.mock.On("GetAllShareLinks",
+		append([]any{ctx, first, last, after, before, orderBy}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetAllShareLinks_Call) Run(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.ShareLinkOrder, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetAllShareLinks_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 *int64
+		if args[1] != nil {
+			arg1 = args[1].(*int64)
+		}
+		var arg2 *int64
+		if args[2] != nil {
+			arg2 = args[2].(*int64)
+		}
+		var arg3 *string
+		if args[3] != nil {
+			arg3 = args[3].(*string)
+		}
+		var arg4 *string
+		if args[4] != nil {
+			arg4 = args[4].(*string)
+		}
+		var arg5 []*graphclient.ShareLinkOrder
+		if args[5] != nil {
+			arg5 = args[5].([]*graphclient.ShareLinkOrder)
+		}
+		var arg6 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 6 {
+			variadicArgs = args[6].([]clientv2.RequestInterceptor)
+		}
+		arg6 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4,
+			arg5,
+			arg6...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetAllShareLinks_Call) Return(getAllShareLinks *graphclient.GetAllShareLinks, err error) *MockGraphClient_GetAllShareLinks_Call {
+	_c.Call.Return(getAllShareLinks, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetAllShareLinks_Call) RunAndReturn(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.ShareLinkOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetAllShareLinks, error)) *MockGraphClient_GetAllShareLinks_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -31028,6 +33478,113 @@ func (_c *MockGraphClient_GetAllTrustCenterDocs_Call) RunAndReturn(run func(ctx 
 	return _c
 }
 
+// GetAllTrustCenterFaqs provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetAllTrustCenterFaqs(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.TrustCenterFAQOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetAllTrustCenterFaqs, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, first, last, after, before, orderBy, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, first, last, after, before, orderBy)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetAllTrustCenterFaqs")
+	}
+
+	var r0 *graphclient.GetAllTrustCenterFaqs
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *string, *string, []*graphclient.TrustCenterFAQOrder, ...clientv2.RequestInterceptor) (*graphclient.GetAllTrustCenterFaqs, error)); ok {
+		return returnFunc(ctx, first, last, after, before, orderBy, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *string, *string, []*graphclient.TrustCenterFAQOrder, ...clientv2.RequestInterceptor) *graphclient.GetAllTrustCenterFaqs); ok {
+		r0 = returnFunc(ctx, first, last, after, before, orderBy, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetAllTrustCenterFaqs)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, *int64, *int64, *string, *string, []*graphclient.TrustCenterFAQOrder, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, first, last, after, before, orderBy, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetAllTrustCenterFaqs_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetAllTrustCenterFaqs'
+type MockGraphClient_GetAllTrustCenterFaqs_Call struct {
+	*mock.Call
+}
+
+// GetAllTrustCenterFaqs is a helper method to define mock.On call
+//   - ctx context.Context
+//   - first *int64
+//   - last *int64
+//   - after *string
+//   - before *string
+//   - orderBy []*graphclient.TrustCenterFAQOrder
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetAllTrustCenterFaqs(ctx any, first any, last any, after any, before any, orderBy any, interceptors ...any) *MockGraphClient_GetAllTrustCenterFaqs_Call {
+	return &MockGraphClient_GetAllTrustCenterFaqs_Call{Call: _e.mock.On("GetAllTrustCenterFaqs",
+		append([]any{ctx, first, last, after, before, orderBy}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetAllTrustCenterFaqs_Call) Run(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.TrustCenterFAQOrder, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetAllTrustCenterFaqs_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 *int64
+		if args[1] != nil {
+			arg1 = args[1].(*int64)
+		}
+		var arg2 *int64
+		if args[2] != nil {
+			arg2 = args[2].(*int64)
+		}
+		var arg3 *string
+		if args[3] != nil {
+			arg3 = args[3].(*string)
+		}
+		var arg4 *string
+		if args[4] != nil {
+			arg4 = args[4].(*string)
+		}
+		var arg5 []*graphclient.TrustCenterFAQOrder
+		if args[5] != nil {
+			arg5 = args[5].([]*graphclient.TrustCenterFAQOrder)
+		}
+		var arg6 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 6 {
+			variadicArgs = args[6].([]clientv2.RequestInterceptor)
+		}
+		arg6 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4,
+			arg5,
+			arg6...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetAllTrustCenterFaqs_Call) Return(getAllTrustCenterFaqs *graphclient.GetAllTrustCenterFaqs, err error) *MockGraphClient_GetAllTrustCenterFaqs_Call {
+	_c.Call.Return(getAllTrustCenterFaqs, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetAllTrustCenterFaqs_Call) RunAndReturn(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.TrustCenterFAQOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetAllTrustCenterFaqs, error)) *MockGraphClient_GetAllTrustCenterFaqs_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // GetAllTrustCenterNDARequests provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) GetAllTrustCenterNDARequests(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.TrustCenterNDARequestOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetAllTrustCenterNDARequests, error) {
 	var tmpRet mock.Arguments
@@ -31773,6 +34330,220 @@ func (_c *MockGraphClient_GetAllUsers_Call) Return(getAllUsers *graphclient.GetA
 }
 
 func (_c *MockGraphClient_GetAllUsers_Call) RunAndReturn(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.UserOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetAllUsers, error)) *MockGraphClient_GetAllUsers_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// GetAllVendorRiskScores provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetAllVendorRiskScores(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.VendorRiskScoreOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetAllVendorRiskScores, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, first, last, after, before, orderBy, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, first, last, after, before, orderBy)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetAllVendorRiskScores")
+	}
+
+	var r0 *graphclient.GetAllVendorRiskScores
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *string, *string, []*graphclient.VendorRiskScoreOrder, ...clientv2.RequestInterceptor) (*graphclient.GetAllVendorRiskScores, error)); ok {
+		return returnFunc(ctx, first, last, after, before, orderBy, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *string, *string, []*graphclient.VendorRiskScoreOrder, ...clientv2.RequestInterceptor) *graphclient.GetAllVendorRiskScores); ok {
+		r0 = returnFunc(ctx, first, last, after, before, orderBy, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetAllVendorRiskScores)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, *int64, *int64, *string, *string, []*graphclient.VendorRiskScoreOrder, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, first, last, after, before, orderBy, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetAllVendorRiskScores_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetAllVendorRiskScores'
+type MockGraphClient_GetAllVendorRiskScores_Call struct {
+	*mock.Call
+}
+
+// GetAllVendorRiskScores is a helper method to define mock.On call
+//   - ctx context.Context
+//   - first *int64
+//   - last *int64
+//   - after *string
+//   - before *string
+//   - orderBy []*graphclient.VendorRiskScoreOrder
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetAllVendorRiskScores(ctx any, first any, last any, after any, before any, orderBy any, interceptors ...any) *MockGraphClient_GetAllVendorRiskScores_Call {
+	return &MockGraphClient_GetAllVendorRiskScores_Call{Call: _e.mock.On("GetAllVendorRiskScores",
+		append([]any{ctx, first, last, after, before, orderBy}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetAllVendorRiskScores_Call) Run(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.VendorRiskScoreOrder, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetAllVendorRiskScores_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 *int64
+		if args[1] != nil {
+			arg1 = args[1].(*int64)
+		}
+		var arg2 *int64
+		if args[2] != nil {
+			arg2 = args[2].(*int64)
+		}
+		var arg3 *string
+		if args[3] != nil {
+			arg3 = args[3].(*string)
+		}
+		var arg4 *string
+		if args[4] != nil {
+			arg4 = args[4].(*string)
+		}
+		var arg5 []*graphclient.VendorRiskScoreOrder
+		if args[5] != nil {
+			arg5 = args[5].([]*graphclient.VendorRiskScoreOrder)
+		}
+		var arg6 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 6 {
+			variadicArgs = args[6].([]clientv2.RequestInterceptor)
+		}
+		arg6 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4,
+			arg5,
+			arg6...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetAllVendorRiskScores_Call) Return(getAllVendorRiskScores *graphclient.GetAllVendorRiskScores, err error) *MockGraphClient_GetAllVendorRiskScores_Call {
+	_c.Call.Return(getAllVendorRiskScores, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetAllVendorRiskScores_Call) RunAndReturn(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.VendorRiskScoreOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetAllVendorRiskScores, error)) *MockGraphClient_GetAllVendorRiskScores_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// GetAllVendorScoringConfigs provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetAllVendorScoringConfigs(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.VendorScoringConfigOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetAllVendorScoringConfigs, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, first, last, after, before, orderBy, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, first, last, after, before, orderBy)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetAllVendorScoringConfigs")
+	}
+
+	var r0 *graphclient.GetAllVendorScoringConfigs
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *string, *string, []*graphclient.VendorScoringConfigOrder, ...clientv2.RequestInterceptor) (*graphclient.GetAllVendorScoringConfigs, error)); ok {
+		return returnFunc(ctx, first, last, after, before, orderBy, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *string, *string, []*graphclient.VendorScoringConfigOrder, ...clientv2.RequestInterceptor) *graphclient.GetAllVendorScoringConfigs); ok {
+		r0 = returnFunc(ctx, first, last, after, before, orderBy, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetAllVendorScoringConfigs)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, *int64, *int64, *string, *string, []*graphclient.VendorScoringConfigOrder, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, first, last, after, before, orderBy, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetAllVendorScoringConfigs_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetAllVendorScoringConfigs'
+type MockGraphClient_GetAllVendorScoringConfigs_Call struct {
+	*mock.Call
+}
+
+// GetAllVendorScoringConfigs is a helper method to define mock.On call
+//   - ctx context.Context
+//   - first *int64
+//   - last *int64
+//   - after *string
+//   - before *string
+//   - orderBy []*graphclient.VendorScoringConfigOrder
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetAllVendorScoringConfigs(ctx any, first any, last any, after any, before any, orderBy any, interceptors ...any) *MockGraphClient_GetAllVendorScoringConfigs_Call {
+	return &MockGraphClient_GetAllVendorScoringConfigs_Call{Call: _e.mock.On("GetAllVendorScoringConfigs",
+		append([]any{ctx, first, last, after, before, orderBy}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetAllVendorScoringConfigs_Call) Run(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.VendorScoringConfigOrder, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetAllVendorScoringConfigs_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 *int64
+		if args[1] != nil {
+			arg1 = args[1].(*int64)
+		}
+		var arg2 *int64
+		if args[2] != nil {
+			arg2 = args[2].(*int64)
+		}
+		var arg3 *string
+		if args[3] != nil {
+			arg3 = args[3].(*string)
+		}
+		var arg4 *string
+		if args[4] != nil {
+			arg4 = args[4].(*string)
+		}
+		var arg5 []*graphclient.VendorScoringConfigOrder
+		if args[5] != nil {
+			arg5 = args[5].([]*graphclient.VendorScoringConfigOrder)
+		}
+		var arg6 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 6 {
+			variadicArgs = args[6].([]clientv2.RequestInterceptor)
+		}
+		arg6 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4,
+			arg5,
+			arg6...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetAllVendorScoringConfigs_Call) Return(getAllVendorScoringConfigs *graphclient.GetAllVendorScoringConfigs, err error) *MockGraphClient_GetAllVendorScoringConfigs_Call {
+	_c.Call.Return(getAllVendorScoringConfigs, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetAllVendorScoringConfigs_Call) RunAndReturn(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.VendorScoringConfigOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetAllVendorScoringConfigs, error)) *MockGraphClient_GetAllVendorScoringConfigs_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -32629,6 +35400,83 @@ func (_c *MockGraphClient_GetAllWorkflowObjectRefs_Call) Return(getAllWorkflowOb
 }
 
 func (_c *MockGraphClient_GetAllWorkflowObjectRefs_Call) RunAndReturn(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.WorkflowObjectRefOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetAllWorkflowObjectRefs, error)) *MockGraphClient_GetAllWorkflowObjectRefs_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// GetAlltrustCenterEntities provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetAlltrustCenterEntities(ctx context.Context, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetAlltrustCenterEntities, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetAlltrustCenterEntities")
+	}
+
+	var r0 *graphclient.GetAlltrustCenterEntities
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, ...clientv2.RequestInterceptor) (*graphclient.GetAlltrustCenterEntities, error)); ok {
+		return returnFunc(ctx, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, ...clientv2.RequestInterceptor) *graphclient.GetAlltrustCenterEntities); ok {
+		r0 = returnFunc(ctx, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetAlltrustCenterEntities)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetAlltrustCenterEntities_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetAlltrustCenterEntities'
+type MockGraphClient_GetAlltrustCenterEntities_Call struct {
+	*mock.Call
+}
+
+// GetAlltrustCenterEntities is a helper method to define mock.On call
+//   - ctx context.Context
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetAlltrustCenterEntities(ctx any, interceptors ...any) *MockGraphClient_GetAlltrustCenterEntities_Call {
+	return &MockGraphClient_GetAlltrustCenterEntities_Call{Call: _e.mock.On("GetAlltrustCenterEntities",
+		append([]any{ctx}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetAlltrustCenterEntities_Call) Run(run func(ctx context.Context, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetAlltrustCenterEntities_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 1 {
+			variadicArgs = args[1].([]clientv2.RequestInterceptor)
+		}
+		arg1 = variadicArgs
+		run(
+			arg0,
+			arg1...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetAlltrustCenterEntities_Call) Return(getAlltrustCenterEntities *graphclient.GetAlltrustCenterEntities, err error) *MockGraphClient_GetAlltrustCenterEntities_Call {
+	_c.Call.Return(getAlltrustCenterEntities, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetAlltrustCenterEntities_Call) RunAndReturn(run func(ctx context.Context, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetAlltrustCenterEntities, error)) *MockGraphClient_GetAlltrustCenterEntities_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -34088,162 +36936,91 @@ func (_c *MockGraphClient_GetControlByID_Call) RunAndReturn(run func(ctx context
 	return _c
 }
 
-// GetControlCategories provides a mock function for the type MockGraphClient
-func (_mock *MockGraphClient) GetControlCategories(ctx context.Context, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetControlCategories, error) {
+// GetControlDetails provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetControlDetails(ctx context.Context, controlID string, first *int64, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetControlDetails, error) {
 	var tmpRet mock.Arguments
 	if len(interceptors) > 0 {
-		tmpRet = _mock.Called(ctx, interceptors)
+		tmpRet = _mock.Called(ctx, controlID, first, interceptors)
 	} else {
-		tmpRet = _mock.Called(ctx)
+		tmpRet = _mock.Called(ctx, controlID, first)
 	}
 	ret := tmpRet
 
 	if len(ret) == 0 {
-		panic("no return value specified for GetControlCategories")
+		panic("no return value specified for GetControlDetails")
 	}
 
-	var r0 *graphclient.GetControlCategories
+	var r0 *graphclient.GetControlDetails
 	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context, ...clientv2.RequestInterceptor) (*graphclient.GetControlCategories, error)); ok {
-		return returnFunc(ctx, interceptors...)
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, *int64, ...clientv2.RequestInterceptor) (*graphclient.GetControlDetails, error)); ok {
+		return returnFunc(ctx, controlID, first, interceptors...)
 	}
-	if returnFunc, ok := ret.Get(0).(func(context.Context, ...clientv2.RequestInterceptor) *graphclient.GetControlCategories); ok {
-		r0 = returnFunc(ctx, interceptors...)
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, *int64, ...clientv2.RequestInterceptor) *graphclient.GetControlDetails); ok {
+		r0 = returnFunc(ctx, controlID, first, interceptors...)
 	} else {
 		if ret.Get(0) != nil {
-			r0 = ret.Get(0).(*graphclient.GetControlCategories)
+			r0 = ret.Get(0).(*graphclient.GetControlDetails)
 		}
 	}
-	if returnFunc, ok := ret.Get(1).(func(context.Context, ...clientv2.RequestInterceptor) error); ok {
-		r1 = returnFunc(ctx, interceptors...)
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string, *int64, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, controlID, first, interceptors...)
 	} else {
 		r1 = ret.Error(1)
 	}
 	return r0, r1
 }
 
-// MockGraphClient_GetControlCategories_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetControlCategories'
-type MockGraphClient_GetControlCategories_Call struct {
+// MockGraphClient_GetControlDetails_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetControlDetails'
+type MockGraphClient_GetControlDetails_Call struct {
 	*mock.Call
 }
 
-// GetControlCategories is a helper method to define mock.On call
+// GetControlDetails is a helper method to define mock.On call
 //   - ctx context.Context
+//   - controlID string
+//   - first *int64
 //   - interceptors ...clientv2.RequestInterceptor
-func (_e *MockGraphClient_Expecter) GetControlCategories(ctx any, interceptors ...any) *MockGraphClient_GetControlCategories_Call {
-	return &MockGraphClient_GetControlCategories_Call{Call: _e.mock.On("GetControlCategories",
-		append([]any{ctx}, interceptors...)...)}
+func (_e *MockGraphClient_Expecter) GetControlDetails(ctx any, controlID any, first any, interceptors ...any) *MockGraphClient_GetControlDetails_Call {
+	return &MockGraphClient_GetControlDetails_Call{Call: _e.mock.On("GetControlDetails",
+		append([]any{ctx, controlID, first}, interceptors...)...)}
 }
 
-func (_c *MockGraphClient_GetControlCategories_Call) Run(run func(ctx context.Context, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetControlCategories_Call {
+func (_c *MockGraphClient_GetControlDetails_Call) Run(run func(ctx context.Context, controlID string, first *int64, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetControlDetails_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
 			arg0 = args[0].(context.Context)
 		}
-		var arg1 []clientv2.RequestInterceptor
-		var variadicArgs []clientv2.RequestInterceptor
-		if len(args) > 1 {
-			variadicArgs = args[1].([]clientv2.RequestInterceptor)
-		}
-		arg1 = variadicArgs
-		run(
-			arg0,
-			arg1...,
-		)
-	})
-	return _c
-}
-
-func (_c *MockGraphClient_GetControlCategories_Call) Return(getControlCategories *graphclient.GetControlCategories, err error) *MockGraphClient_GetControlCategories_Call {
-	_c.Call.Return(getControlCategories, err)
-	return _c
-}
-
-func (_c *MockGraphClient_GetControlCategories_Call) RunAndReturn(run func(ctx context.Context, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetControlCategories, error)) *MockGraphClient_GetControlCategories_Call {
-	_c.Call.Return(run)
-	return _c
-}
-
-// GetControlCategoriesWithFramework provides a mock function for the type MockGraphClient
-func (_mock *MockGraphClient) GetControlCategoriesWithFramework(ctx context.Context, where *graphclient.ControlWhereInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetControlCategoriesWithFramework, error) {
-	var tmpRet mock.Arguments
-	if len(interceptors) > 0 {
-		tmpRet = _mock.Called(ctx, where, interceptors)
-	} else {
-		tmpRet = _mock.Called(ctx, where)
-	}
-	ret := tmpRet
-
-	if len(ret) == 0 {
-		panic("no return value specified for GetControlCategoriesWithFramework")
-	}
-
-	var r0 *graphclient.GetControlCategoriesWithFramework
-	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context, *graphclient.ControlWhereInput, ...clientv2.RequestInterceptor) (*graphclient.GetControlCategoriesWithFramework, error)); ok {
-		return returnFunc(ctx, where, interceptors...)
-	}
-	if returnFunc, ok := ret.Get(0).(func(context.Context, *graphclient.ControlWhereInput, ...clientv2.RequestInterceptor) *graphclient.GetControlCategoriesWithFramework); ok {
-		r0 = returnFunc(ctx, where, interceptors...)
-	} else {
-		if ret.Get(0) != nil {
-			r0 = ret.Get(0).(*graphclient.GetControlCategoriesWithFramework)
-		}
-	}
-	if returnFunc, ok := ret.Get(1).(func(context.Context, *graphclient.ControlWhereInput, ...clientv2.RequestInterceptor) error); ok {
-		r1 = returnFunc(ctx, where, interceptors...)
-	} else {
-		r1 = ret.Error(1)
-	}
-	return r0, r1
-}
-
-// MockGraphClient_GetControlCategoriesWithFramework_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetControlCategoriesWithFramework'
-type MockGraphClient_GetControlCategoriesWithFramework_Call struct {
-	*mock.Call
-}
-
-// GetControlCategoriesWithFramework is a helper method to define mock.On call
-//   - ctx context.Context
-//   - where *graphclient.ControlWhereInput
-//   - interceptors ...clientv2.RequestInterceptor
-func (_e *MockGraphClient_Expecter) GetControlCategoriesWithFramework(ctx any, where any, interceptors ...any) *MockGraphClient_GetControlCategoriesWithFramework_Call {
-	return &MockGraphClient_GetControlCategoriesWithFramework_Call{Call: _e.mock.On("GetControlCategoriesWithFramework",
-		append([]any{ctx, where}, interceptors...)...)}
-}
-
-func (_c *MockGraphClient_GetControlCategoriesWithFramework_Call) Run(run func(ctx context.Context, where *graphclient.ControlWhereInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetControlCategoriesWithFramework_Call {
-	_c.Call.Run(func(args mock.Arguments) {
-		var arg0 context.Context
-		if args[0] != nil {
-			arg0 = args[0].(context.Context)
-		}
-		var arg1 *graphclient.ControlWhereInput
+		var arg1 string
 		if args[1] != nil {
-			arg1 = args[1].(*graphclient.ControlWhereInput)
+			arg1 = args[1].(string)
 		}
-		var arg2 []clientv2.RequestInterceptor
+		var arg2 *int64
+		if args[2] != nil {
+			arg2 = args[2].(*int64)
+		}
+		var arg3 []clientv2.RequestInterceptor
 		var variadicArgs []clientv2.RequestInterceptor
-		if len(args) > 2 {
-			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		if len(args) > 3 {
+			variadicArgs = args[3].([]clientv2.RequestInterceptor)
 		}
-		arg2 = variadicArgs
+		arg3 = variadicArgs
 		run(
 			arg0,
 			arg1,
-			arg2...,
+			arg2,
+			arg3...,
 		)
 	})
 	return _c
 }
 
-func (_c *MockGraphClient_GetControlCategoriesWithFramework_Call) Return(getControlCategoriesWithFramework *graphclient.GetControlCategoriesWithFramework, err error) *MockGraphClient_GetControlCategoriesWithFramework_Call {
-	_c.Call.Return(getControlCategoriesWithFramework, err)
+func (_c *MockGraphClient_GetControlDetails_Call) Return(getControlDetails *graphclient.GetControlDetails, err error) *MockGraphClient_GetControlDetails_Call {
+	_c.Call.Return(getControlDetails, err)
 	return _c
 }
 
-func (_c *MockGraphClient_GetControlCategoriesWithFramework_Call) RunAndReturn(run func(ctx context.Context, where *graphclient.ControlWhereInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetControlCategoriesWithFramework, error)) *MockGraphClient_GetControlCategoriesWithFramework_Call {
+func (_c *MockGraphClient_GetControlDetails_Call) RunAndReturn(run func(ctx context.Context, controlID string, first *int64, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetControlDetails, error)) *MockGraphClient_GetControlDetails_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -34640,162 +37417,115 @@ func (_c *MockGraphClient_GetControlObjectives_Call) RunAndReturn(run func(ctx c
 	return _c
 }
 
-// GetControlSubcategories provides a mock function for the type MockGraphClient
-func (_mock *MockGraphClient) GetControlSubcategories(ctx context.Context, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetControlSubcategories, error) {
+// GetControlReports provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetControlReports(ctx context.Context, first *int64, last *int64, after *string, before *string, where *graphclient.ControlWhereInput, orderBy []*graphclient.ControlReportOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetControlReports, error) {
 	var tmpRet mock.Arguments
 	if len(interceptors) > 0 {
-		tmpRet = _mock.Called(ctx, interceptors)
+		tmpRet = _mock.Called(ctx, first, last, after, before, where, orderBy, interceptors)
 	} else {
-		tmpRet = _mock.Called(ctx)
+		tmpRet = _mock.Called(ctx, first, last, after, before, where, orderBy)
 	}
 	ret := tmpRet
 
 	if len(ret) == 0 {
-		panic("no return value specified for GetControlSubcategories")
+		panic("no return value specified for GetControlReports")
 	}
 
-	var r0 *graphclient.GetControlSubcategories
+	var r0 *graphclient.GetControlReports
 	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context, ...clientv2.RequestInterceptor) (*graphclient.GetControlSubcategories, error)); ok {
-		return returnFunc(ctx, interceptors...)
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *string, *string, *graphclient.ControlWhereInput, []*graphclient.ControlReportOrder, ...clientv2.RequestInterceptor) (*graphclient.GetControlReports, error)); ok {
+		return returnFunc(ctx, first, last, after, before, where, orderBy, interceptors...)
 	}
-	if returnFunc, ok := ret.Get(0).(func(context.Context, ...clientv2.RequestInterceptor) *graphclient.GetControlSubcategories); ok {
-		r0 = returnFunc(ctx, interceptors...)
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *string, *string, *graphclient.ControlWhereInput, []*graphclient.ControlReportOrder, ...clientv2.RequestInterceptor) *graphclient.GetControlReports); ok {
+		r0 = returnFunc(ctx, first, last, after, before, where, orderBy, interceptors...)
 	} else {
 		if ret.Get(0) != nil {
-			r0 = ret.Get(0).(*graphclient.GetControlSubcategories)
+			r0 = ret.Get(0).(*graphclient.GetControlReports)
 		}
 	}
-	if returnFunc, ok := ret.Get(1).(func(context.Context, ...clientv2.RequestInterceptor) error); ok {
-		r1 = returnFunc(ctx, interceptors...)
+	if returnFunc, ok := ret.Get(1).(func(context.Context, *int64, *int64, *string, *string, *graphclient.ControlWhereInput, []*graphclient.ControlReportOrder, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, first, last, after, before, where, orderBy, interceptors...)
 	} else {
 		r1 = ret.Error(1)
 	}
 	return r0, r1
 }
 
-// MockGraphClient_GetControlSubcategories_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetControlSubcategories'
-type MockGraphClient_GetControlSubcategories_Call struct {
+// MockGraphClient_GetControlReports_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetControlReports'
+type MockGraphClient_GetControlReports_Call struct {
 	*mock.Call
 }
 
-// GetControlSubcategories is a helper method to define mock.On call
+// GetControlReports is a helper method to define mock.On call
 //   - ctx context.Context
-//   - interceptors ...clientv2.RequestInterceptor
-func (_e *MockGraphClient_Expecter) GetControlSubcategories(ctx any, interceptors ...any) *MockGraphClient_GetControlSubcategories_Call {
-	return &MockGraphClient_GetControlSubcategories_Call{Call: _e.mock.On("GetControlSubcategories",
-		append([]any{ctx}, interceptors...)...)}
-}
-
-func (_c *MockGraphClient_GetControlSubcategories_Call) Run(run func(ctx context.Context, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetControlSubcategories_Call {
-	_c.Call.Run(func(args mock.Arguments) {
-		var arg0 context.Context
-		if args[0] != nil {
-			arg0 = args[0].(context.Context)
-		}
-		var arg1 []clientv2.RequestInterceptor
-		var variadicArgs []clientv2.RequestInterceptor
-		if len(args) > 1 {
-			variadicArgs = args[1].([]clientv2.RequestInterceptor)
-		}
-		arg1 = variadicArgs
-		run(
-			arg0,
-			arg1...,
-		)
-	})
-	return _c
-}
-
-func (_c *MockGraphClient_GetControlSubcategories_Call) Return(getControlSubcategories *graphclient.GetControlSubcategories, err error) *MockGraphClient_GetControlSubcategories_Call {
-	_c.Call.Return(getControlSubcategories, err)
-	return _c
-}
-
-func (_c *MockGraphClient_GetControlSubcategories_Call) RunAndReturn(run func(ctx context.Context, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetControlSubcategories, error)) *MockGraphClient_GetControlSubcategories_Call {
-	_c.Call.Return(run)
-	return _c
-}
-
-// GetControlSubcategoriesWithFramework provides a mock function for the type MockGraphClient
-func (_mock *MockGraphClient) GetControlSubcategoriesWithFramework(ctx context.Context, where *graphclient.ControlWhereInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetControlSubcategoriesWithFramework, error) {
-	var tmpRet mock.Arguments
-	if len(interceptors) > 0 {
-		tmpRet = _mock.Called(ctx, where, interceptors)
-	} else {
-		tmpRet = _mock.Called(ctx, where)
-	}
-	ret := tmpRet
-
-	if len(ret) == 0 {
-		panic("no return value specified for GetControlSubcategoriesWithFramework")
-	}
-
-	var r0 *graphclient.GetControlSubcategoriesWithFramework
-	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context, *graphclient.ControlWhereInput, ...clientv2.RequestInterceptor) (*graphclient.GetControlSubcategoriesWithFramework, error)); ok {
-		return returnFunc(ctx, where, interceptors...)
-	}
-	if returnFunc, ok := ret.Get(0).(func(context.Context, *graphclient.ControlWhereInput, ...clientv2.RequestInterceptor) *graphclient.GetControlSubcategoriesWithFramework); ok {
-		r0 = returnFunc(ctx, where, interceptors...)
-	} else {
-		if ret.Get(0) != nil {
-			r0 = ret.Get(0).(*graphclient.GetControlSubcategoriesWithFramework)
-		}
-	}
-	if returnFunc, ok := ret.Get(1).(func(context.Context, *graphclient.ControlWhereInput, ...clientv2.RequestInterceptor) error); ok {
-		r1 = returnFunc(ctx, where, interceptors...)
-	} else {
-		r1 = ret.Error(1)
-	}
-	return r0, r1
-}
-
-// MockGraphClient_GetControlSubcategoriesWithFramework_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetControlSubcategoriesWithFramework'
-type MockGraphClient_GetControlSubcategoriesWithFramework_Call struct {
-	*mock.Call
-}
-
-// GetControlSubcategoriesWithFramework is a helper method to define mock.On call
-//   - ctx context.Context
+//   - first *int64
+//   - last *int64
+//   - after *string
+//   - before *string
 //   - where *graphclient.ControlWhereInput
+//   - orderBy []*graphclient.ControlReportOrder
 //   - interceptors ...clientv2.RequestInterceptor
-func (_e *MockGraphClient_Expecter) GetControlSubcategoriesWithFramework(ctx any, where any, interceptors ...any) *MockGraphClient_GetControlSubcategoriesWithFramework_Call {
-	return &MockGraphClient_GetControlSubcategoriesWithFramework_Call{Call: _e.mock.On("GetControlSubcategoriesWithFramework",
-		append([]any{ctx, where}, interceptors...)...)}
+func (_e *MockGraphClient_Expecter) GetControlReports(ctx any, first any, last any, after any, before any, where any, orderBy any, interceptors ...any) *MockGraphClient_GetControlReports_Call {
+	return &MockGraphClient_GetControlReports_Call{Call: _e.mock.On("GetControlReports",
+		append([]any{ctx, first, last, after, before, where, orderBy}, interceptors...)...)}
 }
 
-func (_c *MockGraphClient_GetControlSubcategoriesWithFramework_Call) Run(run func(ctx context.Context, where *graphclient.ControlWhereInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetControlSubcategoriesWithFramework_Call {
+func (_c *MockGraphClient_GetControlReports_Call) Run(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, where *graphclient.ControlWhereInput, orderBy []*graphclient.ControlReportOrder, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetControlReports_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
 			arg0 = args[0].(context.Context)
 		}
-		var arg1 *graphclient.ControlWhereInput
+		var arg1 *int64
 		if args[1] != nil {
-			arg1 = args[1].(*graphclient.ControlWhereInput)
+			arg1 = args[1].(*int64)
 		}
-		var arg2 []clientv2.RequestInterceptor
+		var arg2 *int64
+		if args[2] != nil {
+			arg2 = args[2].(*int64)
+		}
+		var arg3 *string
+		if args[3] != nil {
+			arg3 = args[3].(*string)
+		}
+		var arg4 *string
+		if args[4] != nil {
+			arg4 = args[4].(*string)
+		}
+		var arg5 *graphclient.ControlWhereInput
+		if args[5] != nil {
+			arg5 = args[5].(*graphclient.ControlWhereInput)
+		}
+		var arg6 []*graphclient.ControlReportOrder
+		if args[6] != nil {
+			arg6 = args[6].([]*graphclient.ControlReportOrder)
+		}
+		var arg7 []clientv2.RequestInterceptor
 		var variadicArgs []clientv2.RequestInterceptor
-		if len(args) > 2 {
-			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		if len(args) > 7 {
+			variadicArgs = args[7].([]clientv2.RequestInterceptor)
 		}
-		arg2 = variadicArgs
+		arg7 = variadicArgs
 		run(
 			arg0,
 			arg1,
-			arg2...,
+			arg2,
+			arg3,
+			arg4,
+			arg5,
+			arg6,
+			arg7...,
 		)
 	})
 	return _c
 }
 
-func (_c *MockGraphClient_GetControlSubcategoriesWithFramework_Call) Return(getControlSubcategoriesWithFramework *graphclient.GetControlSubcategoriesWithFramework, err error) *MockGraphClient_GetControlSubcategoriesWithFramework_Call {
-	_c.Call.Return(getControlSubcategoriesWithFramework, err)
+func (_c *MockGraphClient_GetControlReports_Call) Return(getControlReports *graphclient.GetControlReports, err error) *MockGraphClient_GetControlReports_Call {
+	_c.Call.Return(getControlReports, err)
 	return _c
 }
 
-func (_c *MockGraphClient_GetControlSubcategoriesWithFramework_Call) RunAndReturn(run func(ctx context.Context, where *graphclient.ControlWhereInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetControlSubcategoriesWithFramework, error)) *MockGraphClient_GetControlSubcategoriesWithFramework_Call {
+func (_c *MockGraphClient_GetControlReports_Call) RunAndReturn(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, where *graphclient.ControlWhereInput, orderBy []*graphclient.ControlReportOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetControlReports, error)) *MockGraphClient_GetControlReports_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -34913,100 +37643,110 @@ func (_c *MockGraphClient_GetControls_Call) RunAndReturn(run func(ctx context.Co
 	return _c
 }
 
-// GetControlsGroupByCategory provides a mock function for the type MockGraphClient
-func (_mock *MockGraphClient) GetControlsGroupByCategory(ctx context.Context, first *int64, last *int64, after *string, before *string, where *graphclient.ControlWhereInput, orderBy []*graphclient.ControlOrder, category *string, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetControlsGroupByCategory, error) {
+// GetControlsGroupBy provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetControlsGroupBy(ctx context.Context, field graphclient.ControlGroupByField, first *int64, last *int64, after *string, before *string, where *graphclient.ControlWhereInput, rowsFirst *int64, rowsAfter *string, rowsOrderBy []*graphclient.ControlOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetControlsGroupBy, error) {
 	var tmpRet mock.Arguments
 	if len(interceptors) > 0 {
-		tmpRet = _mock.Called(ctx, first, last, after, before, where, orderBy, category, interceptors)
+		tmpRet = _mock.Called(ctx, field, first, last, after, before, where, rowsFirst, rowsAfter, rowsOrderBy, interceptors)
 	} else {
-		tmpRet = _mock.Called(ctx, first, last, after, before, where, orderBy, category)
+		tmpRet = _mock.Called(ctx, field, first, last, after, before, where, rowsFirst, rowsAfter, rowsOrderBy)
 	}
 	ret := tmpRet
 
 	if len(ret) == 0 {
-		panic("no return value specified for GetControlsGroupByCategory")
+		panic("no return value specified for GetControlsGroupBy")
 	}
 
-	var r0 *graphclient.GetControlsGroupByCategory
+	var r0 *graphclient.GetControlsGroupBy
 	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *string, *string, *graphclient.ControlWhereInput, []*graphclient.ControlOrder, *string, ...clientv2.RequestInterceptor) (*graphclient.GetControlsGroupByCategory, error)); ok {
-		return returnFunc(ctx, first, last, after, before, where, orderBy, category, interceptors...)
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphclient.ControlGroupByField, *int64, *int64, *string, *string, *graphclient.ControlWhereInput, *int64, *string, []*graphclient.ControlOrder, ...clientv2.RequestInterceptor) (*graphclient.GetControlsGroupBy, error)); ok {
+		return returnFunc(ctx, field, first, last, after, before, where, rowsFirst, rowsAfter, rowsOrderBy, interceptors...)
 	}
-	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *string, *string, *graphclient.ControlWhereInput, []*graphclient.ControlOrder, *string, ...clientv2.RequestInterceptor) *graphclient.GetControlsGroupByCategory); ok {
-		r0 = returnFunc(ctx, first, last, after, before, where, orderBy, category, interceptors...)
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphclient.ControlGroupByField, *int64, *int64, *string, *string, *graphclient.ControlWhereInput, *int64, *string, []*graphclient.ControlOrder, ...clientv2.RequestInterceptor) *graphclient.GetControlsGroupBy); ok {
+		r0 = returnFunc(ctx, field, first, last, after, before, where, rowsFirst, rowsAfter, rowsOrderBy, interceptors...)
 	} else {
 		if ret.Get(0) != nil {
-			r0 = ret.Get(0).(*graphclient.GetControlsGroupByCategory)
+			r0 = ret.Get(0).(*graphclient.GetControlsGroupBy)
 		}
 	}
-	if returnFunc, ok := ret.Get(1).(func(context.Context, *int64, *int64, *string, *string, *graphclient.ControlWhereInput, []*graphclient.ControlOrder, *string, ...clientv2.RequestInterceptor) error); ok {
-		r1 = returnFunc(ctx, first, last, after, before, where, orderBy, category, interceptors...)
+	if returnFunc, ok := ret.Get(1).(func(context.Context, graphclient.ControlGroupByField, *int64, *int64, *string, *string, *graphclient.ControlWhereInput, *int64, *string, []*graphclient.ControlOrder, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, field, first, last, after, before, where, rowsFirst, rowsAfter, rowsOrderBy, interceptors...)
 	} else {
 		r1 = ret.Error(1)
 	}
 	return r0, r1
 }
 
-// MockGraphClient_GetControlsGroupByCategory_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetControlsGroupByCategory'
-type MockGraphClient_GetControlsGroupByCategory_Call struct {
+// MockGraphClient_GetControlsGroupBy_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetControlsGroupBy'
+type MockGraphClient_GetControlsGroupBy_Call struct {
 	*mock.Call
 }
 
-// GetControlsGroupByCategory is a helper method to define mock.On call
+// GetControlsGroupBy is a helper method to define mock.On call
 //   - ctx context.Context
+//   - field graphclient.ControlGroupByField
 //   - first *int64
 //   - last *int64
 //   - after *string
 //   - before *string
 //   - where *graphclient.ControlWhereInput
-//   - orderBy []*graphclient.ControlOrder
-//   - category *string
+//   - rowsFirst *int64
+//   - rowsAfter *string
+//   - rowsOrderBy []*graphclient.ControlOrder
 //   - interceptors ...clientv2.RequestInterceptor
-func (_e *MockGraphClient_Expecter) GetControlsGroupByCategory(ctx any, first any, last any, after any, before any, where any, orderBy any, category any, interceptors ...any) *MockGraphClient_GetControlsGroupByCategory_Call {
-	return &MockGraphClient_GetControlsGroupByCategory_Call{Call: _e.mock.On("GetControlsGroupByCategory",
-		append([]any{ctx, first, last, after, before, where, orderBy, category}, interceptors...)...)}
+func (_e *MockGraphClient_Expecter) GetControlsGroupBy(ctx any, field any, first any, last any, after any, before any, where any, rowsFirst any, rowsAfter any, rowsOrderBy any, interceptors ...any) *MockGraphClient_GetControlsGroupBy_Call {
+	return &MockGraphClient_GetControlsGroupBy_Call{Call: _e.mock.On("GetControlsGroupBy",
+		append([]any{ctx, field, first, last, after, before, where, rowsFirst, rowsAfter, rowsOrderBy}, interceptors...)...)}
 }
 
-func (_c *MockGraphClient_GetControlsGroupByCategory_Call) Run(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, where *graphclient.ControlWhereInput, orderBy []*graphclient.ControlOrder, category *string, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetControlsGroupByCategory_Call {
+func (_c *MockGraphClient_GetControlsGroupBy_Call) Run(run func(ctx context.Context, field graphclient.ControlGroupByField, first *int64, last *int64, after *string, before *string, where *graphclient.ControlWhereInput, rowsFirst *int64, rowsAfter *string, rowsOrderBy []*graphclient.ControlOrder, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetControlsGroupBy_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
 			arg0 = args[0].(context.Context)
 		}
-		var arg1 *int64
+		var arg1 graphclient.ControlGroupByField
 		if args[1] != nil {
-			arg1 = args[1].(*int64)
+			arg1 = args[1].(graphclient.ControlGroupByField)
 		}
 		var arg2 *int64
 		if args[2] != nil {
 			arg2 = args[2].(*int64)
 		}
-		var arg3 *string
+		var arg3 *int64
 		if args[3] != nil {
-			arg3 = args[3].(*string)
+			arg3 = args[3].(*int64)
 		}
 		var arg4 *string
 		if args[4] != nil {
 			arg4 = args[4].(*string)
 		}
-		var arg5 *graphclient.ControlWhereInput
+		var arg5 *string
 		if args[5] != nil {
-			arg5 = args[5].(*graphclient.ControlWhereInput)
+			arg5 = args[5].(*string)
 		}
-		var arg6 []*graphclient.ControlOrder
+		var arg6 *graphclient.ControlWhereInput
 		if args[6] != nil {
-			arg6 = args[6].([]*graphclient.ControlOrder)
+			arg6 = args[6].(*graphclient.ControlWhereInput)
 		}
-		var arg7 *string
+		var arg7 *int64
 		if args[7] != nil {
-			arg7 = args[7].(*string)
+			arg7 = args[7].(*int64)
 		}
-		var arg8 []clientv2.RequestInterceptor
+		var arg8 *string
+		if args[8] != nil {
+			arg8 = args[8].(*string)
+		}
+		var arg9 []*graphclient.ControlOrder
+		if args[9] != nil {
+			arg9 = args[9].([]*graphclient.ControlOrder)
+		}
+		var arg10 []clientv2.RequestInterceptor
 		var variadicArgs []clientv2.RequestInterceptor
-		if len(args) > 8 {
-			variadicArgs = args[8].([]clientv2.RequestInterceptor)
+		if len(args) > 10 {
+			variadicArgs = args[10].([]clientv2.RequestInterceptor)
 		}
-		arg8 = variadicArgs
+		arg10 = variadicArgs
 		run(
 			arg0,
 			arg1,
@@ -35016,18 +37756,20 @@ func (_c *MockGraphClient_GetControlsGroupByCategory_Call) Run(run func(ctx cont
 			arg5,
 			arg6,
 			arg7,
-			arg8...,
+			arg8,
+			arg9,
+			arg10...,
 		)
 	})
 	return _c
 }
 
-func (_c *MockGraphClient_GetControlsGroupByCategory_Call) Return(getControlsGroupByCategory *graphclient.GetControlsGroupByCategory, err error) *MockGraphClient_GetControlsGroupByCategory_Call {
-	_c.Call.Return(getControlsGroupByCategory, err)
+func (_c *MockGraphClient_GetControlsGroupBy_Call) Return(getControlsGroupBy *graphclient.GetControlsGroupBy, err error) *MockGraphClient_GetControlsGroupBy_Call {
+	_c.Call.Return(getControlsGroupBy, err)
 	return _c
 }
 
-func (_c *MockGraphClient_GetControlsGroupByCategory_Call) RunAndReturn(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, where *graphclient.ControlWhereInput, orderBy []*graphclient.ControlOrder, category *string, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetControlsGroupByCategory, error)) *MockGraphClient_GetControlsGroupByCategory_Call {
+func (_c *MockGraphClient_GetControlsGroupBy_Call) RunAndReturn(run func(ctx context.Context, field graphclient.ControlGroupByField, first *int64, last *int64, after *string, before *string, where *graphclient.ControlWhereInput, rowsFirst *int64, rowsAfter *string, rowsOrderBy []*graphclient.ControlOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetControlsGroupBy, error)) *MockGraphClient_GetControlsGroupBy_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -36778,6 +39520,119 @@ func (_c *MockGraphClient_GetEntities_Call) RunAndReturn(run func(ctx context.Co
 	return _c
 }
 
+// GetEntitiesCatalog provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetEntitiesCatalog(ctx context.Context, first *int64, last *int64, after *string, before *string, where *graphclient.EntityWhereInput, orderBy []*graphclient.EntityOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetEntitiesCatalog, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, first, last, after, before, where, orderBy, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, first, last, after, before, where, orderBy)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetEntitiesCatalog")
+	}
+
+	var r0 *graphclient.GetEntitiesCatalog
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *string, *string, *graphclient.EntityWhereInput, []*graphclient.EntityOrder, ...clientv2.RequestInterceptor) (*graphclient.GetEntitiesCatalog, error)); ok {
+		return returnFunc(ctx, first, last, after, before, where, orderBy, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *string, *string, *graphclient.EntityWhereInput, []*graphclient.EntityOrder, ...clientv2.RequestInterceptor) *graphclient.GetEntitiesCatalog); ok {
+		r0 = returnFunc(ctx, first, last, after, before, where, orderBy, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetEntitiesCatalog)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, *int64, *int64, *string, *string, *graphclient.EntityWhereInput, []*graphclient.EntityOrder, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, first, last, after, before, where, orderBy, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetEntitiesCatalog_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetEntitiesCatalog'
+type MockGraphClient_GetEntitiesCatalog_Call struct {
+	*mock.Call
+}
+
+// GetEntitiesCatalog is a helper method to define mock.On call
+//   - ctx context.Context
+//   - first *int64
+//   - last *int64
+//   - after *string
+//   - before *string
+//   - where *graphclient.EntityWhereInput
+//   - orderBy []*graphclient.EntityOrder
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetEntitiesCatalog(ctx any, first any, last any, after any, before any, where any, orderBy any, interceptors ...any) *MockGraphClient_GetEntitiesCatalog_Call {
+	return &MockGraphClient_GetEntitiesCatalog_Call{Call: _e.mock.On("GetEntitiesCatalog",
+		append([]any{ctx, first, last, after, before, where, orderBy}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetEntitiesCatalog_Call) Run(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, where *graphclient.EntityWhereInput, orderBy []*graphclient.EntityOrder, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetEntitiesCatalog_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 *int64
+		if args[1] != nil {
+			arg1 = args[1].(*int64)
+		}
+		var arg2 *int64
+		if args[2] != nil {
+			arg2 = args[2].(*int64)
+		}
+		var arg3 *string
+		if args[3] != nil {
+			arg3 = args[3].(*string)
+		}
+		var arg4 *string
+		if args[4] != nil {
+			arg4 = args[4].(*string)
+		}
+		var arg5 *graphclient.EntityWhereInput
+		if args[5] != nil {
+			arg5 = args[5].(*graphclient.EntityWhereInput)
+		}
+		var arg6 []*graphclient.EntityOrder
+		if args[6] != nil {
+			arg6 = args[6].([]*graphclient.EntityOrder)
+		}
+		var arg7 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 7 {
+			variadicArgs = args[7].([]clientv2.RequestInterceptor)
+		}
+		arg7 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4,
+			arg5,
+			arg6,
+			arg7...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetEntitiesCatalog_Call) Return(getEntitiesCatalog *graphclient.GetEntitiesCatalog, err error) *MockGraphClient_GetEntitiesCatalog_Call {
+	_c.Call.Return(getEntitiesCatalog, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetEntitiesCatalog_Call) RunAndReturn(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, where *graphclient.EntityWhereInput, orderBy []*graphclient.EntityOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetEntitiesCatalog, error)) *MockGraphClient_GetEntitiesCatalog_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // GetEntityByID provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) GetEntityByID(ctx context.Context, entityID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetEntityByID, error) {
 	var tmpRet mock.Arguments
@@ -36857,6 +39712,95 @@ func (_c *MockGraphClient_GetEntityByID_Call) Return(getEntityByID *graphclient.
 }
 
 func (_c *MockGraphClient_GetEntityByID_Call) RunAndReturn(run func(ctx context.Context, entityID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetEntityByID, error)) *MockGraphClient_GetEntityByID_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// GetEntityDetails provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetEntityDetails(ctx context.Context, entityID string, first *int64, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetEntityDetails, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, entityID, first, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, entityID, first)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetEntityDetails")
+	}
+
+	var r0 *graphclient.GetEntityDetails
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, *int64, ...clientv2.RequestInterceptor) (*graphclient.GetEntityDetails, error)); ok {
+		return returnFunc(ctx, entityID, first, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, *int64, ...clientv2.RequestInterceptor) *graphclient.GetEntityDetails); ok {
+		r0 = returnFunc(ctx, entityID, first, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetEntityDetails)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string, *int64, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, entityID, first, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetEntityDetails_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetEntityDetails'
+type MockGraphClient_GetEntityDetails_Call struct {
+	*mock.Call
+}
+
+// GetEntityDetails is a helper method to define mock.On call
+//   - ctx context.Context
+//   - entityID string
+//   - first *int64
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetEntityDetails(ctx any, entityID any, first any, interceptors ...any) *MockGraphClient_GetEntityDetails_Call {
+	return &MockGraphClient_GetEntityDetails_Call{Call: _e.mock.On("GetEntityDetails",
+		append([]any{ctx, entityID, first}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetEntityDetails_Call) Run(run func(ctx context.Context, entityID string, first *int64, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetEntityDetails_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 *int64
+		if args[2] != nil {
+			arg2 = args[2].(*int64)
+		}
+		var arg3 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 3 {
+			variadicArgs = args[3].([]clientv2.RequestInterceptor)
+		}
+		arg3 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetEntityDetails_Call) Return(getEntityDetails *graphclient.GetEntityDetails, err error) *MockGraphClient_GetEntityDetails_Call {
+	_c.Call.Return(getEntityDetails, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetEntityDetails_Call) RunAndReturn(run func(ctx context.Context, entityID string, first *int64, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetEntityDetails, error)) *MockGraphClient_GetEntityDetails_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -37336,6 +40280,95 @@ func (_c *MockGraphClient_GetEvidenceByID_Call) RunAndReturn(run func(ctx contex
 	return _c
 }
 
+// GetEvidenceDetails provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetEvidenceDetails(ctx context.Context, evidenceID string, first *int64, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetEvidenceDetails, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, evidenceID, first, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, evidenceID, first)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetEvidenceDetails")
+	}
+
+	var r0 *graphclient.GetEvidenceDetails
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, *int64, ...clientv2.RequestInterceptor) (*graphclient.GetEvidenceDetails, error)); ok {
+		return returnFunc(ctx, evidenceID, first, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, *int64, ...clientv2.RequestInterceptor) *graphclient.GetEvidenceDetails); ok {
+		r0 = returnFunc(ctx, evidenceID, first, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetEvidenceDetails)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string, *int64, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, evidenceID, first, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetEvidenceDetails_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetEvidenceDetails'
+type MockGraphClient_GetEvidenceDetails_Call struct {
+	*mock.Call
+}
+
+// GetEvidenceDetails is a helper method to define mock.On call
+//   - ctx context.Context
+//   - evidenceID string
+//   - first *int64
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetEvidenceDetails(ctx any, evidenceID any, first any, interceptors ...any) *MockGraphClient_GetEvidenceDetails_Call {
+	return &MockGraphClient_GetEvidenceDetails_Call{Call: _e.mock.On("GetEvidenceDetails",
+		append([]any{ctx, evidenceID, first}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetEvidenceDetails_Call) Run(run func(ctx context.Context, evidenceID string, first *int64, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetEvidenceDetails_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 *int64
+		if args[2] != nil {
+			arg2 = args[2].(*int64)
+		}
+		var arg3 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 3 {
+			variadicArgs = args[3].([]clientv2.RequestInterceptor)
+		}
+		arg3 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetEvidenceDetails_Call) Return(getEvidenceDetails *graphclient.GetEvidenceDetails, err error) *MockGraphClient_GetEvidenceDetails_Call {
+	_c.Call.Return(getEvidenceDetails, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetEvidenceDetails_Call) RunAndReturn(run func(ctx context.Context, evidenceID string, first *int64, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetEvidenceDetails, error)) *MockGraphClient_GetEvidenceDetails_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // GetEvidences provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) GetEvidences(ctx context.Context, first *int64, last *int64, after *string, before *string, where *graphclient.EvidenceWhereInput, orderBy []*graphclient.EvidenceOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetEvidences, error) {
 	var tmpRet mock.Arguments
@@ -37449,6 +40482,226 @@ func (_c *MockGraphClient_GetEvidences_Call) RunAndReturn(run func(ctx context.C
 	return _c
 }
 
+// GetEvidencesWithControls provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetEvidencesWithControls(ctx context.Context, first *int64, last *int64, after *string, before *string, where *graphclient.EvidenceWhereInput, orderBy []*graphclient.EvidenceOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetEvidencesWithControls, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, first, last, after, before, where, orderBy, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, first, last, after, before, where, orderBy)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetEvidencesWithControls")
+	}
+
+	var r0 *graphclient.GetEvidencesWithControls
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *string, *string, *graphclient.EvidenceWhereInput, []*graphclient.EvidenceOrder, ...clientv2.RequestInterceptor) (*graphclient.GetEvidencesWithControls, error)); ok {
+		return returnFunc(ctx, first, last, after, before, where, orderBy, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *string, *string, *graphclient.EvidenceWhereInput, []*graphclient.EvidenceOrder, ...clientv2.RequestInterceptor) *graphclient.GetEvidencesWithControls); ok {
+		r0 = returnFunc(ctx, first, last, after, before, where, orderBy, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetEvidencesWithControls)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, *int64, *int64, *string, *string, *graphclient.EvidenceWhereInput, []*graphclient.EvidenceOrder, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, first, last, after, before, where, orderBy, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetEvidencesWithControls_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetEvidencesWithControls'
+type MockGraphClient_GetEvidencesWithControls_Call struct {
+	*mock.Call
+}
+
+// GetEvidencesWithControls is a helper method to define mock.On call
+//   - ctx context.Context
+//   - first *int64
+//   - last *int64
+//   - after *string
+//   - before *string
+//   - where *graphclient.EvidenceWhereInput
+//   - orderBy []*graphclient.EvidenceOrder
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetEvidencesWithControls(ctx any, first any, last any, after any, before any, where any, orderBy any, interceptors ...any) *MockGraphClient_GetEvidencesWithControls_Call {
+	return &MockGraphClient_GetEvidencesWithControls_Call{Call: _e.mock.On("GetEvidencesWithControls",
+		append([]any{ctx, first, last, after, before, where, orderBy}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetEvidencesWithControls_Call) Run(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, where *graphclient.EvidenceWhereInput, orderBy []*graphclient.EvidenceOrder, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetEvidencesWithControls_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 *int64
+		if args[1] != nil {
+			arg1 = args[1].(*int64)
+		}
+		var arg2 *int64
+		if args[2] != nil {
+			arg2 = args[2].(*int64)
+		}
+		var arg3 *string
+		if args[3] != nil {
+			arg3 = args[3].(*string)
+		}
+		var arg4 *string
+		if args[4] != nil {
+			arg4 = args[4].(*string)
+		}
+		var arg5 *graphclient.EvidenceWhereInput
+		if args[5] != nil {
+			arg5 = args[5].(*graphclient.EvidenceWhereInput)
+		}
+		var arg6 []*graphclient.EvidenceOrder
+		if args[6] != nil {
+			arg6 = args[6].([]*graphclient.EvidenceOrder)
+		}
+		var arg7 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 7 {
+			variadicArgs = args[7].([]clientv2.RequestInterceptor)
+		}
+		arg7 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4,
+			arg5,
+			arg6,
+			arg7...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetEvidencesWithControls_Call) Return(getEvidencesWithControls *graphclient.GetEvidencesWithControls, err error) *MockGraphClient_GetEvidencesWithControls_Call {
+	_c.Call.Return(getEvidencesWithControls, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetEvidencesWithControls_Call) RunAndReturn(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, where *graphclient.EvidenceWhereInput, orderBy []*graphclient.EvidenceOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetEvidencesWithControls, error)) *MockGraphClient_GetEvidencesWithControls_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// GetEvidencesWithLinks provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetEvidencesWithLinks(ctx context.Context, first *int64, where *graphclient.EvidenceWhereInput, linksFirst *int64, filesFirst *int64, fileWhere *graphclient.FileWhereInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetEvidencesWithLinks, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, first, where, linksFirst, filesFirst, fileWhere, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, first, where, linksFirst, filesFirst, fileWhere)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetEvidencesWithLinks")
+	}
+
+	var r0 *graphclient.GetEvidencesWithLinks
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *graphclient.EvidenceWhereInput, *int64, *int64, *graphclient.FileWhereInput, ...clientv2.RequestInterceptor) (*graphclient.GetEvidencesWithLinks, error)); ok {
+		return returnFunc(ctx, first, where, linksFirst, filesFirst, fileWhere, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *graphclient.EvidenceWhereInput, *int64, *int64, *graphclient.FileWhereInput, ...clientv2.RequestInterceptor) *graphclient.GetEvidencesWithLinks); ok {
+		r0 = returnFunc(ctx, first, where, linksFirst, filesFirst, fileWhere, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetEvidencesWithLinks)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, *int64, *graphclient.EvidenceWhereInput, *int64, *int64, *graphclient.FileWhereInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, first, where, linksFirst, filesFirst, fileWhere, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetEvidencesWithLinks_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetEvidencesWithLinks'
+type MockGraphClient_GetEvidencesWithLinks_Call struct {
+	*mock.Call
+}
+
+// GetEvidencesWithLinks is a helper method to define mock.On call
+//   - ctx context.Context
+//   - first *int64
+//   - where *graphclient.EvidenceWhereInput
+//   - linksFirst *int64
+//   - filesFirst *int64
+//   - fileWhere *graphclient.FileWhereInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetEvidencesWithLinks(ctx any, first any, where any, linksFirst any, filesFirst any, fileWhere any, interceptors ...any) *MockGraphClient_GetEvidencesWithLinks_Call {
+	return &MockGraphClient_GetEvidencesWithLinks_Call{Call: _e.mock.On("GetEvidencesWithLinks",
+		append([]any{ctx, first, where, linksFirst, filesFirst, fileWhere}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetEvidencesWithLinks_Call) Run(run func(ctx context.Context, first *int64, where *graphclient.EvidenceWhereInput, linksFirst *int64, filesFirst *int64, fileWhere *graphclient.FileWhereInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetEvidencesWithLinks_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 *int64
+		if args[1] != nil {
+			arg1 = args[1].(*int64)
+		}
+		var arg2 *graphclient.EvidenceWhereInput
+		if args[2] != nil {
+			arg2 = args[2].(*graphclient.EvidenceWhereInput)
+		}
+		var arg3 *int64
+		if args[3] != nil {
+			arg3 = args[3].(*int64)
+		}
+		var arg4 *int64
+		if args[4] != nil {
+			arg4 = args[4].(*int64)
+		}
+		var arg5 *graphclient.FileWhereInput
+		if args[5] != nil {
+			arg5 = args[5].(*graphclient.FileWhereInput)
+		}
+		var arg6 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 6 {
+			variadicArgs = args[6].([]clientv2.RequestInterceptor)
+		}
+		arg6 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4,
+			arg5,
+			arg6...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetEvidencesWithLinks_Call) Return(getEvidencesWithLinks *graphclient.GetEvidencesWithLinks, err error) *MockGraphClient_GetEvidencesWithLinks_Call {
+	_c.Call.Return(getEvidencesWithLinks, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetEvidencesWithLinks_Call) RunAndReturn(run func(ctx context.Context, first *int64, where *graphclient.EvidenceWhereInput, linksFirst *int64, filesFirst *int64, fileWhere *graphclient.FileWhereInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetEvidencesWithLinks, error)) *MockGraphClient_GetEvidencesWithLinks_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // GetExportByID provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) GetExportByID(ctx context.Context, exportID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetExportByID, error) {
 	var tmpRet mock.Arguments
@@ -37528,6 +40781,95 @@ func (_c *MockGraphClient_GetExportByID_Call) Return(getExportByID *graphclient.
 }
 
 func (_c *MockGraphClient_GetExportByID_Call) RunAndReturn(run func(ctx context.Context, exportID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetExportByID, error)) *MockGraphClient_GetExportByID_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// GetExportWithFiles provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetExportWithFiles(ctx context.Context, exportID string, first *int64, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetExportWithFiles, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, exportID, first, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, exportID, first)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetExportWithFiles")
+	}
+
+	var r0 *graphclient.GetExportWithFiles
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, *int64, ...clientv2.RequestInterceptor) (*graphclient.GetExportWithFiles, error)); ok {
+		return returnFunc(ctx, exportID, first, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, *int64, ...clientv2.RequestInterceptor) *graphclient.GetExportWithFiles); ok {
+		r0 = returnFunc(ctx, exportID, first, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetExportWithFiles)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string, *int64, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, exportID, first, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetExportWithFiles_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetExportWithFiles'
+type MockGraphClient_GetExportWithFiles_Call struct {
+	*mock.Call
+}
+
+// GetExportWithFiles is a helper method to define mock.On call
+//   - ctx context.Context
+//   - exportID string
+//   - first *int64
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetExportWithFiles(ctx any, exportID any, first any, interceptors ...any) *MockGraphClient_GetExportWithFiles_Call {
+	return &MockGraphClient_GetExportWithFiles_Call{Call: _e.mock.On("GetExportWithFiles",
+		append([]any{ctx, exportID, first}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetExportWithFiles_Call) Run(run func(ctx context.Context, exportID string, first *int64, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetExportWithFiles_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 *int64
+		if args[2] != nil {
+			arg2 = args[2].(*int64)
+		}
+		var arg3 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 3 {
+			variadicArgs = args[3].([]clientv2.RequestInterceptor)
+		}
+		arg3 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetExportWithFiles_Call) Return(getExportWithFiles *graphclient.GetExportWithFiles, err error) *MockGraphClient_GetExportWithFiles_Call {
+	_c.Call.Return(getExportWithFiles, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetExportWithFiles_Call) RunAndReturn(run func(ctx context.Context, exportID string, first *int64, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetExportWithFiles, error)) *MockGraphClient_GetExportWithFiles_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -37837,6 +41179,95 @@ func (_c *MockGraphClient_GetFiles_Call) Return(getFiles *graphclient.GetFiles, 
 }
 
 func (_c *MockGraphClient_GetFiles_Call) RunAndReturn(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, where *graphclient.FileWhereInput, orderBy []*graphclient.FileOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetFiles, error)) *MockGraphClient_GetFiles_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// GetFilesWithDownloadURL provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetFilesWithDownloadURL(ctx context.Context, first *int64, where *graphclient.FileWhereInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetFilesWithDownloadURL, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, first, where, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, first, where)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetFilesWithDownloadURL")
+	}
+
+	var r0 *graphclient.GetFilesWithDownloadURL
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *graphclient.FileWhereInput, ...clientv2.RequestInterceptor) (*graphclient.GetFilesWithDownloadURL, error)); ok {
+		return returnFunc(ctx, first, where, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *graphclient.FileWhereInput, ...clientv2.RequestInterceptor) *graphclient.GetFilesWithDownloadURL); ok {
+		r0 = returnFunc(ctx, first, where, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetFilesWithDownloadURL)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, *int64, *graphclient.FileWhereInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, first, where, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetFilesWithDownloadURL_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetFilesWithDownloadURL'
+type MockGraphClient_GetFilesWithDownloadURL_Call struct {
+	*mock.Call
+}
+
+// GetFilesWithDownloadURL is a helper method to define mock.On call
+//   - ctx context.Context
+//   - first *int64
+//   - where *graphclient.FileWhereInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetFilesWithDownloadURL(ctx any, first any, where any, interceptors ...any) *MockGraphClient_GetFilesWithDownloadURL_Call {
+	return &MockGraphClient_GetFilesWithDownloadURL_Call{Call: _e.mock.On("GetFilesWithDownloadURL",
+		append([]any{ctx, first, where}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetFilesWithDownloadURL_Call) Run(run func(ctx context.Context, first *int64, where *graphclient.FileWhereInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetFilesWithDownloadURL_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 *int64
+		if args[1] != nil {
+			arg1 = args[1].(*int64)
+		}
+		var arg2 *graphclient.FileWhereInput
+		if args[2] != nil {
+			arg2 = args[2].(*graphclient.FileWhereInput)
+		}
+		var arg3 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 3 {
+			variadicArgs = args[3].([]clientv2.RequestInterceptor)
+		}
+		arg3 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetFilesWithDownloadURL_Call) Return(getFilesWithDownloadURL *graphclient.GetFilesWithDownloadURL, err error) *MockGraphClient_GetFilesWithDownloadURL_Call {
+	_c.Call.Return(getFilesWithDownloadURL, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetFilesWithDownloadURL_Call) RunAndReturn(run func(ctx context.Context, first *int64, where *graphclient.FileWhereInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetFilesWithDownloadURL, error)) *MockGraphClient_GetFilesWithDownloadURL_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -39219,6 +42650,95 @@ func (_c *MockGraphClient_GetIdentityHolderDirectoryAccounts_Call) RunAndReturn(
 	return _c
 }
 
+// GetIdentityHolderNames provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetIdentityHolderNames(ctx context.Context, first *int64, where *graphclient.IdentityHolderWhereInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetIdentityHolderNames, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, first, where, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, first, where)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetIdentityHolderNames")
+	}
+
+	var r0 *graphclient.GetIdentityHolderNames
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *graphclient.IdentityHolderWhereInput, ...clientv2.RequestInterceptor) (*graphclient.GetIdentityHolderNames, error)); ok {
+		return returnFunc(ctx, first, where, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *graphclient.IdentityHolderWhereInput, ...clientv2.RequestInterceptor) *graphclient.GetIdentityHolderNames); ok {
+		r0 = returnFunc(ctx, first, where, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetIdentityHolderNames)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, *int64, *graphclient.IdentityHolderWhereInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, first, where, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetIdentityHolderNames_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetIdentityHolderNames'
+type MockGraphClient_GetIdentityHolderNames_Call struct {
+	*mock.Call
+}
+
+// GetIdentityHolderNames is a helper method to define mock.On call
+//   - ctx context.Context
+//   - first *int64
+//   - where *graphclient.IdentityHolderWhereInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetIdentityHolderNames(ctx any, first any, where any, interceptors ...any) *MockGraphClient_GetIdentityHolderNames_Call {
+	return &MockGraphClient_GetIdentityHolderNames_Call{Call: _e.mock.On("GetIdentityHolderNames",
+		append([]any{ctx, first, where}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetIdentityHolderNames_Call) Run(run func(ctx context.Context, first *int64, where *graphclient.IdentityHolderWhereInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetIdentityHolderNames_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 *int64
+		if args[1] != nil {
+			arg1 = args[1].(*int64)
+		}
+		var arg2 *graphclient.IdentityHolderWhereInput
+		if args[2] != nil {
+			arg2 = args[2].(*graphclient.IdentityHolderWhereInput)
+		}
+		var arg3 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 3 {
+			variadicArgs = args[3].([]clientv2.RequestInterceptor)
+		}
+		arg3 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetIdentityHolderNames_Call) Return(getIdentityHolderNames *graphclient.GetIdentityHolderNames, err error) *MockGraphClient_GetIdentityHolderNames_Call {
+	_c.Call.Return(getIdentityHolderNames, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetIdentityHolderNames_Call) RunAndReturn(run func(ctx context.Context, first *int64, where *graphclient.IdentityHolderWhereInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetIdentityHolderNames, error)) *MockGraphClient_GetIdentityHolderNames_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // GetIdentityHolders provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) GetIdentityHolders(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.IdentityHolderOrder, where *graphclient.IdentityHolderWhereInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetIdentityHolders, error) {
 	var tmpRet mock.Arguments
@@ -39720,6 +43240,95 @@ func (_c *MockGraphClient_GetInternalPolicyByID_Call) Return(getInternalPolicyBy
 }
 
 func (_c *MockGraphClient_GetInternalPolicyByID_Call) RunAndReturn(run func(ctx context.Context, internalPolicyID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetInternalPolicyByID, error)) *MockGraphClient_GetInternalPolicyByID_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// GetInternalPolicyDetails provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetInternalPolicyDetails(ctx context.Context, internalPolicyID string, first *int64, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetInternalPolicyDetails, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, internalPolicyID, first, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, internalPolicyID, first)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetInternalPolicyDetails")
+	}
+
+	var r0 *graphclient.GetInternalPolicyDetails
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, *int64, ...clientv2.RequestInterceptor) (*graphclient.GetInternalPolicyDetails, error)); ok {
+		return returnFunc(ctx, internalPolicyID, first, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, *int64, ...clientv2.RequestInterceptor) *graphclient.GetInternalPolicyDetails); ok {
+		r0 = returnFunc(ctx, internalPolicyID, first, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetInternalPolicyDetails)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string, *int64, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, internalPolicyID, first, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetInternalPolicyDetails_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetInternalPolicyDetails'
+type MockGraphClient_GetInternalPolicyDetails_Call struct {
+	*mock.Call
+}
+
+// GetInternalPolicyDetails is a helper method to define mock.On call
+//   - ctx context.Context
+//   - internalPolicyID string
+//   - first *int64
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetInternalPolicyDetails(ctx any, internalPolicyID any, first any, interceptors ...any) *MockGraphClient_GetInternalPolicyDetails_Call {
+	return &MockGraphClient_GetInternalPolicyDetails_Call{Call: _e.mock.On("GetInternalPolicyDetails",
+		append([]any{ctx, internalPolicyID, first}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetInternalPolicyDetails_Call) Run(run func(ctx context.Context, internalPolicyID string, first *int64, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetInternalPolicyDetails_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 *int64
+		if args[2] != nil {
+			arg2 = args[2].(*int64)
+		}
+		var arg3 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 3 {
+			variadicArgs = args[3].([]clientv2.RequestInterceptor)
+		}
+		arg3 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetInternalPolicyDetails_Call) Return(getInternalPolicyDetails *graphclient.GetInternalPolicyDetails, err error) *MockGraphClient_GetInternalPolicyDetails_Call {
+	_c.Call.Return(getInternalPolicyDetails, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetInternalPolicyDetails_Call) RunAndReturn(run func(ctx context.Context, internalPolicyID string, first *int64, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetInternalPolicyDetails, error)) *MockGraphClient_GetInternalPolicyDetails_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -41744,6 +45353,119 @@ func (_c *MockGraphClient_GetOrgMemberships_Call) RunAndReturn(run func(ctx cont
 	return _c
 }
 
+// GetOrgMembershipsWithUser provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetOrgMembershipsWithUser(ctx context.Context, first *int64, last *int64, after *string, before *string, where *graphclient.OrgMembershipWhereInput, orderBy []*graphclient.OrgMembershipOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetOrgMembershipsWithUser, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, first, last, after, before, where, orderBy, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, first, last, after, before, where, orderBy)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetOrgMembershipsWithUser")
+	}
+
+	var r0 *graphclient.GetOrgMembershipsWithUser
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *string, *string, *graphclient.OrgMembershipWhereInput, []*graphclient.OrgMembershipOrder, ...clientv2.RequestInterceptor) (*graphclient.GetOrgMembershipsWithUser, error)); ok {
+		return returnFunc(ctx, first, last, after, before, where, orderBy, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *string, *string, *graphclient.OrgMembershipWhereInput, []*graphclient.OrgMembershipOrder, ...clientv2.RequestInterceptor) *graphclient.GetOrgMembershipsWithUser); ok {
+		r0 = returnFunc(ctx, first, last, after, before, where, orderBy, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetOrgMembershipsWithUser)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, *int64, *int64, *string, *string, *graphclient.OrgMembershipWhereInput, []*graphclient.OrgMembershipOrder, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, first, last, after, before, where, orderBy, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetOrgMembershipsWithUser_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetOrgMembershipsWithUser'
+type MockGraphClient_GetOrgMembershipsWithUser_Call struct {
+	*mock.Call
+}
+
+// GetOrgMembershipsWithUser is a helper method to define mock.On call
+//   - ctx context.Context
+//   - first *int64
+//   - last *int64
+//   - after *string
+//   - before *string
+//   - where *graphclient.OrgMembershipWhereInput
+//   - orderBy []*graphclient.OrgMembershipOrder
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetOrgMembershipsWithUser(ctx any, first any, last any, after any, before any, where any, orderBy any, interceptors ...any) *MockGraphClient_GetOrgMembershipsWithUser_Call {
+	return &MockGraphClient_GetOrgMembershipsWithUser_Call{Call: _e.mock.On("GetOrgMembershipsWithUser",
+		append([]any{ctx, first, last, after, before, where, orderBy}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetOrgMembershipsWithUser_Call) Run(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, where *graphclient.OrgMembershipWhereInput, orderBy []*graphclient.OrgMembershipOrder, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetOrgMembershipsWithUser_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 *int64
+		if args[1] != nil {
+			arg1 = args[1].(*int64)
+		}
+		var arg2 *int64
+		if args[2] != nil {
+			arg2 = args[2].(*int64)
+		}
+		var arg3 *string
+		if args[3] != nil {
+			arg3 = args[3].(*string)
+		}
+		var arg4 *string
+		if args[4] != nil {
+			arg4 = args[4].(*string)
+		}
+		var arg5 *graphclient.OrgMembershipWhereInput
+		if args[5] != nil {
+			arg5 = args[5].(*graphclient.OrgMembershipWhereInput)
+		}
+		var arg6 []*graphclient.OrgMembershipOrder
+		if args[6] != nil {
+			arg6 = args[6].([]*graphclient.OrgMembershipOrder)
+		}
+		var arg7 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 7 {
+			variadicArgs = args[7].([]clientv2.RequestInterceptor)
+		}
+		arg7 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4,
+			arg5,
+			arg6,
+			arg7...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetOrgMembershipsWithUser_Call) Return(getOrgMembershipsWithUser *graphclient.GetOrgMembershipsWithUser, err error) *MockGraphClient_GetOrgMembershipsWithUser_Call {
+	_c.Call.Return(getOrgMembershipsWithUser, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetOrgMembershipsWithUser_Call) RunAndReturn(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, where *graphclient.OrgMembershipWhereInput, orderBy []*graphclient.OrgMembershipOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetOrgMembershipsWithUser, error)) *MockGraphClient_GetOrgMembershipsWithUser_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // GetOrgSubscriptionByID provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) GetOrgSubscriptionByID(ctx context.Context, orgSubscriptionID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetOrgSubscriptionByID, error) {
 	var tmpRet mock.Arguments
@@ -41940,6 +45662,172 @@ func (_c *MockGraphClient_GetOrgSubscriptions_Call) RunAndReturn(run func(ctx co
 	return _c
 }
 
+// GetOrganizationBrandingSettingByID provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetOrganizationBrandingSettingByID(ctx context.Context, organizationBrandingSettingID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetOrganizationBrandingSettingByID, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, organizationBrandingSettingID, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, organizationBrandingSettingID)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetOrganizationBrandingSettingByID")
+	}
+
+	var r0 *graphclient.GetOrganizationBrandingSettingByID
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...clientv2.RequestInterceptor) (*graphclient.GetOrganizationBrandingSettingByID, error)); ok {
+		return returnFunc(ctx, organizationBrandingSettingID, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...clientv2.RequestInterceptor) *graphclient.GetOrganizationBrandingSettingByID); ok {
+		r0 = returnFunc(ctx, organizationBrandingSettingID, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetOrganizationBrandingSettingByID)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, organizationBrandingSettingID, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetOrganizationBrandingSettingByID_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetOrganizationBrandingSettingByID'
+type MockGraphClient_GetOrganizationBrandingSettingByID_Call struct {
+	*mock.Call
+}
+
+// GetOrganizationBrandingSettingByID is a helper method to define mock.On call
+//   - ctx context.Context
+//   - organizationBrandingSettingID string
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetOrganizationBrandingSettingByID(ctx any, organizationBrandingSettingID any, interceptors ...any) *MockGraphClient_GetOrganizationBrandingSettingByID_Call {
+	return &MockGraphClient_GetOrganizationBrandingSettingByID_Call{Call: _e.mock.On("GetOrganizationBrandingSettingByID",
+		append([]any{ctx, organizationBrandingSettingID}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetOrganizationBrandingSettingByID_Call) Run(run func(ctx context.Context, organizationBrandingSettingID string, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetOrganizationBrandingSettingByID_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetOrganizationBrandingSettingByID_Call) Return(getOrganizationBrandingSettingByID *graphclient.GetOrganizationBrandingSettingByID, err error) *MockGraphClient_GetOrganizationBrandingSettingByID_Call {
+	_c.Call.Return(getOrganizationBrandingSettingByID, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetOrganizationBrandingSettingByID_Call) RunAndReturn(run func(ctx context.Context, organizationBrandingSettingID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetOrganizationBrandingSettingByID, error)) *MockGraphClient_GetOrganizationBrandingSettingByID_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// GetOrganizationBrandingSettings provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetOrganizationBrandingSettings(ctx context.Context, where graphclient.OrganizationBrandingSettingWhereInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetOrganizationBrandingSettings, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, where, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, where)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetOrganizationBrandingSettings")
+	}
+
+	var r0 *graphclient.GetOrganizationBrandingSettings
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphclient.OrganizationBrandingSettingWhereInput, ...clientv2.RequestInterceptor) (*graphclient.GetOrganizationBrandingSettings, error)); ok {
+		return returnFunc(ctx, where, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphclient.OrganizationBrandingSettingWhereInput, ...clientv2.RequestInterceptor) *graphclient.GetOrganizationBrandingSettings); ok {
+		r0 = returnFunc(ctx, where, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetOrganizationBrandingSettings)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, graphclient.OrganizationBrandingSettingWhereInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, where, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetOrganizationBrandingSettings_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetOrganizationBrandingSettings'
+type MockGraphClient_GetOrganizationBrandingSettings_Call struct {
+	*mock.Call
+}
+
+// GetOrganizationBrandingSettings is a helper method to define mock.On call
+//   - ctx context.Context
+//   - where graphclient.OrganizationBrandingSettingWhereInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetOrganizationBrandingSettings(ctx any, where any, interceptors ...any) *MockGraphClient_GetOrganizationBrandingSettings_Call {
+	return &MockGraphClient_GetOrganizationBrandingSettings_Call{Call: _e.mock.On("GetOrganizationBrandingSettings",
+		append([]any{ctx, where}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetOrganizationBrandingSettings_Call) Run(run func(ctx context.Context, where graphclient.OrganizationBrandingSettingWhereInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetOrganizationBrandingSettings_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 graphclient.OrganizationBrandingSettingWhereInput
+		if args[1] != nil {
+			arg1 = args[1].(graphclient.OrganizationBrandingSettingWhereInput)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetOrganizationBrandingSettings_Call) Return(getOrganizationBrandingSettings *graphclient.GetOrganizationBrandingSettings, err error) *MockGraphClient_GetOrganizationBrandingSettings_Call {
+	_c.Call.Return(getOrganizationBrandingSettings, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetOrganizationBrandingSettings_Call) RunAndReturn(run func(ctx context.Context, where graphclient.OrganizationBrandingSettingWhereInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetOrganizationBrandingSettings, error)) *MockGraphClient_GetOrganizationBrandingSettings_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // GetOrganizationByID provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) GetOrganizationByID(ctx context.Context, organizationID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetOrganizationByID, error) {
 	var tmpRet mock.Arguments
@@ -42019,6 +45907,89 @@ func (_c *MockGraphClient_GetOrganizationByID_Call) Return(getOrganizationByID *
 }
 
 func (_c *MockGraphClient_GetOrganizationByID_Call) RunAndReturn(run func(ctx context.Context, organizationID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetOrganizationByID, error)) *MockGraphClient_GetOrganizationByID_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// GetOrganizationProfile provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetOrganizationProfile(ctx context.Context, programsFirst *int64, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetOrganizationProfile, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, programsFirst, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, programsFirst)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetOrganizationProfile")
+	}
+
+	var r0 *graphclient.GetOrganizationProfile
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, ...clientv2.RequestInterceptor) (*graphclient.GetOrganizationProfile, error)); ok {
+		return returnFunc(ctx, programsFirst, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, ...clientv2.RequestInterceptor) *graphclient.GetOrganizationProfile); ok {
+		r0 = returnFunc(ctx, programsFirst, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetOrganizationProfile)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, *int64, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, programsFirst, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetOrganizationProfile_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetOrganizationProfile'
+type MockGraphClient_GetOrganizationProfile_Call struct {
+	*mock.Call
+}
+
+// GetOrganizationProfile is a helper method to define mock.On call
+//   - ctx context.Context
+//   - programsFirst *int64
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetOrganizationProfile(ctx any, programsFirst any, interceptors ...any) *MockGraphClient_GetOrganizationProfile_Call {
+	return &MockGraphClient_GetOrganizationProfile_Call{Call: _e.mock.On("GetOrganizationProfile",
+		append([]any{ctx, programsFirst}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetOrganizationProfile_Call) Run(run func(ctx context.Context, programsFirst *int64, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetOrganizationProfile_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 *int64
+		if args[1] != nil {
+			arg1 = args[1].(*int64)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetOrganizationProfile_Call) Return(getOrganizationProfile *graphclient.GetOrganizationProfile, err error) *MockGraphClient_GetOrganizationProfile_Call {
+	_c.Call.Return(getOrganizationProfile, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetOrganizationProfile_Call) RunAndReturn(run func(ctx context.Context, programsFirst *int64, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetOrganizationProfile, error)) *MockGraphClient_GetOrganizationProfile_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -43003,6 +46974,178 @@ func (_c *MockGraphClient_GetProgramByID_Call) RunAndReturn(run func(ctx context
 	return _c
 }
 
+// GetProgramDetails provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetProgramDetails(ctx context.Context, programID string, first *int64, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetProgramDetails, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, programID, first, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, programID, first)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetProgramDetails")
+	}
+
+	var r0 *graphclient.GetProgramDetails
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, *int64, ...clientv2.RequestInterceptor) (*graphclient.GetProgramDetails, error)); ok {
+		return returnFunc(ctx, programID, first, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, *int64, ...clientv2.RequestInterceptor) *graphclient.GetProgramDetails); ok {
+		r0 = returnFunc(ctx, programID, first, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetProgramDetails)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string, *int64, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, programID, first, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetProgramDetails_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetProgramDetails'
+type MockGraphClient_GetProgramDetails_Call struct {
+	*mock.Call
+}
+
+// GetProgramDetails is a helper method to define mock.On call
+//   - ctx context.Context
+//   - programID string
+//   - first *int64
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetProgramDetails(ctx any, programID any, first any, interceptors ...any) *MockGraphClient_GetProgramDetails_Call {
+	return &MockGraphClient_GetProgramDetails_Call{Call: _e.mock.On("GetProgramDetails",
+		append([]any{ctx, programID, first}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetProgramDetails_Call) Run(run func(ctx context.Context, programID string, first *int64, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetProgramDetails_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 *int64
+		if args[2] != nil {
+			arg2 = args[2].(*int64)
+		}
+		var arg3 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 3 {
+			variadicArgs = args[3].([]clientv2.RequestInterceptor)
+		}
+		arg3 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetProgramDetails_Call) Return(getProgramDetails *graphclient.GetProgramDetails, err error) *MockGraphClient_GetProgramDetails_Call {
+	_c.Call.Return(getProgramDetails, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetProgramDetails_Call) RunAndReturn(run func(ctx context.Context, programID string, first *int64, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetProgramDetails, error)) *MockGraphClient_GetProgramDetails_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// GetProgramMembersByProgramID provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetProgramMembersByProgramID(ctx context.Context, where *graphclient.ProgramMembershipWhereInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetProgramMembersByProgramID, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, where, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, where)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetProgramMembersByProgramID")
+	}
+
+	var r0 *graphclient.GetProgramMembersByProgramID
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *graphclient.ProgramMembershipWhereInput, ...clientv2.RequestInterceptor) (*graphclient.GetProgramMembersByProgramID, error)); ok {
+		return returnFunc(ctx, where, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *graphclient.ProgramMembershipWhereInput, ...clientv2.RequestInterceptor) *graphclient.GetProgramMembersByProgramID); ok {
+		r0 = returnFunc(ctx, where, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetProgramMembersByProgramID)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, *graphclient.ProgramMembershipWhereInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, where, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetProgramMembersByProgramID_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetProgramMembersByProgramID'
+type MockGraphClient_GetProgramMembersByProgramID_Call struct {
+	*mock.Call
+}
+
+// GetProgramMembersByProgramID is a helper method to define mock.On call
+//   - ctx context.Context
+//   - where *graphclient.ProgramMembershipWhereInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetProgramMembersByProgramID(ctx any, where any, interceptors ...any) *MockGraphClient_GetProgramMembersByProgramID_Call {
+	return &MockGraphClient_GetProgramMembersByProgramID_Call{Call: _e.mock.On("GetProgramMembersByProgramID",
+		append([]any{ctx, where}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetProgramMembersByProgramID_Call) Run(run func(ctx context.Context, where *graphclient.ProgramMembershipWhereInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetProgramMembersByProgramID_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 *graphclient.ProgramMembershipWhereInput
+		if args[1] != nil {
+			arg1 = args[1].(*graphclient.ProgramMembershipWhereInput)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetProgramMembersByProgramID_Call) Return(getProgramMembersByProgramID *graphclient.GetProgramMembersByProgramID, err error) *MockGraphClient_GetProgramMembersByProgramID_Call {
+	_c.Call.Return(getProgramMembersByProgramID, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetProgramMembersByProgramID_Call) RunAndReturn(run func(ctx context.Context, where *graphclient.ProgramMembershipWhereInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetProgramMembersByProgramID, error)) *MockGraphClient_GetProgramMembersByProgramID_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // GetProgramMembershipByID provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) GetProgramMembershipByID(ctx context.Context, programMembershipID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetProgramMembershipByID, error) {
 	var tmpRet mock.Arguments
@@ -43508,6 +47651,202 @@ func (_c *MockGraphClient_GetRemediations_Call) RunAndReturn(run func(ctx contex
 	return _c
 }
 
+// GetReportByID provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetReportByID(ctx context.Context, reportID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetReportByID, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, reportID, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, reportID)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetReportByID")
+	}
+
+	var r0 *graphclient.GetReportByID
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...clientv2.RequestInterceptor) (*graphclient.GetReportByID, error)); ok {
+		return returnFunc(ctx, reportID, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...clientv2.RequestInterceptor) *graphclient.GetReportByID); ok {
+		r0 = returnFunc(ctx, reportID, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetReportByID)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, reportID, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetReportByID_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetReportByID'
+type MockGraphClient_GetReportByID_Call struct {
+	*mock.Call
+}
+
+// GetReportByID is a helper method to define mock.On call
+//   - ctx context.Context
+//   - reportID string
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetReportByID(ctx any, reportID any, interceptors ...any) *MockGraphClient_GetReportByID_Call {
+	return &MockGraphClient_GetReportByID_Call{Call: _e.mock.On("GetReportByID",
+		append([]any{ctx, reportID}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetReportByID_Call) Run(run func(ctx context.Context, reportID string, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetReportByID_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetReportByID_Call) Return(getReportByID *graphclient.GetReportByID, err error) *MockGraphClient_GetReportByID_Call {
+	_c.Call.Return(getReportByID, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetReportByID_Call) RunAndReturn(run func(ctx context.Context, reportID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetReportByID, error)) *MockGraphClient_GetReportByID_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// GetReports provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetReports(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.ReportOrder, where *graphclient.ReportWhereInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetReports, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, first, last, after, before, orderBy, where, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, first, last, after, before, orderBy, where)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetReports")
+	}
+
+	var r0 *graphclient.GetReports
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *string, *string, []*graphclient.ReportOrder, *graphclient.ReportWhereInput, ...clientv2.RequestInterceptor) (*graphclient.GetReports, error)); ok {
+		return returnFunc(ctx, first, last, after, before, orderBy, where, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *string, *string, []*graphclient.ReportOrder, *graphclient.ReportWhereInput, ...clientv2.RequestInterceptor) *graphclient.GetReports); ok {
+		r0 = returnFunc(ctx, first, last, after, before, orderBy, where, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetReports)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, *int64, *int64, *string, *string, []*graphclient.ReportOrder, *graphclient.ReportWhereInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, first, last, after, before, orderBy, where, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetReports_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetReports'
+type MockGraphClient_GetReports_Call struct {
+	*mock.Call
+}
+
+// GetReports is a helper method to define mock.On call
+//   - ctx context.Context
+//   - first *int64
+//   - last *int64
+//   - after *string
+//   - before *string
+//   - orderBy []*graphclient.ReportOrder
+//   - where *graphclient.ReportWhereInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetReports(ctx any, first any, last any, after any, before any, orderBy any, where any, interceptors ...any) *MockGraphClient_GetReports_Call {
+	return &MockGraphClient_GetReports_Call{Call: _e.mock.On("GetReports",
+		append([]any{ctx, first, last, after, before, orderBy, where}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetReports_Call) Run(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.ReportOrder, where *graphclient.ReportWhereInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetReports_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 *int64
+		if args[1] != nil {
+			arg1 = args[1].(*int64)
+		}
+		var arg2 *int64
+		if args[2] != nil {
+			arg2 = args[2].(*int64)
+		}
+		var arg3 *string
+		if args[3] != nil {
+			arg3 = args[3].(*string)
+		}
+		var arg4 *string
+		if args[4] != nil {
+			arg4 = args[4].(*string)
+		}
+		var arg5 []*graphclient.ReportOrder
+		if args[5] != nil {
+			arg5 = args[5].([]*graphclient.ReportOrder)
+		}
+		var arg6 *graphclient.ReportWhereInput
+		if args[6] != nil {
+			arg6 = args[6].(*graphclient.ReportWhereInput)
+		}
+		var arg7 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 7 {
+			variadicArgs = args[7].([]clientv2.RequestInterceptor)
+		}
+		arg7 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4,
+			arg5,
+			arg6,
+			arg7...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetReports_Call) Return(getReports *graphclient.GetReports, err error) *MockGraphClient_GetReports_Call {
+	_c.Call.Return(getReports, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetReports_Call) RunAndReturn(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.ReportOrder, where *graphclient.ReportWhereInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetReports, error)) *MockGraphClient_GetReports_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // GetReviewByID provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) GetReviewByID(ctx context.Context, reviewID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetReviewByID, error) {
 	var tmpRet mock.Arguments
@@ -43787,6 +48126,95 @@ func (_c *MockGraphClient_GetRiskByID_Call) RunAndReturn(run func(ctx context.Co
 	return _c
 }
 
+// GetRiskDetails provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetRiskDetails(ctx context.Context, riskID string, first *int64, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetRiskDetails, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, riskID, first, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, riskID, first)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetRiskDetails")
+	}
+
+	var r0 *graphclient.GetRiskDetails
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, *int64, ...clientv2.RequestInterceptor) (*graphclient.GetRiskDetails, error)); ok {
+		return returnFunc(ctx, riskID, first, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, *int64, ...clientv2.RequestInterceptor) *graphclient.GetRiskDetails); ok {
+		r0 = returnFunc(ctx, riskID, first, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetRiskDetails)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string, *int64, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, riskID, first, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetRiskDetails_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetRiskDetails'
+type MockGraphClient_GetRiskDetails_Call struct {
+	*mock.Call
+}
+
+// GetRiskDetails is a helper method to define mock.On call
+//   - ctx context.Context
+//   - riskID string
+//   - first *int64
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetRiskDetails(ctx any, riskID any, first any, interceptors ...any) *MockGraphClient_GetRiskDetails_Call {
+	return &MockGraphClient_GetRiskDetails_Call{Call: _e.mock.On("GetRiskDetails",
+		append([]any{ctx, riskID, first}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetRiskDetails_Call) Run(run func(ctx context.Context, riskID string, first *int64, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetRiskDetails_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 *int64
+		if args[2] != nil {
+			arg2 = args[2].(*int64)
+		}
+		var arg3 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 3 {
+			variadicArgs = args[3].([]clientv2.RequestInterceptor)
+		}
+		arg3 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetRiskDetails_Call) Return(getRiskDetails *graphclient.GetRiskDetails, err error) *MockGraphClient_GetRiskDetails_Call {
+	_c.Call.Return(getRiskDetails, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetRiskDetails_Call) RunAndReturn(run func(ctx context.Context, riskID string, first *int64, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetRiskDetails, error)) *MockGraphClient_GetRiskDetails_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // GetRisks provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) GetRisks(ctx context.Context, first *int64, last *int64, after *string, before *string, where *graphclient.RiskWhereInput, orderBy []*graphclient.RiskOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetRisks, error) {
 	var tmpRet mock.Arguments
@@ -43896,6 +48324,202 @@ func (_c *MockGraphClient_GetRisks_Call) Return(getRisks *graphclient.GetRisks, 
 }
 
 func (_c *MockGraphClient_GetRisks_Call) RunAndReturn(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, where *graphclient.RiskWhereInput, orderBy []*graphclient.RiskOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetRisks, error)) *MockGraphClient_GetRisks_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// GetSLADefinitionByID provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetSLADefinitionByID(ctx context.Context, slaDefinitionID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetSLADefinitionByID, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, slaDefinitionID, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, slaDefinitionID)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetSLADefinitionByID")
+	}
+
+	var r0 *graphclient.GetSLADefinitionByID
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...clientv2.RequestInterceptor) (*graphclient.GetSLADefinitionByID, error)); ok {
+		return returnFunc(ctx, slaDefinitionID, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...clientv2.RequestInterceptor) *graphclient.GetSLADefinitionByID); ok {
+		r0 = returnFunc(ctx, slaDefinitionID, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetSLADefinitionByID)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, slaDefinitionID, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetSLADefinitionByID_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetSLADefinitionByID'
+type MockGraphClient_GetSLADefinitionByID_Call struct {
+	*mock.Call
+}
+
+// GetSLADefinitionByID is a helper method to define mock.On call
+//   - ctx context.Context
+//   - slaDefinitionID string
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetSLADefinitionByID(ctx any, slaDefinitionID any, interceptors ...any) *MockGraphClient_GetSLADefinitionByID_Call {
+	return &MockGraphClient_GetSLADefinitionByID_Call{Call: _e.mock.On("GetSLADefinitionByID",
+		append([]any{ctx, slaDefinitionID}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetSLADefinitionByID_Call) Run(run func(ctx context.Context, slaDefinitionID string, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetSLADefinitionByID_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetSLADefinitionByID_Call) Return(getSLADefinitionByID *graphclient.GetSLADefinitionByID, err error) *MockGraphClient_GetSLADefinitionByID_Call {
+	_c.Call.Return(getSLADefinitionByID, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetSLADefinitionByID_Call) RunAndReturn(run func(ctx context.Context, slaDefinitionID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetSLADefinitionByID, error)) *MockGraphClient_GetSLADefinitionByID_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// GetSLADefinitions provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetSLADefinitions(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.SLADefinitionOrder, where *graphclient.SLADefinitionWhereInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetSLADefinitions, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, first, last, after, before, orderBy, where, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, first, last, after, before, orderBy, where)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetSLADefinitions")
+	}
+
+	var r0 *graphclient.GetSLADefinitions
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *string, *string, []*graphclient.SLADefinitionOrder, *graphclient.SLADefinitionWhereInput, ...clientv2.RequestInterceptor) (*graphclient.GetSLADefinitions, error)); ok {
+		return returnFunc(ctx, first, last, after, before, orderBy, where, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *string, *string, []*graphclient.SLADefinitionOrder, *graphclient.SLADefinitionWhereInput, ...clientv2.RequestInterceptor) *graphclient.GetSLADefinitions); ok {
+		r0 = returnFunc(ctx, first, last, after, before, orderBy, where, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetSLADefinitions)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, *int64, *int64, *string, *string, []*graphclient.SLADefinitionOrder, *graphclient.SLADefinitionWhereInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, first, last, after, before, orderBy, where, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetSLADefinitions_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetSLADefinitions'
+type MockGraphClient_GetSLADefinitions_Call struct {
+	*mock.Call
+}
+
+// GetSLADefinitions is a helper method to define mock.On call
+//   - ctx context.Context
+//   - first *int64
+//   - last *int64
+//   - after *string
+//   - before *string
+//   - orderBy []*graphclient.SLADefinitionOrder
+//   - where *graphclient.SLADefinitionWhereInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetSLADefinitions(ctx any, first any, last any, after any, before any, orderBy any, where any, interceptors ...any) *MockGraphClient_GetSLADefinitions_Call {
+	return &MockGraphClient_GetSLADefinitions_Call{Call: _e.mock.On("GetSLADefinitions",
+		append([]any{ctx, first, last, after, before, orderBy, where}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetSLADefinitions_Call) Run(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.SLADefinitionOrder, where *graphclient.SLADefinitionWhereInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetSLADefinitions_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 *int64
+		if args[1] != nil {
+			arg1 = args[1].(*int64)
+		}
+		var arg2 *int64
+		if args[2] != nil {
+			arg2 = args[2].(*int64)
+		}
+		var arg3 *string
+		if args[3] != nil {
+			arg3 = args[3].(*string)
+		}
+		var arg4 *string
+		if args[4] != nil {
+			arg4 = args[4].(*string)
+		}
+		var arg5 []*graphclient.SLADefinitionOrder
+		if args[5] != nil {
+			arg5 = args[5].([]*graphclient.SLADefinitionOrder)
+		}
+		var arg6 *graphclient.SLADefinitionWhereInput
+		if args[6] != nil {
+			arg6 = args[6].(*graphclient.SLADefinitionWhereInput)
+		}
+		var arg7 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 7 {
+			variadicArgs = args[7].([]clientv2.RequestInterceptor)
+		}
+		arg7 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4,
+			arg5,
+			arg6,
+			arg7...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetSLADefinitions_Call) Return(getSLADefinitions *graphclient.GetSLADefinitions, err error) *MockGraphClient_GetSLADefinitions_Call {
+	_c.Call.Return(getSLADefinitions, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetSLADefinitions_Call) RunAndReturn(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.SLADefinitionOrder, where *graphclient.SLADefinitionWhereInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetSLADefinitions, error)) *MockGraphClient_GetSLADefinitions_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -44169,6 +48793,202 @@ func (_c *MockGraphClient_GetSelf_Call) Return(getSelf *graphclient.GetSelf, err
 }
 
 func (_c *MockGraphClient_GetSelf_Call) RunAndReturn(run func(ctx context.Context, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetSelf, error)) *MockGraphClient_GetSelf_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// GetShareLinkByID provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetShareLinkByID(ctx context.Context, shareLinkID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetShareLinkByID, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, shareLinkID, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, shareLinkID)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetShareLinkByID")
+	}
+
+	var r0 *graphclient.GetShareLinkByID
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...clientv2.RequestInterceptor) (*graphclient.GetShareLinkByID, error)); ok {
+		return returnFunc(ctx, shareLinkID, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...clientv2.RequestInterceptor) *graphclient.GetShareLinkByID); ok {
+		r0 = returnFunc(ctx, shareLinkID, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetShareLinkByID)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, shareLinkID, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetShareLinkByID_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetShareLinkByID'
+type MockGraphClient_GetShareLinkByID_Call struct {
+	*mock.Call
+}
+
+// GetShareLinkByID is a helper method to define mock.On call
+//   - ctx context.Context
+//   - shareLinkID string
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetShareLinkByID(ctx any, shareLinkID any, interceptors ...any) *MockGraphClient_GetShareLinkByID_Call {
+	return &MockGraphClient_GetShareLinkByID_Call{Call: _e.mock.On("GetShareLinkByID",
+		append([]any{ctx, shareLinkID}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetShareLinkByID_Call) Run(run func(ctx context.Context, shareLinkID string, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetShareLinkByID_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetShareLinkByID_Call) Return(getShareLinkByID *graphclient.GetShareLinkByID, err error) *MockGraphClient_GetShareLinkByID_Call {
+	_c.Call.Return(getShareLinkByID, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetShareLinkByID_Call) RunAndReturn(run func(ctx context.Context, shareLinkID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetShareLinkByID, error)) *MockGraphClient_GetShareLinkByID_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// GetShareLinks provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetShareLinks(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.ShareLinkOrder, where *graphclient.ShareLinkWhereInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetShareLinks, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, first, last, after, before, orderBy, where, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, first, last, after, before, orderBy, where)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetShareLinks")
+	}
+
+	var r0 *graphclient.GetShareLinks
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *string, *string, []*graphclient.ShareLinkOrder, *graphclient.ShareLinkWhereInput, ...clientv2.RequestInterceptor) (*graphclient.GetShareLinks, error)); ok {
+		return returnFunc(ctx, first, last, after, before, orderBy, where, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *string, *string, []*graphclient.ShareLinkOrder, *graphclient.ShareLinkWhereInput, ...clientv2.RequestInterceptor) *graphclient.GetShareLinks); ok {
+		r0 = returnFunc(ctx, first, last, after, before, orderBy, where, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetShareLinks)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, *int64, *int64, *string, *string, []*graphclient.ShareLinkOrder, *graphclient.ShareLinkWhereInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, first, last, after, before, orderBy, where, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetShareLinks_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetShareLinks'
+type MockGraphClient_GetShareLinks_Call struct {
+	*mock.Call
+}
+
+// GetShareLinks is a helper method to define mock.On call
+//   - ctx context.Context
+//   - first *int64
+//   - last *int64
+//   - after *string
+//   - before *string
+//   - orderBy []*graphclient.ShareLinkOrder
+//   - where *graphclient.ShareLinkWhereInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetShareLinks(ctx any, first any, last any, after any, before any, orderBy any, where any, interceptors ...any) *MockGraphClient_GetShareLinks_Call {
+	return &MockGraphClient_GetShareLinks_Call{Call: _e.mock.On("GetShareLinks",
+		append([]any{ctx, first, last, after, before, orderBy, where}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetShareLinks_Call) Run(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.ShareLinkOrder, where *graphclient.ShareLinkWhereInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetShareLinks_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 *int64
+		if args[1] != nil {
+			arg1 = args[1].(*int64)
+		}
+		var arg2 *int64
+		if args[2] != nil {
+			arg2 = args[2].(*int64)
+		}
+		var arg3 *string
+		if args[3] != nil {
+			arg3 = args[3].(*string)
+		}
+		var arg4 *string
+		if args[4] != nil {
+			arg4 = args[4].(*string)
+		}
+		var arg5 []*graphclient.ShareLinkOrder
+		if args[5] != nil {
+			arg5 = args[5].([]*graphclient.ShareLinkOrder)
+		}
+		var arg6 *graphclient.ShareLinkWhereInput
+		if args[6] != nil {
+			arg6 = args[6].(*graphclient.ShareLinkWhereInput)
+		}
+		var arg7 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 7 {
+			variadicArgs = args[7].([]clientv2.RequestInterceptor)
+		}
+		arg7 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4,
+			arg5,
+			arg6,
+			arg7...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetShareLinks_Call) Return(getShareLinks *graphclient.GetShareLinks, err error) *MockGraphClient_GetShareLinks_Call {
+	_c.Call.Return(getShareLinks, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetShareLinks_Call) RunAndReturn(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.ShareLinkOrder, where *graphclient.ShareLinkWhereInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetShareLinks, error)) *MockGraphClient_GetShareLinks_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -44561,6 +49381,137 @@ func (_c *MockGraphClient_GetSubcontrols_Call) Return(getSubcontrols *graphclien
 }
 
 func (_c *MockGraphClient_GetSubcontrols_Call) RunAndReturn(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, where *graphclient.SubcontrolWhereInput, orderBy []*graphclient.SubcontrolOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetSubcontrols, error)) *MockGraphClient_GetSubcontrols_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// GetSubcontrolsGroupBy provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetSubcontrolsGroupBy(ctx context.Context, field graphclient.SubcontrolGroupByField, first *int64, last *int64, after *string, before *string, where *graphclient.SubcontrolWhereInput, rowsFirst *int64, rowsAfter *string, rowsOrderBy []*graphclient.SubcontrolOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetSubcontrolsGroupBy, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, field, first, last, after, before, where, rowsFirst, rowsAfter, rowsOrderBy, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, field, first, last, after, before, where, rowsFirst, rowsAfter, rowsOrderBy)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetSubcontrolsGroupBy")
+	}
+
+	var r0 *graphclient.GetSubcontrolsGroupBy
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphclient.SubcontrolGroupByField, *int64, *int64, *string, *string, *graphclient.SubcontrolWhereInput, *int64, *string, []*graphclient.SubcontrolOrder, ...clientv2.RequestInterceptor) (*graphclient.GetSubcontrolsGroupBy, error)); ok {
+		return returnFunc(ctx, field, first, last, after, before, where, rowsFirst, rowsAfter, rowsOrderBy, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphclient.SubcontrolGroupByField, *int64, *int64, *string, *string, *graphclient.SubcontrolWhereInput, *int64, *string, []*graphclient.SubcontrolOrder, ...clientv2.RequestInterceptor) *graphclient.GetSubcontrolsGroupBy); ok {
+		r0 = returnFunc(ctx, field, first, last, after, before, where, rowsFirst, rowsAfter, rowsOrderBy, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetSubcontrolsGroupBy)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, graphclient.SubcontrolGroupByField, *int64, *int64, *string, *string, *graphclient.SubcontrolWhereInput, *int64, *string, []*graphclient.SubcontrolOrder, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, field, first, last, after, before, where, rowsFirst, rowsAfter, rowsOrderBy, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetSubcontrolsGroupBy_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetSubcontrolsGroupBy'
+type MockGraphClient_GetSubcontrolsGroupBy_Call struct {
+	*mock.Call
+}
+
+// GetSubcontrolsGroupBy is a helper method to define mock.On call
+//   - ctx context.Context
+//   - field graphclient.SubcontrolGroupByField
+//   - first *int64
+//   - last *int64
+//   - after *string
+//   - before *string
+//   - where *graphclient.SubcontrolWhereInput
+//   - rowsFirst *int64
+//   - rowsAfter *string
+//   - rowsOrderBy []*graphclient.SubcontrolOrder
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetSubcontrolsGroupBy(ctx any, field any, first any, last any, after any, before any, where any, rowsFirst any, rowsAfter any, rowsOrderBy any, interceptors ...any) *MockGraphClient_GetSubcontrolsGroupBy_Call {
+	return &MockGraphClient_GetSubcontrolsGroupBy_Call{Call: _e.mock.On("GetSubcontrolsGroupBy",
+		append([]any{ctx, field, first, last, after, before, where, rowsFirst, rowsAfter, rowsOrderBy}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetSubcontrolsGroupBy_Call) Run(run func(ctx context.Context, field graphclient.SubcontrolGroupByField, first *int64, last *int64, after *string, before *string, where *graphclient.SubcontrolWhereInput, rowsFirst *int64, rowsAfter *string, rowsOrderBy []*graphclient.SubcontrolOrder, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetSubcontrolsGroupBy_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 graphclient.SubcontrolGroupByField
+		if args[1] != nil {
+			arg1 = args[1].(graphclient.SubcontrolGroupByField)
+		}
+		var arg2 *int64
+		if args[2] != nil {
+			arg2 = args[2].(*int64)
+		}
+		var arg3 *int64
+		if args[3] != nil {
+			arg3 = args[3].(*int64)
+		}
+		var arg4 *string
+		if args[4] != nil {
+			arg4 = args[4].(*string)
+		}
+		var arg5 *string
+		if args[5] != nil {
+			arg5 = args[5].(*string)
+		}
+		var arg6 *graphclient.SubcontrolWhereInput
+		if args[6] != nil {
+			arg6 = args[6].(*graphclient.SubcontrolWhereInput)
+		}
+		var arg7 *int64
+		if args[7] != nil {
+			arg7 = args[7].(*int64)
+		}
+		var arg8 *string
+		if args[8] != nil {
+			arg8 = args[8].(*string)
+		}
+		var arg9 []*graphclient.SubcontrolOrder
+		if args[9] != nil {
+			arg9 = args[9].([]*graphclient.SubcontrolOrder)
+		}
+		var arg10 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 10 {
+			variadicArgs = args[10].([]clientv2.RequestInterceptor)
+		}
+		arg10 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4,
+			arg5,
+			arg6,
+			arg7,
+			arg8,
+			arg9,
+			arg10...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetSubcontrolsGroupBy_Call) Return(getSubcontrolsGroupBy *graphclient.GetSubcontrolsGroupBy, err error) *MockGraphClient_GetSubcontrolsGroupBy_Call {
+	_c.Call.Return(getSubcontrolsGroupBy, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetSubcontrolsGroupBy_Call) RunAndReturn(run func(ctx context.Context, field graphclient.SubcontrolGroupByField, first *int64, last *int64, after *string, before *string, where *graphclient.SubcontrolWhereInput, rowsFirst *int64, rowsAfter *string, rowsOrderBy []*graphclient.SubcontrolOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetSubcontrolsGroupBy, error)) *MockGraphClient_GetSubcontrolsGroupBy_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -45610,6 +50561,95 @@ func (_c *MockGraphClient_GetTaskByID_Call) RunAndReturn(run func(ctx context.Co
 	return _c
 }
 
+// GetTaskDetails provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetTaskDetails(ctx context.Context, taskID string, first *int64, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetTaskDetails, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, taskID, first, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, taskID, first)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetTaskDetails")
+	}
+
+	var r0 *graphclient.GetTaskDetails
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, *int64, ...clientv2.RequestInterceptor) (*graphclient.GetTaskDetails, error)); ok {
+		return returnFunc(ctx, taskID, first, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, *int64, ...clientv2.RequestInterceptor) *graphclient.GetTaskDetails); ok {
+		r0 = returnFunc(ctx, taskID, first, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetTaskDetails)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string, *int64, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, taskID, first, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetTaskDetails_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetTaskDetails'
+type MockGraphClient_GetTaskDetails_Call struct {
+	*mock.Call
+}
+
+// GetTaskDetails is a helper method to define mock.On call
+//   - ctx context.Context
+//   - taskID string
+//   - first *int64
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetTaskDetails(ctx any, taskID any, first any, interceptors ...any) *MockGraphClient_GetTaskDetails_Call {
+	return &MockGraphClient_GetTaskDetails_Call{Call: _e.mock.On("GetTaskDetails",
+		append([]any{ctx, taskID, first}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetTaskDetails_Call) Run(run func(ctx context.Context, taskID string, first *int64, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetTaskDetails_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 *int64
+		if args[2] != nil {
+			arg2 = args[2].(*int64)
+		}
+		var arg3 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 3 {
+			variadicArgs = args[3].([]clientv2.RequestInterceptor)
+		}
+		arg3 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetTaskDetails_Call) Return(getTaskDetails *graphclient.GetTaskDetails, err error) *MockGraphClient_GetTaskDetails_Call {
+	_c.Call.Return(getTaskDetails, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetTaskDetails_Call) RunAndReturn(run func(ctx context.Context, taskID string, first *int64, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetTaskDetails, error)) *MockGraphClient_GetTaskDetails_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // GetTasks provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) GetTasks(ctx context.Context, first *int64, last *int64, after *string, before *string, where *graphclient.TaskWhereInput, orderBy []*graphclient.TaskOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetTasks, error) {
 	var tmpRet mock.Arguments
@@ -46390,6 +51430,380 @@ func (_c *MockGraphClient_GetTrustCenterDocs_Call) Return(getTrustCenterDocs *gr
 }
 
 func (_c *MockGraphClient_GetTrustCenterDocs_Call) RunAndReturn(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, where *graphclient.TrustCenterDocWhereInput, orderBy []*graphclient.TrustCenterDocOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetTrustCenterDocs, error)) *MockGraphClient_GetTrustCenterDocs_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// GetTrustCenterEntities provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetTrustCenterEntities(ctx context.Context, first *int64, last *int64, where *graphclient.TrustCenterEntityWhereInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetTrustCenterEntities, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, first, last, where, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, first, last, where)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetTrustCenterEntities")
+	}
+
+	var r0 *graphclient.GetTrustCenterEntities
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *graphclient.TrustCenterEntityWhereInput, ...clientv2.RequestInterceptor) (*graphclient.GetTrustCenterEntities, error)); ok {
+		return returnFunc(ctx, first, last, where, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *graphclient.TrustCenterEntityWhereInput, ...clientv2.RequestInterceptor) *graphclient.GetTrustCenterEntities); ok {
+		r0 = returnFunc(ctx, first, last, where, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetTrustCenterEntities)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, *int64, *int64, *graphclient.TrustCenterEntityWhereInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, first, last, where, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetTrustCenterEntities_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetTrustCenterEntities'
+type MockGraphClient_GetTrustCenterEntities_Call struct {
+	*mock.Call
+}
+
+// GetTrustCenterEntities is a helper method to define mock.On call
+//   - ctx context.Context
+//   - first *int64
+//   - last *int64
+//   - where *graphclient.TrustCenterEntityWhereInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetTrustCenterEntities(ctx any, first any, last any, where any, interceptors ...any) *MockGraphClient_GetTrustCenterEntities_Call {
+	return &MockGraphClient_GetTrustCenterEntities_Call{Call: _e.mock.On("GetTrustCenterEntities",
+		append([]any{ctx, first, last, where}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetTrustCenterEntities_Call) Run(run func(ctx context.Context, first *int64, last *int64, where *graphclient.TrustCenterEntityWhereInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetTrustCenterEntities_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 *int64
+		if args[1] != nil {
+			arg1 = args[1].(*int64)
+		}
+		var arg2 *int64
+		if args[2] != nil {
+			arg2 = args[2].(*int64)
+		}
+		var arg3 *graphclient.TrustCenterEntityWhereInput
+		if args[3] != nil {
+			arg3 = args[3].(*graphclient.TrustCenterEntityWhereInput)
+		}
+		var arg4 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 4 {
+			variadicArgs = args[4].([]clientv2.RequestInterceptor)
+		}
+		arg4 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetTrustCenterEntities_Call) Return(getTrustCenterEntities *graphclient.GetTrustCenterEntities, err error) *MockGraphClient_GetTrustCenterEntities_Call {
+	_c.Call.Return(getTrustCenterEntities, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetTrustCenterEntities_Call) RunAndReturn(run func(ctx context.Context, first *int64, last *int64, where *graphclient.TrustCenterEntityWhereInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetTrustCenterEntities, error)) *MockGraphClient_GetTrustCenterEntities_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// GetTrustCenterEntityByID provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetTrustCenterEntityByID(ctx context.Context, trustCenterEntityID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetTrustCenterEntityByID, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, trustCenterEntityID, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, trustCenterEntityID)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetTrustCenterEntityByID")
+	}
+
+	var r0 *graphclient.GetTrustCenterEntityByID
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...clientv2.RequestInterceptor) (*graphclient.GetTrustCenterEntityByID, error)); ok {
+		return returnFunc(ctx, trustCenterEntityID, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...clientv2.RequestInterceptor) *graphclient.GetTrustCenterEntityByID); ok {
+		r0 = returnFunc(ctx, trustCenterEntityID, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetTrustCenterEntityByID)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, trustCenterEntityID, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetTrustCenterEntityByID_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetTrustCenterEntityByID'
+type MockGraphClient_GetTrustCenterEntityByID_Call struct {
+	*mock.Call
+}
+
+// GetTrustCenterEntityByID is a helper method to define mock.On call
+//   - ctx context.Context
+//   - trustCenterEntityID string
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetTrustCenterEntityByID(ctx any, trustCenterEntityID any, interceptors ...any) *MockGraphClient_GetTrustCenterEntityByID_Call {
+	return &MockGraphClient_GetTrustCenterEntityByID_Call{Call: _e.mock.On("GetTrustCenterEntityByID",
+		append([]any{ctx, trustCenterEntityID}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetTrustCenterEntityByID_Call) Run(run func(ctx context.Context, trustCenterEntityID string, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetTrustCenterEntityByID_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetTrustCenterEntityByID_Call) Return(getTrustCenterEntityByID *graphclient.GetTrustCenterEntityByID, err error) *MockGraphClient_GetTrustCenterEntityByID_Call {
+	_c.Call.Return(getTrustCenterEntityByID, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetTrustCenterEntityByID_Call) RunAndReturn(run func(ctx context.Context, trustCenterEntityID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetTrustCenterEntityByID, error)) *MockGraphClient_GetTrustCenterEntityByID_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// GetTrustCenterFAQByID provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetTrustCenterFAQByID(ctx context.Context, trustCenterFAQId string, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetTrustCenterFAQByID, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, trustCenterFAQId, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, trustCenterFAQId)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetTrustCenterFAQByID")
+	}
+
+	var r0 *graphclient.GetTrustCenterFAQByID
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...clientv2.RequestInterceptor) (*graphclient.GetTrustCenterFAQByID, error)); ok {
+		return returnFunc(ctx, trustCenterFAQId, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...clientv2.RequestInterceptor) *graphclient.GetTrustCenterFAQByID); ok {
+		r0 = returnFunc(ctx, trustCenterFAQId, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetTrustCenterFAQByID)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, trustCenterFAQId, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetTrustCenterFAQByID_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetTrustCenterFAQByID'
+type MockGraphClient_GetTrustCenterFAQByID_Call struct {
+	*mock.Call
+}
+
+// GetTrustCenterFAQByID is a helper method to define mock.On call
+//   - ctx context.Context
+//   - trustCenterFAQId string
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetTrustCenterFAQByID(ctx any, trustCenterFAQId any, interceptors ...any) *MockGraphClient_GetTrustCenterFAQByID_Call {
+	return &MockGraphClient_GetTrustCenterFAQByID_Call{Call: _e.mock.On("GetTrustCenterFAQByID",
+		append([]any{ctx, trustCenterFAQId}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetTrustCenterFAQByID_Call) Run(run func(ctx context.Context, trustCenterFAQId string, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetTrustCenterFAQByID_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetTrustCenterFAQByID_Call) Return(getTrustCenterFAQByID *graphclient.GetTrustCenterFAQByID, err error) *MockGraphClient_GetTrustCenterFAQByID_Call {
+	_c.Call.Return(getTrustCenterFAQByID, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetTrustCenterFAQByID_Call) RunAndReturn(run func(ctx context.Context, trustCenterFAQId string, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetTrustCenterFAQByID, error)) *MockGraphClient_GetTrustCenterFAQByID_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// GetTrustCenterFaqs provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetTrustCenterFaqs(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.TrustCenterFAQOrder, where *graphclient.TrustCenterFAQWhereInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetTrustCenterFaqs, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, first, last, after, before, orderBy, where, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, first, last, after, before, orderBy, where)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetTrustCenterFaqs")
+	}
+
+	var r0 *graphclient.GetTrustCenterFaqs
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *string, *string, []*graphclient.TrustCenterFAQOrder, *graphclient.TrustCenterFAQWhereInput, ...clientv2.RequestInterceptor) (*graphclient.GetTrustCenterFaqs, error)); ok {
+		return returnFunc(ctx, first, last, after, before, orderBy, where, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *string, *string, []*graphclient.TrustCenterFAQOrder, *graphclient.TrustCenterFAQWhereInput, ...clientv2.RequestInterceptor) *graphclient.GetTrustCenterFaqs); ok {
+		r0 = returnFunc(ctx, first, last, after, before, orderBy, where, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetTrustCenterFaqs)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, *int64, *int64, *string, *string, []*graphclient.TrustCenterFAQOrder, *graphclient.TrustCenterFAQWhereInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, first, last, after, before, orderBy, where, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetTrustCenterFaqs_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetTrustCenterFaqs'
+type MockGraphClient_GetTrustCenterFaqs_Call struct {
+	*mock.Call
+}
+
+// GetTrustCenterFaqs is a helper method to define mock.On call
+//   - ctx context.Context
+//   - first *int64
+//   - last *int64
+//   - after *string
+//   - before *string
+//   - orderBy []*graphclient.TrustCenterFAQOrder
+//   - where *graphclient.TrustCenterFAQWhereInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetTrustCenterFaqs(ctx any, first any, last any, after any, before any, orderBy any, where any, interceptors ...any) *MockGraphClient_GetTrustCenterFaqs_Call {
+	return &MockGraphClient_GetTrustCenterFaqs_Call{Call: _e.mock.On("GetTrustCenterFaqs",
+		append([]any{ctx, first, last, after, before, orderBy, where}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetTrustCenterFaqs_Call) Run(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.TrustCenterFAQOrder, where *graphclient.TrustCenterFAQWhereInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetTrustCenterFaqs_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 *int64
+		if args[1] != nil {
+			arg1 = args[1].(*int64)
+		}
+		var arg2 *int64
+		if args[2] != nil {
+			arg2 = args[2].(*int64)
+		}
+		var arg3 *string
+		if args[3] != nil {
+			arg3 = args[3].(*string)
+		}
+		var arg4 *string
+		if args[4] != nil {
+			arg4 = args[4].(*string)
+		}
+		var arg5 []*graphclient.TrustCenterFAQOrder
+		if args[5] != nil {
+			arg5 = args[5].([]*graphclient.TrustCenterFAQOrder)
+		}
+		var arg6 *graphclient.TrustCenterFAQWhereInput
+		if args[6] != nil {
+			arg6 = args[6].(*graphclient.TrustCenterFAQWhereInput)
+		}
+		var arg7 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 7 {
+			variadicArgs = args[7].([]clientv2.RequestInterceptor)
+		}
+		arg7 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4,
+			arg5,
+			arg6,
+			arg7...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetTrustCenterFaqs_Call) Return(getTrustCenterFaqs *graphclient.GetTrustCenterFaqs, err error) *MockGraphClient_GetTrustCenterFaqs_Call {
+	_c.Call.Return(getTrustCenterFaqs, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetTrustCenterFaqs_Call) RunAndReturn(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.TrustCenterFAQOrder, where *graphclient.TrustCenterFAQWhereInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetTrustCenterFaqs, error)) *MockGraphClient_GetTrustCenterFaqs_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -47683,6 +53097,487 @@ func (_c *MockGraphClient_GetUsers_Call) RunAndReturn(run func(ctx context.Conte
 	return _c
 }
 
+// GetVendorRiskScoreByID provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetVendorRiskScoreByID(ctx context.Context, vendorRiskScoreID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetVendorRiskScoreByID, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, vendorRiskScoreID, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, vendorRiskScoreID)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetVendorRiskScoreByID")
+	}
+
+	var r0 *graphclient.GetVendorRiskScoreByID
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...clientv2.RequestInterceptor) (*graphclient.GetVendorRiskScoreByID, error)); ok {
+		return returnFunc(ctx, vendorRiskScoreID, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...clientv2.RequestInterceptor) *graphclient.GetVendorRiskScoreByID); ok {
+		r0 = returnFunc(ctx, vendorRiskScoreID, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetVendorRiskScoreByID)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, vendorRiskScoreID, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetVendorRiskScoreByID_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetVendorRiskScoreByID'
+type MockGraphClient_GetVendorRiskScoreByID_Call struct {
+	*mock.Call
+}
+
+// GetVendorRiskScoreByID is a helper method to define mock.On call
+//   - ctx context.Context
+//   - vendorRiskScoreID string
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetVendorRiskScoreByID(ctx any, vendorRiskScoreID any, interceptors ...any) *MockGraphClient_GetVendorRiskScoreByID_Call {
+	return &MockGraphClient_GetVendorRiskScoreByID_Call{Call: _e.mock.On("GetVendorRiskScoreByID",
+		append([]any{ctx, vendorRiskScoreID}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetVendorRiskScoreByID_Call) Run(run func(ctx context.Context, vendorRiskScoreID string, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetVendorRiskScoreByID_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetVendorRiskScoreByID_Call) Return(getVendorRiskScoreByID *graphclient.GetVendorRiskScoreByID, err error) *MockGraphClient_GetVendorRiskScoreByID_Call {
+	_c.Call.Return(getVendorRiskScoreByID, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetVendorRiskScoreByID_Call) RunAndReturn(run func(ctx context.Context, vendorRiskScoreID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetVendorRiskScoreByID, error)) *MockGraphClient_GetVendorRiskScoreByID_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// GetVendorRiskScores provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetVendorRiskScores(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.VendorRiskScoreOrder, where *graphclient.VendorRiskScoreWhereInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetVendorRiskScores, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, first, last, after, before, orderBy, where, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, first, last, after, before, orderBy, where)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetVendorRiskScores")
+	}
+
+	var r0 *graphclient.GetVendorRiskScores
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *string, *string, []*graphclient.VendorRiskScoreOrder, *graphclient.VendorRiskScoreWhereInput, ...clientv2.RequestInterceptor) (*graphclient.GetVendorRiskScores, error)); ok {
+		return returnFunc(ctx, first, last, after, before, orderBy, where, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *string, *string, []*graphclient.VendorRiskScoreOrder, *graphclient.VendorRiskScoreWhereInput, ...clientv2.RequestInterceptor) *graphclient.GetVendorRiskScores); ok {
+		r0 = returnFunc(ctx, first, last, after, before, orderBy, where, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetVendorRiskScores)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, *int64, *int64, *string, *string, []*graphclient.VendorRiskScoreOrder, *graphclient.VendorRiskScoreWhereInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, first, last, after, before, orderBy, where, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetVendorRiskScores_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetVendorRiskScores'
+type MockGraphClient_GetVendorRiskScores_Call struct {
+	*mock.Call
+}
+
+// GetVendorRiskScores is a helper method to define mock.On call
+//   - ctx context.Context
+//   - first *int64
+//   - last *int64
+//   - after *string
+//   - before *string
+//   - orderBy []*graphclient.VendorRiskScoreOrder
+//   - where *graphclient.VendorRiskScoreWhereInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetVendorRiskScores(ctx any, first any, last any, after any, before any, orderBy any, where any, interceptors ...any) *MockGraphClient_GetVendorRiskScores_Call {
+	return &MockGraphClient_GetVendorRiskScores_Call{Call: _e.mock.On("GetVendorRiskScores",
+		append([]any{ctx, first, last, after, before, orderBy, where}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetVendorRiskScores_Call) Run(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.VendorRiskScoreOrder, where *graphclient.VendorRiskScoreWhereInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetVendorRiskScores_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 *int64
+		if args[1] != nil {
+			arg1 = args[1].(*int64)
+		}
+		var arg2 *int64
+		if args[2] != nil {
+			arg2 = args[2].(*int64)
+		}
+		var arg3 *string
+		if args[3] != nil {
+			arg3 = args[3].(*string)
+		}
+		var arg4 *string
+		if args[4] != nil {
+			arg4 = args[4].(*string)
+		}
+		var arg5 []*graphclient.VendorRiskScoreOrder
+		if args[5] != nil {
+			arg5 = args[5].([]*graphclient.VendorRiskScoreOrder)
+		}
+		var arg6 *graphclient.VendorRiskScoreWhereInput
+		if args[6] != nil {
+			arg6 = args[6].(*graphclient.VendorRiskScoreWhereInput)
+		}
+		var arg7 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 7 {
+			variadicArgs = args[7].([]clientv2.RequestInterceptor)
+		}
+		arg7 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4,
+			arg5,
+			arg6,
+			arg7...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetVendorRiskScores_Call) Return(getVendorRiskScores *graphclient.GetVendorRiskScores, err error) *MockGraphClient_GetVendorRiskScores_Call {
+	_c.Call.Return(getVendorRiskScores, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetVendorRiskScores_Call) RunAndReturn(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.VendorRiskScoreOrder, where *graphclient.VendorRiskScoreWhereInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetVendorRiskScores, error)) *MockGraphClient_GetVendorRiskScores_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// GetVendorScoringConfigByID provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetVendorScoringConfigByID(ctx context.Context, vendorScoringConfigID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetVendorScoringConfigByID, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, vendorScoringConfigID, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, vendorScoringConfigID)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetVendorScoringConfigByID")
+	}
+
+	var r0 *graphclient.GetVendorScoringConfigByID
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...clientv2.RequestInterceptor) (*graphclient.GetVendorScoringConfigByID, error)); ok {
+		return returnFunc(ctx, vendorScoringConfigID, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...clientv2.RequestInterceptor) *graphclient.GetVendorScoringConfigByID); ok {
+		r0 = returnFunc(ctx, vendorScoringConfigID, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetVendorScoringConfigByID)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, vendorScoringConfigID, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetVendorScoringConfigByID_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetVendorScoringConfigByID'
+type MockGraphClient_GetVendorScoringConfigByID_Call struct {
+	*mock.Call
+}
+
+// GetVendorScoringConfigByID is a helper method to define mock.On call
+//   - ctx context.Context
+//   - vendorScoringConfigID string
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetVendorScoringConfigByID(ctx any, vendorScoringConfigID any, interceptors ...any) *MockGraphClient_GetVendorScoringConfigByID_Call {
+	return &MockGraphClient_GetVendorScoringConfigByID_Call{Call: _e.mock.On("GetVendorScoringConfigByID",
+		append([]any{ctx, vendorScoringConfigID}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetVendorScoringConfigByID_Call) Run(run func(ctx context.Context, vendorScoringConfigID string, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetVendorScoringConfigByID_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetVendorScoringConfigByID_Call) Return(getVendorScoringConfigByID *graphclient.GetVendorScoringConfigByID, err error) *MockGraphClient_GetVendorScoringConfigByID_Call {
+	_c.Call.Return(getVendorScoringConfigByID, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetVendorScoringConfigByID_Call) RunAndReturn(run func(ctx context.Context, vendorScoringConfigID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetVendorScoringConfigByID, error)) *MockGraphClient_GetVendorScoringConfigByID_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// GetVendorScoringConfigs provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetVendorScoringConfigs(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.VendorScoringConfigOrder, where *graphclient.VendorScoringConfigWhereInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetVendorScoringConfigs, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, first, last, after, before, orderBy, where, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, first, last, after, before, orderBy, where)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetVendorScoringConfigs")
+	}
+
+	var r0 *graphclient.GetVendorScoringConfigs
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *string, *string, []*graphclient.VendorScoringConfigOrder, *graphclient.VendorScoringConfigWhereInput, ...clientv2.RequestInterceptor) (*graphclient.GetVendorScoringConfigs, error)); ok {
+		return returnFunc(ctx, first, last, after, before, orderBy, where, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *string, *string, []*graphclient.VendorScoringConfigOrder, *graphclient.VendorScoringConfigWhereInput, ...clientv2.RequestInterceptor) *graphclient.GetVendorScoringConfigs); ok {
+		r0 = returnFunc(ctx, first, last, after, before, orderBy, where, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetVendorScoringConfigs)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, *int64, *int64, *string, *string, []*graphclient.VendorScoringConfigOrder, *graphclient.VendorScoringConfigWhereInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, first, last, after, before, orderBy, where, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetVendorScoringConfigs_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetVendorScoringConfigs'
+type MockGraphClient_GetVendorScoringConfigs_Call struct {
+	*mock.Call
+}
+
+// GetVendorScoringConfigs is a helper method to define mock.On call
+//   - ctx context.Context
+//   - first *int64
+//   - last *int64
+//   - after *string
+//   - before *string
+//   - orderBy []*graphclient.VendorScoringConfigOrder
+//   - where *graphclient.VendorScoringConfigWhereInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetVendorScoringConfigs(ctx any, first any, last any, after any, before any, orderBy any, where any, interceptors ...any) *MockGraphClient_GetVendorScoringConfigs_Call {
+	return &MockGraphClient_GetVendorScoringConfigs_Call{Call: _e.mock.On("GetVendorScoringConfigs",
+		append([]any{ctx, first, last, after, before, orderBy, where}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetVendorScoringConfigs_Call) Run(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.VendorScoringConfigOrder, where *graphclient.VendorScoringConfigWhereInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetVendorScoringConfigs_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 *int64
+		if args[1] != nil {
+			arg1 = args[1].(*int64)
+		}
+		var arg2 *int64
+		if args[2] != nil {
+			arg2 = args[2].(*int64)
+		}
+		var arg3 *string
+		if args[3] != nil {
+			arg3 = args[3].(*string)
+		}
+		var arg4 *string
+		if args[4] != nil {
+			arg4 = args[4].(*string)
+		}
+		var arg5 []*graphclient.VendorScoringConfigOrder
+		if args[5] != nil {
+			arg5 = args[5].([]*graphclient.VendorScoringConfigOrder)
+		}
+		var arg6 *graphclient.VendorScoringConfigWhereInput
+		if args[6] != nil {
+			arg6 = args[6].(*graphclient.VendorScoringConfigWhereInput)
+		}
+		var arg7 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 7 {
+			variadicArgs = args[7].([]clientv2.RequestInterceptor)
+		}
+		arg7 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4,
+			arg5,
+			arg6,
+			arg7...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetVendorScoringConfigs_Call) Return(getVendorScoringConfigs *graphclient.GetVendorScoringConfigs, err error) *MockGraphClient_GetVendorScoringConfigs_Call {
+	_c.Call.Return(getVendorScoringConfigs, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetVendorScoringConfigs_Call) RunAndReturn(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, orderBy []*graphclient.VendorScoringConfigOrder, where *graphclient.VendorScoringConfigWhereInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetVendorScoringConfigs, error)) *MockGraphClient_GetVendorScoringConfigs_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// GetVendorScoringContext provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetVendorScoringContext(ctx context.Context, entityID string, scoresFirst *int64, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetVendorScoringContext, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, entityID, scoresFirst, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, entityID, scoresFirst)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetVendorScoringContext")
+	}
+
+	var r0 *graphclient.GetVendorScoringContext
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, *int64, ...clientv2.RequestInterceptor) (*graphclient.GetVendorScoringContext, error)); ok {
+		return returnFunc(ctx, entityID, scoresFirst, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, *int64, ...clientv2.RequestInterceptor) *graphclient.GetVendorScoringContext); ok {
+		r0 = returnFunc(ctx, entityID, scoresFirst, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetVendorScoringContext)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string, *int64, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, entityID, scoresFirst, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetVendorScoringContext_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetVendorScoringContext'
+type MockGraphClient_GetVendorScoringContext_Call struct {
+	*mock.Call
+}
+
+// GetVendorScoringContext is a helper method to define mock.On call
+//   - ctx context.Context
+//   - entityID string
+//   - scoresFirst *int64
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetVendorScoringContext(ctx any, entityID any, scoresFirst any, interceptors ...any) *MockGraphClient_GetVendorScoringContext_Call {
+	return &MockGraphClient_GetVendorScoringContext_Call{Call: _e.mock.On("GetVendorScoringContext",
+		append([]any{ctx, entityID, scoresFirst}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetVendorScoringContext_Call) Run(run func(ctx context.Context, entityID string, scoresFirst *int64, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetVendorScoringContext_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 *int64
+		if args[2] != nil {
+			arg2 = args[2].(*int64)
+		}
+		var arg3 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 3 {
+			variadicArgs = args[3].([]clientv2.RequestInterceptor)
+		}
+		arg3 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetVendorScoringContext_Call) Return(getVendorScoringContext *graphclient.GetVendorScoringContext, err error) *MockGraphClient_GetVendorScoringContext_Call {
+	_c.Call.Return(getVendorScoringContext, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetVendorScoringContext_Call) RunAndReturn(run func(ctx context.Context, entityID string, scoresFirst *int64, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetVendorScoringContext, error)) *MockGraphClient_GetVendorScoringContext_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // GetVulnerabilities provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) GetVulnerabilities(ctx context.Context, first *int64, last *int64, after *string, before *string, where *graphclient.VulnerabilityWhereInput, orderBy []*graphclient.VulnerabilityOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetVulnerabilities, error) {
 	var tmpRet mock.Arguments
@@ -47796,6 +53691,119 @@ func (_c *MockGraphClient_GetVulnerabilities_Call) RunAndReturn(run func(ctx con
 	return _c
 }
 
+// GetVulnerabilitiesWithRelations provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetVulnerabilitiesWithRelations(ctx context.Context, first *int64, last *int64, after *string, before *string, where *graphclient.VulnerabilityWhereInput, orderBy []*graphclient.VulnerabilityOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetVulnerabilitiesWithRelations, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, first, last, after, before, where, orderBy, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, first, last, after, before, where, orderBy)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetVulnerabilitiesWithRelations")
+	}
+
+	var r0 *graphclient.GetVulnerabilitiesWithRelations
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *string, *string, *graphclient.VulnerabilityWhereInput, []*graphclient.VulnerabilityOrder, ...clientv2.RequestInterceptor) (*graphclient.GetVulnerabilitiesWithRelations, error)); ok {
+		return returnFunc(ctx, first, last, after, before, where, orderBy, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *int64, *int64, *string, *string, *graphclient.VulnerabilityWhereInput, []*graphclient.VulnerabilityOrder, ...clientv2.RequestInterceptor) *graphclient.GetVulnerabilitiesWithRelations); ok {
+		r0 = returnFunc(ctx, first, last, after, before, where, orderBy, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetVulnerabilitiesWithRelations)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, *int64, *int64, *string, *string, *graphclient.VulnerabilityWhereInput, []*graphclient.VulnerabilityOrder, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, first, last, after, before, where, orderBy, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetVulnerabilitiesWithRelations_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetVulnerabilitiesWithRelations'
+type MockGraphClient_GetVulnerabilitiesWithRelations_Call struct {
+	*mock.Call
+}
+
+// GetVulnerabilitiesWithRelations is a helper method to define mock.On call
+//   - ctx context.Context
+//   - first *int64
+//   - last *int64
+//   - after *string
+//   - before *string
+//   - where *graphclient.VulnerabilityWhereInput
+//   - orderBy []*graphclient.VulnerabilityOrder
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetVulnerabilitiesWithRelations(ctx any, first any, last any, after any, before any, where any, orderBy any, interceptors ...any) *MockGraphClient_GetVulnerabilitiesWithRelations_Call {
+	return &MockGraphClient_GetVulnerabilitiesWithRelations_Call{Call: _e.mock.On("GetVulnerabilitiesWithRelations",
+		append([]any{ctx, first, last, after, before, where, orderBy}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetVulnerabilitiesWithRelations_Call) Run(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, where *graphclient.VulnerabilityWhereInput, orderBy []*graphclient.VulnerabilityOrder, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetVulnerabilitiesWithRelations_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 *int64
+		if args[1] != nil {
+			arg1 = args[1].(*int64)
+		}
+		var arg2 *int64
+		if args[2] != nil {
+			arg2 = args[2].(*int64)
+		}
+		var arg3 *string
+		if args[3] != nil {
+			arg3 = args[3].(*string)
+		}
+		var arg4 *string
+		if args[4] != nil {
+			arg4 = args[4].(*string)
+		}
+		var arg5 *graphclient.VulnerabilityWhereInput
+		if args[5] != nil {
+			arg5 = args[5].(*graphclient.VulnerabilityWhereInput)
+		}
+		var arg6 []*graphclient.VulnerabilityOrder
+		if args[6] != nil {
+			arg6 = args[6].([]*graphclient.VulnerabilityOrder)
+		}
+		var arg7 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 7 {
+			variadicArgs = args[7].([]clientv2.RequestInterceptor)
+		}
+		arg7 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4,
+			arg5,
+			arg6,
+			arg7...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetVulnerabilitiesWithRelations_Call) Return(getVulnerabilitiesWithRelations *graphclient.GetVulnerabilitiesWithRelations, err error) *MockGraphClient_GetVulnerabilitiesWithRelations_Call {
+	_c.Call.Return(getVulnerabilitiesWithRelations, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetVulnerabilitiesWithRelations_Call) RunAndReturn(run func(ctx context.Context, first *int64, last *int64, after *string, before *string, where *graphclient.VulnerabilityWhereInput, orderBy []*graphclient.VulnerabilityOrder, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetVulnerabilitiesWithRelations, error)) *MockGraphClient_GetVulnerabilitiesWithRelations_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // GetVulnerabilityByID provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) GetVulnerabilityByID(ctx context.Context, vulnerabilityID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetVulnerabilityByID, error) {
 	var tmpRet mock.Arguments
@@ -47875,6 +53883,95 @@ func (_c *MockGraphClient_GetVulnerabilityByID_Call) Return(getVulnerabilityByID
 }
 
 func (_c *MockGraphClient_GetVulnerabilityByID_Call) RunAndReturn(run func(ctx context.Context, vulnerabilityID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetVulnerabilityByID, error)) *MockGraphClient_GetVulnerabilityByID_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// GetVulnerabilityDetails provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) GetVulnerabilityDetails(ctx context.Context, vulnerabilityID string, first *int64, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetVulnerabilityDetails, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, vulnerabilityID, first, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, vulnerabilityID, first)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetVulnerabilityDetails")
+	}
+
+	var r0 *graphclient.GetVulnerabilityDetails
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, *int64, ...clientv2.RequestInterceptor) (*graphclient.GetVulnerabilityDetails, error)); ok {
+		return returnFunc(ctx, vulnerabilityID, first, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, *int64, ...clientv2.RequestInterceptor) *graphclient.GetVulnerabilityDetails); ok {
+		r0 = returnFunc(ctx, vulnerabilityID, first, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.GetVulnerabilityDetails)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string, *int64, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, vulnerabilityID, first, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_GetVulnerabilityDetails_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetVulnerabilityDetails'
+type MockGraphClient_GetVulnerabilityDetails_Call struct {
+	*mock.Call
+}
+
+// GetVulnerabilityDetails is a helper method to define mock.On call
+//   - ctx context.Context
+//   - vulnerabilityID string
+//   - first *int64
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) GetVulnerabilityDetails(ctx any, vulnerabilityID any, first any, interceptors ...any) *MockGraphClient_GetVulnerabilityDetails_Call {
+	return &MockGraphClient_GetVulnerabilityDetails_Call{Call: _e.mock.On("GetVulnerabilityDetails",
+		append([]any{ctx, vulnerabilityID, first}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_GetVulnerabilityDetails_Call) Run(run func(ctx context.Context, vulnerabilityID string, first *int64, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_GetVulnerabilityDetails_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 *int64
+		if args[2] != nil {
+			arg2 = args[2].(*int64)
+		}
+		var arg3 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 3 {
+			variadicArgs = args[3].([]clientv2.RequestInterceptor)
+		}
+		arg3 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_GetVulnerabilityDetails_Call) Return(getVulnerabilityDetails *graphclient.GetVulnerabilityDetails, err error) *MockGraphClient_GetVulnerabilityDetails_Call {
+	_c.Call.Return(getVulnerabilityDetails, err)
+	return _c
+}
+
+func (_c *MockGraphClient_GetVulnerabilityDetails_Call) RunAndReturn(run func(ctx context.Context, vulnerabilityID string, first *int64, interceptors ...clientv2.RequestInterceptor) (*graphclient.GetVulnerabilityDetails, error)) *MockGraphClient_GetVulnerabilityDetails_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -49310,6 +55407,89 @@ func (_c *MockGraphClient_RejectWorkflowAssignment_Call) RunAndReturn(run func(c
 	return _c
 }
 
+// RemoveUserFromProgram provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) RemoveUserFromProgram(ctx context.Context, deleteProgramMembershipID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.RemoveUserFromProgram, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, deleteProgramMembershipID, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, deleteProgramMembershipID)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for RemoveUserFromProgram")
+	}
+
+	var r0 *graphclient.RemoveUserFromProgram
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...clientv2.RequestInterceptor) (*graphclient.RemoveUserFromProgram, error)); ok {
+		return returnFunc(ctx, deleteProgramMembershipID, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...clientv2.RequestInterceptor) *graphclient.RemoveUserFromProgram); ok {
+		r0 = returnFunc(ctx, deleteProgramMembershipID, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.RemoveUserFromProgram)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, deleteProgramMembershipID, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_RemoveUserFromProgram_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'RemoveUserFromProgram'
+type MockGraphClient_RemoveUserFromProgram_Call struct {
+	*mock.Call
+}
+
+// RemoveUserFromProgram is a helper method to define mock.On call
+//   - ctx context.Context
+//   - deleteProgramMembershipID string
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) RemoveUserFromProgram(ctx any, deleteProgramMembershipID any, interceptors ...any) *MockGraphClient_RemoveUserFromProgram_Call {
+	return &MockGraphClient_RemoveUserFromProgram_Call{Call: _e.mock.On("RemoveUserFromProgram",
+		append([]any{ctx, deleteProgramMembershipID}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_RemoveUserFromProgram_Call) Run(run func(ctx context.Context, deleteProgramMembershipID string, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_RemoveUserFromProgram_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_RemoveUserFromProgram_Call) Return(removeUserFromProgram *graphclient.RemoveUserFromProgram, err error) *MockGraphClient_RemoveUserFromProgram_Call {
+	_c.Call.Return(removeUserFromProgram, err)
+	return _c
+}
+
+func (_c *MockGraphClient_RemoveUserFromProgram_Call) RunAndReturn(run func(ctx context.Context, deleteProgramMembershipID string, interceptors ...clientv2.RequestInterceptor) (*graphclient.RemoveUserFromProgram, error)) *MockGraphClient_RemoveUserFromProgram_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // ResendCampaignIncompleteTargets provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) ResendCampaignIncompleteTargets(ctx context.Context, input graphclient.ResendCampaignIncompleteInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.ResendCampaignIncompleteTargets, error) {
 	var tmpRet mock.Arguments
@@ -49389,6 +55569,89 @@ func (_c *MockGraphClient_ResendCampaignIncompleteTargets_Call) Return(resendCam
 }
 
 func (_c *MockGraphClient_ResendCampaignIncompleteTargets_Call) RunAndReturn(run func(ctx context.Context, input graphclient.ResendCampaignIncompleteInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.ResendCampaignIncompleteTargets, error)) *MockGraphClient_ResendCampaignIncompleteTargets_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// SeedDemoData provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) SeedDemoData(ctx context.Context, input graphclient.SeedDemoDataInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.SeedDemoData, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, input, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, input)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for SeedDemoData")
+	}
+
+	var r0 *graphclient.SeedDemoData
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphclient.SeedDemoDataInput, ...clientv2.RequestInterceptor) (*graphclient.SeedDemoData, error)); ok {
+		return returnFunc(ctx, input, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphclient.SeedDemoDataInput, ...clientv2.RequestInterceptor) *graphclient.SeedDemoData); ok {
+		r0 = returnFunc(ctx, input, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.SeedDemoData)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, graphclient.SeedDemoDataInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, input, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_SeedDemoData_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SeedDemoData'
+type MockGraphClient_SeedDemoData_Call struct {
+	*mock.Call
+}
+
+// SeedDemoData is a helper method to define mock.On call
+//   - ctx context.Context
+//   - input graphclient.SeedDemoDataInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) SeedDemoData(ctx any, input any, interceptors ...any) *MockGraphClient_SeedDemoData_Call {
+	return &MockGraphClient_SeedDemoData_Call{Call: _e.mock.On("SeedDemoData",
+		append([]any{ctx, input}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_SeedDemoData_Call) Run(run func(ctx context.Context, input graphclient.SeedDemoDataInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_SeedDemoData_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 graphclient.SeedDemoDataInput
+		if args[1] != nil {
+			arg1 = args[1].(graphclient.SeedDemoDataInput)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_SeedDemoData_Call) Return(seedDemoData *graphclient.SeedDemoData, err error) *MockGraphClient_SeedDemoData_Call {
+	_c.Call.Return(seedDemoData, err)
+	return _c
+}
+
+func (_c *MockGraphClient_SeedDemoData_Call) RunAndReturn(run func(ctx context.Context, input graphclient.SeedDemoDataInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.SeedDemoData, error)) *MockGraphClient_SeedDemoData_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -49915,6 +56178,95 @@ func (_c *MockGraphClient_UpdateAsset_Call) RunAndReturn(run func(ctx context.Co
 	return _c
 }
 
+// UpdateBulkActionPlan provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) UpdateBulkActionPlan(ctx context.Context, ids []string, input graphclient.UpdateActionPlanInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateBulkActionPlan, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, ids, input, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, ids, input)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for UpdateBulkActionPlan")
+	}
+
+	var r0 *graphclient.UpdateBulkActionPlan
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []string, graphclient.UpdateActionPlanInput, ...clientv2.RequestInterceptor) (*graphclient.UpdateBulkActionPlan, error)); ok {
+		return returnFunc(ctx, ids, input, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []string, graphclient.UpdateActionPlanInput, ...clientv2.RequestInterceptor) *graphclient.UpdateBulkActionPlan); ok {
+		r0 = returnFunc(ctx, ids, input, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.UpdateBulkActionPlan)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, []string, graphclient.UpdateActionPlanInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, ids, input, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_UpdateBulkActionPlan_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'UpdateBulkActionPlan'
+type MockGraphClient_UpdateBulkActionPlan_Call struct {
+	*mock.Call
+}
+
+// UpdateBulkActionPlan is a helper method to define mock.On call
+//   - ctx context.Context
+//   - ids []string
+//   - input graphclient.UpdateActionPlanInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) UpdateBulkActionPlan(ctx any, ids any, input any, interceptors ...any) *MockGraphClient_UpdateBulkActionPlan_Call {
+	return &MockGraphClient_UpdateBulkActionPlan_Call{Call: _e.mock.On("UpdateBulkActionPlan",
+		append([]any{ctx, ids, input}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_UpdateBulkActionPlan_Call) Run(run func(ctx context.Context, ids []string, input graphclient.UpdateActionPlanInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_UpdateBulkActionPlan_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 []string
+		if args[1] != nil {
+			arg1 = args[1].([]string)
+		}
+		var arg2 graphclient.UpdateActionPlanInput
+		if args[2] != nil {
+			arg2 = args[2].(graphclient.UpdateActionPlanInput)
+		}
+		var arg3 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 3 {
+			variadicArgs = args[3].([]clientv2.RequestInterceptor)
+		}
+		arg3 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_UpdateBulkActionPlan_Call) Return(updateBulkActionPlan *graphclient.UpdateBulkActionPlan, err error) *MockGraphClient_UpdateBulkActionPlan_Call {
+	_c.Call.Return(updateBulkActionPlan, err)
+	return _c
+}
+
+func (_c *MockGraphClient_UpdateBulkActionPlan_Call) RunAndReturn(run func(ctx context.Context, ids []string, input graphclient.UpdateActionPlanInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateBulkActionPlan, error)) *MockGraphClient_UpdateBulkActionPlan_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // UpdateBulkCSVCheckResult provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) UpdateBulkCSVCheckResult(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateBulkCSVCheckResult, error) {
 	var tmpRet mock.Arguments
@@ -49994,89 +56346,6 @@ func (_c *MockGraphClient_UpdateBulkCSVCheckResult_Call) Return(updateBulkCSVChe
 }
 
 func (_c *MockGraphClient_UpdateBulkCSVCheckResult_Call) RunAndReturn(run func(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateBulkCSVCheckResult, error)) *MockGraphClient_UpdateBulkCSVCheckResult_Call {
-	_c.Call.Return(run)
-	return _c
-}
-
-// UpdateBulkCSVEmailTemplate provides a mock function for the type MockGraphClient
-func (_mock *MockGraphClient) UpdateBulkCSVEmailTemplate(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateBulkCSVEmailTemplate, error) {
-	var tmpRet mock.Arguments
-	if len(interceptors) > 0 {
-		tmpRet = _mock.Called(ctx, input, interceptors)
-	} else {
-		tmpRet = _mock.Called(ctx, input)
-	}
-	ret := tmpRet
-
-	if len(ret) == 0 {
-		panic("no return value specified for UpdateBulkCSVEmailTemplate")
-	}
-
-	var r0 *graphclient.UpdateBulkCSVEmailTemplate
-	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) (*graphclient.UpdateBulkCSVEmailTemplate, error)); ok {
-		return returnFunc(ctx, input, interceptors...)
-	}
-	if returnFunc, ok := ret.Get(0).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) *graphclient.UpdateBulkCSVEmailTemplate); ok {
-		r0 = returnFunc(ctx, input, interceptors...)
-	} else {
-		if ret.Get(0) != nil {
-			r0 = ret.Get(0).(*graphclient.UpdateBulkCSVEmailTemplate)
-		}
-	}
-	if returnFunc, ok := ret.Get(1).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) error); ok {
-		r1 = returnFunc(ctx, input, interceptors...)
-	} else {
-		r1 = ret.Error(1)
-	}
-	return r0, r1
-}
-
-// MockGraphClient_UpdateBulkCSVEmailTemplate_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'UpdateBulkCSVEmailTemplate'
-type MockGraphClient_UpdateBulkCSVEmailTemplate_Call struct {
-	*mock.Call
-}
-
-// UpdateBulkCSVEmailTemplate is a helper method to define mock.On call
-//   - ctx context.Context
-//   - input graphql.Upload
-//   - interceptors ...clientv2.RequestInterceptor
-func (_e *MockGraphClient_Expecter) UpdateBulkCSVEmailTemplate(ctx any, input any, interceptors ...any) *MockGraphClient_UpdateBulkCSVEmailTemplate_Call {
-	return &MockGraphClient_UpdateBulkCSVEmailTemplate_Call{Call: _e.mock.On("UpdateBulkCSVEmailTemplate",
-		append([]any{ctx, input}, interceptors...)...)}
-}
-
-func (_c *MockGraphClient_UpdateBulkCSVEmailTemplate_Call) Run(run func(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_UpdateBulkCSVEmailTemplate_Call {
-	_c.Call.Run(func(args mock.Arguments) {
-		var arg0 context.Context
-		if args[0] != nil {
-			arg0 = args[0].(context.Context)
-		}
-		var arg1 graphql.Upload
-		if args[1] != nil {
-			arg1 = args[1].(graphql.Upload)
-		}
-		var arg2 []clientv2.RequestInterceptor
-		var variadicArgs []clientv2.RequestInterceptor
-		if len(args) > 2 {
-			variadicArgs = args[2].([]clientv2.RequestInterceptor)
-		}
-		arg2 = variadicArgs
-		run(
-			arg0,
-			arg1,
-			arg2...,
-		)
-	})
-	return _c
-}
-
-func (_c *MockGraphClient_UpdateBulkCSVEmailTemplate_Call) Return(updateBulkCSVEmailTemplate *graphclient.UpdateBulkCSVEmailTemplate, err error) *MockGraphClient_UpdateBulkCSVEmailTemplate_Call {
-	_c.Call.Return(updateBulkCSVEmailTemplate, err)
-	return _c
-}
-
-func (_c *MockGraphClient_UpdateBulkCSVEmailTemplate_Call) RunAndReturn(run func(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateBulkCSVEmailTemplate, error)) *MockGraphClient_UpdateBulkCSVEmailTemplate_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -50247,6 +56516,89 @@ func (_c *MockGraphClient_UpdateBulkCSVNotificationTemplate_Call) RunAndReturn(r
 	return _c
 }
 
+// UpdateBulkCSVSLADefinition provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) UpdateBulkCSVSLADefinition(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateBulkCSVSLADefinition, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, input, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, input)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for UpdateBulkCSVSLADefinition")
+	}
+
+	var r0 *graphclient.UpdateBulkCSVSLADefinition
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) (*graphclient.UpdateBulkCSVSLADefinition, error)); ok {
+		return returnFunc(ctx, input, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) *graphclient.UpdateBulkCSVSLADefinition); ok {
+		r0 = returnFunc(ctx, input, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.UpdateBulkCSVSLADefinition)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, input, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_UpdateBulkCSVSLADefinition_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'UpdateBulkCSVSLADefinition'
+type MockGraphClient_UpdateBulkCSVSLADefinition_Call struct {
+	*mock.Call
+}
+
+// UpdateBulkCSVSLADefinition is a helper method to define mock.On call
+//   - ctx context.Context
+//   - input graphql.Upload
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) UpdateBulkCSVSLADefinition(ctx any, input any, interceptors ...any) *MockGraphClient_UpdateBulkCSVSLADefinition_Call {
+	return &MockGraphClient_UpdateBulkCSVSLADefinition_Call{Call: _e.mock.On("UpdateBulkCSVSLADefinition",
+		append([]any{ctx, input}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_UpdateBulkCSVSLADefinition_Call) Run(run func(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_UpdateBulkCSVSLADefinition_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 graphql.Upload
+		if args[1] != nil {
+			arg1 = args[1].(graphql.Upload)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_UpdateBulkCSVSLADefinition_Call) Return(updateBulkCSVSLADefinition *graphclient.UpdateBulkCSVSLADefinition, err error) *MockGraphClient_UpdateBulkCSVSLADefinition_Call {
+	_c.Call.Return(updateBulkCSVSLADefinition, err)
+	return _c
+}
+
+func (_c *MockGraphClient_UpdateBulkCSVSLADefinition_Call) RunAndReturn(run func(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateBulkCSVSLADefinition, error)) *MockGraphClient_UpdateBulkCSVSLADefinition_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // UpdateBulkCSVSystemDetail provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) UpdateBulkCSVSystemDetail(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateBulkCSVSystemDetail, error) {
 	var tmpRet mock.Arguments
@@ -50326,6 +56678,255 @@ func (_c *MockGraphClient_UpdateBulkCSVSystemDetail_Call) Return(updateBulkCSVSy
 }
 
 func (_c *MockGraphClient_UpdateBulkCSVSystemDetail_Call) RunAndReturn(run func(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateBulkCSVSystemDetail, error)) *MockGraphClient_UpdateBulkCSVSystemDetail_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// UpdateBulkCSVTrustCenterFaq provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) UpdateBulkCSVTrustCenterFaq(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateBulkCSVTrustCenterFaq, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, input, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, input)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for UpdateBulkCSVTrustCenterFaq")
+	}
+
+	var r0 *graphclient.UpdateBulkCSVTrustCenterFaq
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) (*graphclient.UpdateBulkCSVTrustCenterFaq, error)); ok {
+		return returnFunc(ctx, input, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) *graphclient.UpdateBulkCSVTrustCenterFaq); ok {
+		r0 = returnFunc(ctx, input, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.UpdateBulkCSVTrustCenterFaq)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, input, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_UpdateBulkCSVTrustCenterFaq_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'UpdateBulkCSVTrustCenterFaq'
+type MockGraphClient_UpdateBulkCSVTrustCenterFaq_Call struct {
+	*mock.Call
+}
+
+// UpdateBulkCSVTrustCenterFaq is a helper method to define mock.On call
+//   - ctx context.Context
+//   - input graphql.Upload
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) UpdateBulkCSVTrustCenterFaq(ctx any, input any, interceptors ...any) *MockGraphClient_UpdateBulkCSVTrustCenterFaq_Call {
+	return &MockGraphClient_UpdateBulkCSVTrustCenterFaq_Call{Call: _e.mock.On("UpdateBulkCSVTrustCenterFaq",
+		append([]any{ctx, input}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_UpdateBulkCSVTrustCenterFaq_Call) Run(run func(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_UpdateBulkCSVTrustCenterFaq_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 graphql.Upload
+		if args[1] != nil {
+			arg1 = args[1].(graphql.Upload)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_UpdateBulkCSVTrustCenterFaq_Call) Return(updateBulkCSVTrustCenterFaq *graphclient.UpdateBulkCSVTrustCenterFaq, err error) *MockGraphClient_UpdateBulkCSVTrustCenterFaq_Call {
+	_c.Call.Return(updateBulkCSVTrustCenterFaq, err)
+	return _c
+}
+
+func (_c *MockGraphClient_UpdateBulkCSVTrustCenterFaq_Call) RunAndReturn(run func(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateBulkCSVTrustCenterFaq, error)) *MockGraphClient_UpdateBulkCSVTrustCenterFaq_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// UpdateBulkCSVVendorRiskScore provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) UpdateBulkCSVVendorRiskScore(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateBulkCSVVendorRiskScore, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, input, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, input)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for UpdateBulkCSVVendorRiskScore")
+	}
+
+	var r0 *graphclient.UpdateBulkCSVVendorRiskScore
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) (*graphclient.UpdateBulkCSVVendorRiskScore, error)); ok {
+		return returnFunc(ctx, input, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) *graphclient.UpdateBulkCSVVendorRiskScore); ok {
+		r0 = returnFunc(ctx, input, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.UpdateBulkCSVVendorRiskScore)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, input, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_UpdateBulkCSVVendorRiskScore_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'UpdateBulkCSVVendorRiskScore'
+type MockGraphClient_UpdateBulkCSVVendorRiskScore_Call struct {
+	*mock.Call
+}
+
+// UpdateBulkCSVVendorRiskScore is a helper method to define mock.On call
+//   - ctx context.Context
+//   - input graphql.Upload
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) UpdateBulkCSVVendorRiskScore(ctx any, input any, interceptors ...any) *MockGraphClient_UpdateBulkCSVVendorRiskScore_Call {
+	return &MockGraphClient_UpdateBulkCSVVendorRiskScore_Call{Call: _e.mock.On("UpdateBulkCSVVendorRiskScore",
+		append([]any{ctx, input}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_UpdateBulkCSVVendorRiskScore_Call) Run(run func(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_UpdateBulkCSVVendorRiskScore_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 graphql.Upload
+		if args[1] != nil {
+			arg1 = args[1].(graphql.Upload)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_UpdateBulkCSVVendorRiskScore_Call) Return(updateBulkCSVVendorRiskScore *graphclient.UpdateBulkCSVVendorRiskScore, err error) *MockGraphClient_UpdateBulkCSVVendorRiskScore_Call {
+	_c.Call.Return(updateBulkCSVVendorRiskScore, err)
+	return _c
+}
+
+func (_c *MockGraphClient_UpdateBulkCSVVendorRiskScore_Call) RunAndReturn(run func(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateBulkCSVVendorRiskScore, error)) *MockGraphClient_UpdateBulkCSVVendorRiskScore_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// UpdateBulkCSVVendorScoringConfig provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) UpdateBulkCSVVendorScoringConfig(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateBulkCSVVendorScoringConfig, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, input, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, input)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for UpdateBulkCSVVendorScoringConfig")
+	}
+
+	var r0 *graphclient.UpdateBulkCSVVendorScoringConfig
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) (*graphclient.UpdateBulkCSVVendorScoringConfig, error)); ok {
+		return returnFunc(ctx, input, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) *graphclient.UpdateBulkCSVVendorScoringConfig); ok {
+		r0 = returnFunc(ctx, input, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.UpdateBulkCSVVendorScoringConfig)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, graphql.Upload, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, input, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_UpdateBulkCSVVendorScoringConfig_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'UpdateBulkCSVVendorScoringConfig'
+type MockGraphClient_UpdateBulkCSVVendorScoringConfig_Call struct {
+	*mock.Call
+}
+
+// UpdateBulkCSVVendorScoringConfig is a helper method to define mock.On call
+//   - ctx context.Context
+//   - input graphql.Upload
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) UpdateBulkCSVVendorScoringConfig(ctx any, input any, interceptors ...any) *MockGraphClient_UpdateBulkCSVVendorScoringConfig_Call {
+	return &MockGraphClient_UpdateBulkCSVVendorScoringConfig_Call{Call: _e.mock.On("UpdateBulkCSVVendorScoringConfig",
+		append([]any{ctx, input}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_UpdateBulkCSVVendorScoringConfig_Call) Run(run func(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_UpdateBulkCSVVendorScoringConfig_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 graphql.Upload
+		if args[1] != nil {
+			arg1 = args[1].(graphql.Upload)
+		}
+		var arg2 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 2 {
+			variadicArgs = args[2].([]clientv2.RequestInterceptor)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_UpdateBulkCSVVendorScoringConfig_Call) Return(updateBulkCSVVendorScoringConfig *graphclient.UpdateBulkCSVVendorScoringConfig, err error) *MockGraphClient_UpdateBulkCSVVendorScoringConfig_Call {
+	_c.Call.Return(updateBulkCSVVendorScoringConfig, err)
+	return _c
+}
+
+func (_c *MockGraphClient_UpdateBulkCSVVendorScoringConfig_Call) RunAndReturn(run func(ctx context.Context, input graphql.Upload, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateBulkCSVVendorScoringConfig, error)) *MockGraphClient_UpdateBulkCSVVendorScoringConfig_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -50686,6 +57287,95 @@ func (_c *MockGraphClient_UpdateBulkNotificationTemplate_Call) RunAndReturn(run 
 	return _c
 }
 
+// UpdateBulkSLADefinition provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) UpdateBulkSLADefinition(ctx context.Context, ids []string, input graphclient.UpdateSLADefinitionInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateBulkSLADefinition, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, ids, input, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, ids, input)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for UpdateBulkSLADefinition")
+	}
+
+	var r0 *graphclient.UpdateBulkSLADefinition
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []string, graphclient.UpdateSLADefinitionInput, ...clientv2.RequestInterceptor) (*graphclient.UpdateBulkSLADefinition, error)); ok {
+		return returnFunc(ctx, ids, input, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []string, graphclient.UpdateSLADefinitionInput, ...clientv2.RequestInterceptor) *graphclient.UpdateBulkSLADefinition); ok {
+		r0 = returnFunc(ctx, ids, input, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.UpdateBulkSLADefinition)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, []string, graphclient.UpdateSLADefinitionInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, ids, input, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_UpdateBulkSLADefinition_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'UpdateBulkSLADefinition'
+type MockGraphClient_UpdateBulkSLADefinition_Call struct {
+	*mock.Call
+}
+
+// UpdateBulkSLADefinition is a helper method to define mock.On call
+//   - ctx context.Context
+//   - ids []string
+//   - input graphclient.UpdateSLADefinitionInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) UpdateBulkSLADefinition(ctx any, ids any, input any, interceptors ...any) *MockGraphClient_UpdateBulkSLADefinition_Call {
+	return &MockGraphClient_UpdateBulkSLADefinition_Call{Call: _e.mock.On("UpdateBulkSLADefinition",
+		append([]any{ctx, ids, input}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_UpdateBulkSLADefinition_Call) Run(run func(ctx context.Context, ids []string, input graphclient.UpdateSLADefinitionInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_UpdateBulkSLADefinition_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 []string
+		if args[1] != nil {
+			arg1 = args[1].([]string)
+		}
+		var arg2 graphclient.UpdateSLADefinitionInput
+		if args[2] != nil {
+			arg2 = args[2].(graphclient.UpdateSLADefinitionInput)
+		}
+		var arg3 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 3 {
+			variadicArgs = args[3].([]clientv2.RequestInterceptor)
+		}
+		arg3 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_UpdateBulkSLADefinition_Call) Return(updateBulkSLADefinition *graphclient.UpdateBulkSLADefinition, err error) *MockGraphClient_UpdateBulkSLADefinition_Call {
+	_c.Call.Return(updateBulkSLADefinition, err)
+	return _c
+}
+
+func (_c *MockGraphClient_UpdateBulkSLADefinition_Call) RunAndReturn(run func(ctx context.Context, ids []string, input graphclient.UpdateSLADefinitionInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateBulkSLADefinition, error)) *MockGraphClient_UpdateBulkSLADefinition_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // UpdateBulkSubprocessor provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) UpdateBulkSubprocessor(ctx context.Context, ids []string, input graphclient.UpdateSubprocessorInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateBulkSubprocessor, error) {
 	var tmpRet mock.Arguments
@@ -50864,6 +57554,95 @@ func (_c *MockGraphClient_UpdateBulkSystemDetail_Call) RunAndReturn(run func(ctx
 	return _c
 }
 
+// UpdateBulkTrustCenterFaq provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) UpdateBulkTrustCenterFaq(ctx context.Context, ids []string, input graphclient.UpdateTrustCenterFAQInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateBulkTrustCenterFaq, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, ids, input, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, ids, input)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for UpdateBulkTrustCenterFaq")
+	}
+
+	var r0 *graphclient.UpdateBulkTrustCenterFaq
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []string, graphclient.UpdateTrustCenterFAQInput, ...clientv2.RequestInterceptor) (*graphclient.UpdateBulkTrustCenterFaq, error)); ok {
+		return returnFunc(ctx, ids, input, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []string, graphclient.UpdateTrustCenterFAQInput, ...clientv2.RequestInterceptor) *graphclient.UpdateBulkTrustCenterFaq); ok {
+		r0 = returnFunc(ctx, ids, input, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.UpdateBulkTrustCenterFaq)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, []string, graphclient.UpdateTrustCenterFAQInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, ids, input, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_UpdateBulkTrustCenterFaq_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'UpdateBulkTrustCenterFaq'
+type MockGraphClient_UpdateBulkTrustCenterFaq_Call struct {
+	*mock.Call
+}
+
+// UpdateBulkTrustCenterFaq is a helper method to define mock.On call
+//   - ctx context.Context
+//   - ids []string
+//   - input graphclient.UpdateTrustCenterFAQInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) UpdateBulkTrustCenterFaq(ctx any, ids any, input any, interceptors ...any) *MockGraphClient_UpdateBulkTrustCenterFaq_Call {
+	return &MockGraphClient_UpdateBulkTrustCenterFaq_Call{Call: _e.mock.On("UpdateBulkTrustCenterFaq",
+		append([]any{ctx, ids, input}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_UpdateBulkTrustCenterFaq_Call) Run(run func(ctx context.Context, ids []string, input graphclient.UpdateTrustCenterFAQInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_UpdateBulkTrustCenterFaq_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 []string
+		if args[1] != nil {
+			arg1 = args[1].([]string)
+		}
+		var arg2 graphclient.UpdateTrustCenterFAQInput
+		if args[2] != nil {
+			arg2 = args[2].(graphclient.UpdateTrustCenterFAQInput)
+		}
+		var arg3 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 3 {
+			variadicArgs = args[3].([]clientv2.RequestInterceptor)
+		}
+		arg3 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_UpdateBulkTrustCenterFaq_Call) Return(updateBulkTrustCenterFaq *graphclient.UpdateBulkTrustCenterFaq, err error) *MockGraphClient_UpdateBulkTrustCenterFaq_Call {
+	_c.Call.Return(updateBulkTrustCenterFaq, err)
+	return _c
+}
+
+func (_c *MockGraphClient_UpdateBulkTrustCenterFaq_Call) RunAndReturn(run func(ctx context.Context, ids []string, input graphclient.UpdateTrustCenterFAQInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateBulkTrustCenterFaq, error)) *MockGraphClient_UpdateBulkTrustCenterFaq_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // UpdateBulkTrustCenterSubprocessor provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) UpdateBulkTrustCenterSubprocessor(ctx context.Context, ids []string, input graphclient.UpdateTrustCenterSubprocessorInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateBulkTrustCenterSubprocessor, error) {
 	var tmpRet mock.Arguments
@@ -50949,6 +57728,184 @@ func (_c *MockGraphClient_UpdateBulkTrustCenterSubprocessor_Call) Return(updateB
 }
 
 func (_c *MockGraphClient_UpdateBulkTrustCenterSubprocessor_Call) RunAndReturn(run func(ctx context.Context, ids []string, input graphclient.UpdateTrustCenterSubprocessorInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateBulkTrustCenterSubprocessor, error)) *MockGraphClient_UpdateBulkTrustCenterSubprocessor_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// UpdateBulkVendorRiskScore provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) UpdateBulkVendorRiskScore(ctx context.Context, ids []string, input graphclient.UpdateVendorRiskScoreInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateBulkVendorRiskScore, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, ids, input, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, ids, input)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for UpdateBulkVendorRiskScore")
+	}
+
+	var r0 *graphclient.UpdateBulkVendorRiskScore
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []string, graphclient.UpdateVendorRiskScoreInput, ...clientv2.RequestInterceptor) (*graphclient.UpdateBulkVendorRiskScore, error)); ok {
+		return returnFunc(ctx, ids, input, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []string, graphclient.UpdateVendorRiskScoreInput, ...clientv2.RequestInterceptor) *graphclient.UpdateBulkVendorRiskScore); ok {
+		r0 = returnFunc(ctx, ids, input, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.UpdateBulkVendorRiskScore)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, []string, graphclient.UpdateVendorRiskScoreInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, ids, input, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_UpdateBulkVendorRiskScore_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'UpdateBulkVendorRiskScore'
+type MockGraphClient_UpdateBulkVendorRiskScore_Call struct {
+	*mock.Call
+}
+
+// UpdateBulkVendorRiskScore is a helper method to define mock.On call
+//   - ctx context.Context
+//   - ids []string
+//   - input graphclient.UpdateVendorRiskScoreInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) UpdateBulkVendorRiskScore(ctx any, ids any, input any, interceptors ...any) *MockGraphClient_UpdateBulkVendorRiskScore_Call {
+	return &MockGraphClient_UpdateBulkVendorRiskScore_Call{Call: _e.mock.On("UpdateBulkVendorRiskScore",
+		append([]any{ctx, ids, input}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_UpdateBulkVendorRiskScore_Call) Run(run func(ctx context.Context, ids []string, input graphclient.UpdateVendorRiskScoreInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_UpdateBulkVendorRiskScore_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 []string
+		if args[1] != nil {
+			arg1 = args[1].([]string)
+		}
+		var arg2 graphclient.UpdateVendorRiskScoreInput
+		if args[2] != nil {
+			arg2 = args[2].(graphclient.UpdateVendorRiskScoreInput)
+		}
+		var arg3 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 3 {
+			variadicArgs = args[3].([]clientv2.RequestInterceptor)
+		}
+		arg3 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_UpdateBulkVendorRiskScore_Call) Return(updateBulkVendorRiskScore *graphclient.UpdateBulkVendorRiskScore, err error) *MockGraphClient_UpdateBulkVendorRiskScore_Call {
+	_c.Call.Return(updateBulkVendorRiskScore, err)
+	return _c
+}
+
+func (_c *MockGraphClient_UpdateBulkVendorRiskScore_Call) RunAndReturn(run func(ctx context.Context, ids []string, input graphclient.UpdateVendorRiskScoreInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateBulkVendorRiskScore, error)) *MockGraphClient_UpdateBulkVendorRiskScore_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// UpdateBulkVendorScoringConfig provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) UpdateBulkVendorScoringConfig(ctx context.Context, ids []string, input graphclient.UpdateVendorScoringConfigInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateBulkVendorScoringConfig, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, ids, input, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, ids, input)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for UpdateBulkVendorScoringConfig")
+	}
+
+	var r0 *graphclient.UpdateBulkVendorScoringConfig
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []string, graphclient.UpdateVendorScoringConfigInput, ...clientv2.RequestInterceptor) (*graphclient.UpdateBulkVendorScoringConfig, error)); ok {
+		return returnFunc(ctx, ids, input, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []string, graphclient.UpdateVendorScoringConfigInput, ...clientv2.RequestInterceptor) *graphclient.UpdateBulkVendorScoringConfig); ok {
+		r0 = returnFunc(ctx, ids, input, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.UpdateBulkVendorScoringConfig)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, []string, graphclient.UpdateVendorScoringConfigInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, ids, input, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_UpdateBulkVendorScoringConfig_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'UpdateBulkVendorScoringConfig'
+type MockGraphClient_UpdateBulkVendorScoringConfig_Call struct {
+	*mock.Call
+}
+
+// UpdateBulkVendorScoringConfig is a helper method to define mock.On call
+//   - ctx context.Context
+//   - ids []string
+//   - input graphclient.UpdateVendorScoringConfigInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) UpdateBulkVendorScoringConfig(ctx any, ids any, input any, interceptors ...any) *MockGraphClient_UpdateBulkVendorScoringConfig_Call {
+	return &MockGraphClient_UpdateBulkVendorScoringConfig_Call{Call: _e.mock.On("UpdateBulkVendorScoringConfig",
+		append([]any{ctx, ids, input}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_UpdateBulkVendorScoringConfig_Call) Run(run func(ctx context.Context, ids []string, input graphclient.UpdateVendorScoringConfigInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_UpdateBulkVendorScoringConfig_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 []string
+		if args[1] != nil {
+			arg1 = args[1].([]string)
+		}
+		var arg2 graphclient.UpdateVendorScoringConfigInput
+		if args[2] != nil {
+			arg2 = args[2].(graphclient.UpdateVendorScoringConfigInput)
+		}
+		var arg3 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 3 {
+			variadicArgs = args[3].([]clientv2.RequestInterceptor)
+		}
+		arg3 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_UpdateBulkVendorScoringConfig_Call) Return(updateBulkVendorScoringConfig *graphclient.UpdateBulkVendorScoringConfig, err error) *MockGraphClient_UpdateBulkVendorScoringConfig_Call {
+	_c.Call.Return(updateBulkVendorScoringConfig, err)
+	return _c
+}
+
+func (_c *MockGraphClient_UpdateBulkVendorScoringConfig_Call) RunAndReturn(run func(ctx context.Context, ids []string, input graphclient.UpdateVendorScoringConfigInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateBulkVendorScoringConfig, error)) *MockGraphClient_UpdateBulkVendorScoringConfig_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -54365,6 +61322,95 @@ func (_c *MockGraphClient_UpdateOrganization_Call) RunAndReturn(run func(ctx con
 	return _c
 }
 
+// UpdateOrganizationBrandingSetting provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) UpdateOrganizationBrandingSetting(ctx context.Context, updateOrganizationBrandingSettingID string, input graphclient.UpdateOrganizationBrandingSettingInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateOrganizationBrandingSetting, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, updateOrganizationBrandingSettingID, input, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, updateOrganizationBrandingSettingID, input)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for UpdateOrganizationBrandingSetting")
+	}
+
+	var r0 *graphclient.UpdateOrganizationBrandingSetting
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, graphclient.UpdateOrganizationBrandingSettingInput, ...clientv2.RequestInterceptor) (*graphclient.UpdateOrganizationBrandingSetting, error)); ok {
+		return returnFunc(ctx, updateOrganizationBrandingSettingID, input, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, graphclient.UpdateOrganizationBrandingSettingInput, ...clientv2.RequestInterceptor) *graphclient.UpdateOrganizationBrandingSetting); ok {
+		r0 = returnFunc(ctx, updateOrganizationBrandingSettingID, input, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.UpdateOrganizationBrandingSetting)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string, graphclient.UpdateOrganizationBrandingSettingInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, updateOrganizationBrandingSettingID, input, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_UpdateOrganizationBrandingSetting_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'UpdateOrganizationBrandingSetting'
+type MockGraphClient_UpdateOrganizationBrandingSetting_Call struct {
+	*mock.Call
+}
+
+// UpdateOrganizationBrandingSetting is a helper method to define mock.On call
+//   - ctx context.Context
+//   - updateOrganizationBrandingSettingID string
+//   - input graphclient.UpdateOrganizationBrandingSettingInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) UpdateOrganizationBrandingSetting(ctx any, updateOrganizationBrandingSettingID any, input any, interceptors ...any) *MockGraphClient_UpdateOrganizationBrandingSetting_Call {
+	return &MockGraphClient_UpdateOrganizationBrandingSetting_Call{Call: _e.mock.On("UpdateOrganizationBrandingSetting",
+		append([]any{ctx, updateOrganizationBrandingSettingID, input}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_UpdateOrganizationBrandingSetting_Call) Run(run func(ctx context.Context, updateOrganizationBrandingSettingID string, input graphclient.UpdateOrganizationBrandingSettingInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_UpdateOrganizationBrandingSetting_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 graphclient.UpdateOrganizationBrandingSettingInput
+		if args[2] != nil {
+			arg2 = args[2].(graphclient.UpdateOrganizationBrandingSettingInput)
+		}
+		var arg3 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 3 {
+			variadicArgs = args[3].([]clientv2.RequestInterceptor)
+		}
+		arg3 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_UpdateOrganizationBrandingSetting_Call) Return(updateOrganizationBrandingSetting *graphclient.UpdateOrganizationBrandingSetting, err error) *MockGraphClient_UpdateOrganizationBrandingSetting_Call {
+	_c.Call.Return(updateOrganizationBrandingSetting, err)
+	return _c
+}
+
+func (_c *MockGraphClient_UpdateOrganizationBrandingSetting_Call) RunAndReturn(run func(ctx context.Context, updateOrganizationBrandingSettingID string, input graphclient.UpdateOrganizationBrandingSettingInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateOrganizationBrandingSetting, error)) *MockGraphClient_UpdateOrganizationBrandingSetting_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // UpdateOrganizationSetting provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) UpdateOrganizationSetting(ctx context.Context, updateOrganizationSettingID string, input graphclient.UpdateOrganizationSettingInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateOrganizationSetting, error) {
 	var tmpRet mock.Arguments
@@ -55083,6 +62129,95 @@ func (_c *MockGraphClient_UpdateRemediation_Call) RunAndReturn(run func(ctx cont
 	return _c
 }
 
+// UpdateReport provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) UpdateReport(ctx context.Context, updateReportID string, input graphclient.UpdateReportInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateReport, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, updateReportID, input, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, updateReportID, input)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for UpdateReport")
+	}
+
+	var r0 *graphclient.UpdateReport
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, graphclient.UpdateReportInput, ...clientv2.RequestInterceptor) (*graphclient.UpdateReport, error)); ok {
+		return returnFunc(ctx, updateReportID, input, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, graphclient.UpdateReportInput, ...clientv2.RequestInterceptor) *graphclient.UpdateReport); ok {
+		r0 = returnFunc(ctx, updateReportID, input, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.UpdateReport)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string, graphclient.UpdateReportInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, updateReportID, input, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_UpdateReport_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'UpdateReport'
+type MockGraphClient_UpdateReport_Call struct {
+	*mock.Call
+}
+
+// UpdateReport is a helper method to define mock.On call
+//   - ctx context.Context
+//   - updateReportID string
+//   - input graphclient.UpdateReportInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) UpdateReport(ctx any, updateReportID any, input any, interceptors ...any) *MockGraphClient_UpdateReport_Call {
+	return &MockGraphClient_UpdateReport_Call{Call: _e.mock.On("UpdateReport",
+		append([]any{ctx, updateReportID, input}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_UpdateReport_Call) Run(run func(ctx context.Context, updateReportID string, input graphclient.UpdateReportInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_UpdateReport_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 graphclient.UpdateReportInput
+		if args[2] != nil {
+			arg2 = args[2].(graphclient.UpdateReportInput)
+		}
+		var arg3 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 3 {
+			variadicArgs = args[3].([]clientv2.RequestInterceptor)
+		}
+		arg3 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_UpdateReport_Call) Return(updateReport *graphclient.UpdateReport, err error) *MockGraphClient_UpdateReport_Call {
+	_c.Call.Return(updateReport, err)
+	return _c
+}
+
+func (_c *MockGraphClient_UpdateReport_Call) RunAndReturn(run func(ctx context.Context, updateReportID string, input graphclient.UpdateReportInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateReport, error)) *MockGraphClient_UpdateReport_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // UpdateReview provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) UpdateReview(ctx context.Context, updateReviewID string, input graphclient.UpdateReviewInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateReview, error) {
 	var tmpRet mock.Arguments
@@ -55261,6 +62396,95 @@ func (_c *MockGraphClient_UpdateRisk_Call) RunAndReturn(run func(ctx context.Con
 	return _c
 }
 
+// UpdateSLADefinition provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) UpdateSLADefinition(ctx context.Context, updateSLADefinitionID string, input graphclient.UpdateSLADefinitionInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateSLADefinition, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, updateSLADefinitionID, input, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, updateSLADefinitionID, input)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for UpdateSLADefinition")
+	}
+
+	var r0 *graphclient.UpdateSLADefinition
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, graphclient.UpdateSLADefinitionInput, ...clientv2.RequestInterceptor) (*graphclient.UpdateSLADefinition, error)); ok {
+		return returnFunc(ctx, updateSLADefinitionID, input, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, graphclient.UpdateSLADefinitionInput, ...clientv2.RequestInterceptor) *graphclient.UpdateSLADefinition); ok {
+		r0 = returnFunc(ctx, updateSLADefinitionID, input, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.UpdateSLADefinition)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string, graphclient.UpdateSLADefinitionInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, updateSLADefinitionID, input, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_UpdateSLADefinition_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'UpdateSLADefinition'
+type MockGraphClient_UpdateSLADefinition_Call struct {
+	*mock.Call
+}
+
+// UpdateSLADefinition is a helper method to define mock.On call
+//   - ctx context.Context
+//   - updateSLADefinitionID string
+//   - input graphclient.UpdateSLADefinitionInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) UpdateSLADefinition(ctx any, updateSLADefinitionID any, input any, interceptors ...any) *MockGraphClient_UpdateSLADefinition_Call {
+	return &MockGraphClient_UpdateSLADefinition_Call{Call: _e.mock.On("UpdateSLADefinition",
+		append([]any{ctx, updateSLADefinitionID, input}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_UpdateSLADefinition_Call) Run(run func(ctx context.Context, updateSLADefinitionID string, input graphclient.UpdateSLADefinitionInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_UpdateSLADefinition_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 graphclient.UpdateSLADefinitionInput
+		if args[2] != nil {
+			arg2 = args[2].(graphclient.UpdateSLADefinitionInput)
+		}
+		var arg3 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 3 {
+			variadicArgs = args[3].([]clientv2.RequestInterceptor)
+		}
+		arg3 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_UpdateSLADefinition_Call) Return(updateSLADefinition *graphclient.UpdateSLADefinition, err error) *MockGraphClient_UpdateSLADefinition_Call {
+	_c.Call.Return(updateSLADefinition, err)
+	return _c
+}
+
+func (_c *MockGraphClient_UpdateSLADefinition_Call) RunAndReturn(run func(ctx context.Context, updateSLADefinitionID string, input graphclient.UpdateSLADefinitionInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateSLADefinition, error)) *MockGraphClient_UpdateSLADefinition_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // UpdateScan provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) UpdateScan(ctx context.Context, updateScanID string, input graphclient.UpdateScanInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateScan, error) {
 	var tmpRet mock.Arguments
@@ -55346,6 +62570,95 @@ func (_c *MockGraphClient_UpdateScan_Call) Return(updateScan *graphclient.Update
 }
 
 func (_c *MockGraphClient_UpdateScan_Call) RunAndReturn(run func(ctx context.Context, updateScanID string, input graphclient.UpdateScanInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateScan, error)) *MockGraphClient_UpdateScan_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// UpdateShareLink provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) UpdateShareLink(ctx context.Context, updateShareLinkID string, input graphclient.UpdateShareLinkInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateShareLink, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, updateShareLinkID, input, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, updateShareLinkID, input)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for UpdateShareLink")
+	}
+
+	var r0 *graphclient.UpdateShareLink
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, graphclient.UpdateShareLinkInput, ...clientv2.RequestInterceptor) (*graphclient.UpdateShareLink, error)); ok {
+		return returnFunc(ctx, updateShareLinkID, input, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, graphclient.UpdateShareLinkInput, ...clientv2.RequestInterceptor) *graphclient.UpdateShareLink); ok {
+		r0 = returnFunc(ctx, updateShareLinkID, input, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.UpdateShareLink)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string, graphclient.UpdateShareLinkInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, updateShareLinkID, input, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_UpdateShareLink_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'UpdateShareLink'
+type MockGraphClient_UpdateShareLink_Call struct {
+	*mock.Call
+}
+
+// UpdateShareLink is a helper method to define mock.On call
+//   - ctx context.Context
+//   - updateShareLinkID string
+//   - input graphclient.UpdateShareLinkInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) UpdateShareLink(ctx any, updateShareLinkID any, input any, interceptors ...any) *MockGraphClient_UpdateShareLink_Call {
+	return &MockGraphClient_UpdateShareLink_Call{Call: _e.mock.On("UpdateShareLink",
+		append([]any{ctx, updateShareLinkID, input}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_UpdateShareLink_Call) Run(run func(ctx context.Context, updateShareLinkID string, input graphclient.UpdateShareLinkInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_UpdateShareLink_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 graphclient.UpdateShareLinkInput
+		if args[2] != nil {
+			arg2 = args[2].(graphclient.UpdateShareLinkInput)
+		}
+		var arg3 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 3 {
+			variadicArgs = args[3].([]clientv2.RequestInterceptor)
+		}
+		arg3 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_UpdateShareLink_Call) Return(updateShareLink *graphclient.UpdateShareLink, err error) *MockGraphClient_UpdateShareLink_Call {
+	_c.Call.Return(updateShareLink, err)
+	return _c
+}
+
+func (_c *MockGraphClient_UpdateShareLink_Call) RunAndReturn(run func(ctx context.Context, updateShareLinkID string, input graphclient.UpdateShareLinkInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateShareLink, error)) *MockGraphClient_UpdateShareLink_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -56442,6 +63755,196 @@ func (_c *MockGraphClient_UpdateTrustCenterDoc_Call) RunAndReturn(run func(ctx c
 	return _c
 }
 
+// UpdateTrustCenterEntity provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) UpdateTrustCenterEntity(ctx context.Context, updateTrustCenterEntityID string, input graphclient.UpdateTrustCenterEntityInput, logoFile *graphql.Upload, logoFileMetadata *graphclient.FileMetadataInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateTrustCenterEntity, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, updateTrustCenterEntityID, input, logoFile, logoFileMetadata, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, updateTrustCenterEntityID, input, logoFile, logoFileMetadata)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for UpdateTrustCenterEntity")
+	}
+
+	var r0 *graphclient.UpdateTrustCenterEntity
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, graphclient.UpdateTrustCenterEntityInput, *graphql.Upload, *graphclient.FileMetadataInput, ...clientv2.RequestInterceptor) (*graphclient.UpdateTrustCenterEntity, error)); ok {
+		return returnFunc(ctx, updateTrustCenterEntityID, input, logoFile, logoFileMetadata, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, graphclient.UpdateTrustCenterEntityInput, *graphql.Upload, *graphclient.FileMetadataInput, ...clientv2.RequestInterceptor) *graphclient.UpdateTrustCenterEntity); ok {
+		r0 = returnFunc(ctx, updateTrustCenterEntityID, input, logoFile, logoFileMetadata, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.UpdateTrustCenterEntity)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string, graphclient.UpdateTrustCenterEntityInput, *graphql.Upload, *graphclient.FileMetadataInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, updateTrustCenterEntityID, input, logoFile, logoFileMetadata, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_UpdateTrustCenterEntity_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'UpdateTrustCenterEntity'
+type MockGraphClient_UpdateTrustCenterEntity_Call struct {
+	*mock.Call
+}
+
+// UpdateTrustCenterEntity is a helper method to define mock.On call
+//   - ctx context.Context
+//   - updateTrustCenterEntityID string
+//   - input graphclient.UpdateTrustCenterEntityInput
+//   - logoFile *graphql.Upload
+//   - logoFileMetadata *graphclient.FileMetadataInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) UpdateTrustCenterEntity(ctx any, updateTrustCenterEntityID any, input any, logoFile any, logoFileMetadata any, interceptors ...any) *MockGraphClient_UpdateTrustCenterEntity_Call {
+	return &MockGraphClient_UpdateTrustCenterEntity_Call{Call: _e.mock.On("UpdateTrustCenterEntity",
+		append([]any{ctx, updateTrustCenterEntityID, input, logoFile, logoFileMetadata}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_UpdateTrustCenterEntity_Call) Run(run func(ctx context.Context, updateTrustCenterEntityID string, input graphclient.UpdateTrustCenterEntityInput, logoFile *graphql.Upload, logoFileMetadata *graphclient.FileMetadataInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_UpdateTrustCenterEntity_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 graphclient.UpdateTrustCenterEntityInput
+		if args[2] != nil {
+			arg2 = args[2].(graphclient.UpdateTrustCenterEntityInput)
+		}
+		var arg3 *graphql.Upload
+		if args[3] != nil {
+			arg3 = args[3].(*graphql.Upload)
+		}
+		var arg4 *graphclient.FileMetadataInput
+		if args[4] != nil {
+			arg4 = args[4].(*graphclient.FileMetadataInput)
+		}
+		var arg5 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 5 {
+			variadicArgs = args[5].([]clientv2.RequestInterceptor)
+		}
+		arg5 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4,
+			arg5...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_UpdateTrustCenterEntity_Call) Return(updateTrustCenterEntity *graphclient.UpdateTrustCenterEntity, err error) *MockGraphClient_UpdateTrustCenterEntity_Call {
+	_c.Call.Return(updateTrustCenterEntity, err)
+	return _c
+}
+
+func (_c *MockGraphClient_UpdateTrustCenterEntity_Call) RunAndReturn(run func(ctx context.Context, updateTrustCenterEntityID string, input graphclient.UpdateTrustCenterEntityInput, logoFile *graphql.Upload, logoFileMetadata *graphclient.FileMetadataInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateTrustCenterEntity, error)) *MockGraphClient_UpdateTrustCenterEntity_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// UpdateTrustCenterFaq provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) UpdateTrustCenterFaq(ctx context.Context, updateTrustCenterFAQId string, input graphclient.UpdateTrustCenterFAQInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateTrustCenterFaq, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, updateTrustCenterFAQId, input, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, updateTrustCenterFAQId, input)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for UpdateTrustCenterFaq")
+	}
+
+	var r0 *graphclient.UpdateTrustCenterFaq
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, graphclient.UpdateTrustCenterFAQInput, ...clientv2.RequestInterceptor) (*graphclient.UpdateTrustCenterFaq, error)); ok {
+		return returnFunc(ctx, updateTrustCenterFAQId, input, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, graphclient.UpdateTrustCenterFAQInput, ...clientv2.RequestInterceptor) *graphclient.UpdateTrustCenterFaq); ok {
+		r0 = returnFunc(ctx, updateTrustCenterFAQId, input, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.UpdateTrustCenterFaq)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string, graphclient.UpdateTrustCenterFAQInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, updateTrustCenterFAQId, input, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_UpdateTrustCenterFaq_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'UpdateTrustCenterFaq'
+type MockGraphClient_UpdateTrustCenterFaq_Call struct {
+	*mock.Call
+}
+
+// UpdateTrustCenterFaq is a helper method to define mock.On call
+//   - ctx context.Context
+//   - updateTrustCenterFAQId string
+//   - input graphclient.UpdateTrustCenterFAQInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) UpdateTrustCenterFaq(ctx any, updateTrustCenterFAQId any, input any, interceptors ...any) *MockGraphClient_UpdateTrustCenterFaq_Call {
+	return &MockGraphClient_UpdateTrustCenterFaq_Call{Call: _e.mock.On("UpdateTrustCenterFaq",
+		append([]any{ctx, updateTrustCenterFAQId, input}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_UpdateTrustCenterFaq_Call) Run(run func(ctx context.Context, updateTrustCenterFAQId string, input graphclient.UpdateTrustCenterFAQInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_UpdateTrustCenterFaq_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 graphclient.UpdateTrustCenterFAQInput
+		if args[2] != nil {
+			arg2 = args[2].(graphclient.UpdateTrustCenterFAQInput)
+		}
+		var arg3 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 3 {
+			variadicArgs = args[3].([]clientv2.RequestInterceptor)
+		}
+		arg3 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_UpdateTrustCenterFaq_Call) Return(updateTrustCenterFaq *graphclient.UpdateTrustCenterFaq, err error) *MockGraphClient_UpdateTrustCenterFaq_Call {
+	_c.Call.Return(updateTrustCenterFaq, err)
+	return _c
+}
+
+func (_c *MockGraphClient_UpdateTrustCenterFaq_Call) RunAndReturn(run func(ctx context.Context, updateTrustCenterFAQId string, input graphclient.UpdateTrustCenterFAQInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateTrustCenterFaq, error)) *MockGraphClient_UpdateTrustCenterFaq_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // UpdateTrustCenterNDARequest provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) UpdateTrustCenterNDARequest(ctx context.Context, updateTrustCenterNDARequestID string, input graphclient.UpdateTrustCenterNDARequestInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateTrustCenterNDARequest, error) {
 	var tmpRet mock.Arguments
@@ -57000,6 +64503,95 @@ func (_c *MockGraphClient_UpdateUser_Call) RunAndReturn(run func(ctx context.Con
 	return _c
 }
 
+// UpdateUserRoleInProgram provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) UpdateUserRoleInProgram(ctx context.Context, updateProgramMemberID string, input graphclient.UpdateProgramMembershipInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateUserRoleInProgram, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, updateProgramMemberID, input, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, updateProgramMemberID, input)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for UpdateUserRoleInProgram")
+	}
+
+	var r0 *graphclient.UpdateUserRoleInProgram
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, graphclient.UpdateProgramMembershipInput, ...clientv2.RequestInterceptor) (*graphclient.UpdateUserRoleInProgram, error)); ok {
+		return returnFunc(ctx, updateProgramMemberID, input, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, graphclient.UpdateProgramMembershipInput, ...clientv2.RequestInterceptor) *graphclient.UpdateUserRoleInProgram); ok {
+		r0 = returnFunc(ctx, updateProgramMemberID, input, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.UpdateUserRoleInProgram)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string, graphclient.UpdateProgramMembershipInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, updateProgramMemberID, input, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_UpdateUserRoleInProgram_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'UpdateUserRoleInProgram'
+type MockGraphClient_UpdateUserRoleInProgram_Call struct {
+	*mock.Call
+}
+
+// UpdateUserRoleInProgram is a helper method to define mock.On call
+//   - ctx context.Context
+//   - updateProgramMemberID string
+//   - input graphclient.UpdateProgramMembershipInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) UpdateUserRoleInProgram(ctx any, updateProgramMemberID any, input any, interceptors ...any) *MockGraphClient_UpdateUserRoleInProgram_Call {
+	return &MockGraphClient_UpdateUserRoleInProgram_Call{Call: _e.mock.On("UpdateUserRoleInProgram",
+		append([]any{ctx, updateProgramMemberID, input}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_UpdateUserRoleInProgram_Call) Run(run func(ctx context.Context, updateProgramMemberID string, input graphclient.UpdateProgramMembershipInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_UpdateUserRoleInProgram_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 graphclient.UpdateProgramMembershipInput
+		if args[2] != nil {
+			arg2 = args[2].(graphclient.UpdateProgramMembershipInput)
+		}
+		var arg3 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 3 {
+			variadicArgs = args[3].([]clientv2.RequestInterceptor)
+		}
+		arg3 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_UpdateUserRoleInProgram_Call) Return(updateUserRoleInProgram *graphclient.UpdateUserRoleInProgram, err error) *MockGraphClient_UpdateUserRoleInProgram_Call {
+	_c.Call.Return(updateUserRoleInProgram, err)
+	return _c
+}
+
+func (_c *MockGraphClient_UpdateUserRoleInProgram_Call) RunAndReturn(run func(ctx context.Context, updateProgramMemberID string, input graphclient.UpdateProgramMembershipInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateUserRoleInProgram, error)) *MockGraphClient_UpdateUserRoleInProgram_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // UpdateUserSetting provides a mock function for the type MockGraphClient
 func (_mock *MockGraphClient) UpdateUserSetting(ctx context.Context, updateUserSettingID string, input graphclient.UpdateUserSettingInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateUserSetting, error) {
 	var tmpRet mock.Arguments
@@ -57085,6 +64677,184 @@ func (_c *MockGraphClient_UpdateUserSetting_Call) Return(updateUserSetting *grap
 }
 
 func (_c *MockGraphClient_UpdateUserSetting_Call) RunAndReturn(run func(ctx context.Context, updateUserSettingID string, input graphclient.UpdateUserSettingInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateUserSetting, error)) *MockGraphClient_UpdateUserSetting_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// UpdateVendorRiskScore provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) UpdateVendorRiskScore(ctx context.Context, updateVendorRiskScoreID string, input graphclient.UpdateVendorRiskScoreInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateVendorRiskScore, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, updateVendorRiskScoreID, input, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, updateVendorRiskScoreID, input)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for UpdateVendorRiskScore")
+	}
+
+	var r0 *graphclient.UpdateVendorRiskScore
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, graphclient.UpdateVendorRiskScoreInput, ...clientv2.RequestInterceptor) (*graphclient.UpdateVendorRiskScore, error)); ok {
+		return returnFunc(ctx, updateVendorRiskScoreID, input, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, graphclient.UpdateVendorRiskScoreInput, ...clientv2.RequestInterceptor) *graphclient.UpdateVendorRiskScore); ok {
+		r0 = returnFunc(ctx, updateVendorRiskScoreID, input, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.UpdateVendorRiskScore)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string, graphclient.UpdateVendorRiskScoreInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, updateVendorRiskScoreID, input, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_UpdateVendorRiskScore_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'UpdateVendorRiskScore'
+type MockGraphClient_UpdateVendorRiskScore_Call struct {
+	*mock.Call
+}
+
+// UpdateVendorRiskScore is a helper method to define mock.On call
+//   - ctx context.Context
+//   - updateVendorRiskScoreID string
+//   - input graphclient.UpdateVendorRiskScoreInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) UpdateVendorRiskScore(ctx any, updateVendorRiskScoreID any, input any, interceptors ...any) *MockGraphClient_UpdateVendorRiskScore_Call {
+	return &MockGraphClient_UpdateVendorRiskScore_Call{Call: _e.mock.On("UpdateVendorRiskScore",
+		append([]any{ctx, updateVendorRiskScoreID, input}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_UpdateVendorRiskScore_Call) Run(run func(ctx context.Context, updateVendorRiskScoreID string, input graphclient.UpdateVendorRiskScoreInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_UpdateVendorRiskScore_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 graphclient.UpdateVendorRiskScoreInput
+		if args[2] != nil {
+			arg2 = args[2].(graphclient.UpdateVendorRiskScoreInput)
+		}
+		var arg3 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 3 {
+			variadicArgs = args[3].([]clientv2.RequestInterceptor)
+		}
+		arg3 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_UpdateVendorRiskScore_Call) Return(updateVendorRiskScore *graphclient.UpdateVendorRiskScore, err error) *MockGraphClient_UpdateVendorRiskScore_Call {
+	_c.Call.Return(updateVendorRiskScore, err)
+	return _c
+}
+
+func (_c *MockGraphClient_UpdateVendorRiskScore_Call) RunAndReturn(run func(ctx context.Context, updateVendorRiskScoreID string, input graphclient.UpdateVendorRiskScoreInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateVendorRiskScore, error)) *MockGraphClient_UpdateVendorRiskScore_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// UpdateVendorScoringConfig provides a mock function for the type MockGraphClient
+func (_mock *MockGraphClient) UpdateVendorScoringConfig(ctx context.Context, updateVendorScoringConfigID string, input graphclient.UpdateVendorScoringConfigInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateVendorScoringConfig, error) {
+	var tmpRet mock.Arguments
+	if len(interceptors) > 0 {
+		tmpRet = _mock.Called(ctx, updateVendorScoringConfigID, input, interceptors)
+	} else {
+		tmpRet = _mock.Called(ctx, updateVendorScoringConfigID, input)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for UpdateVendorScoringConfig")
+	}
+
+	var r0 *graphclient.UpdateVendorScoringConfig
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, graphclient.UpdateVendorScoringConfigInput, ...clientv2.RequestInterceptor) (*graphclient.UpdateVendorScoringConfig, error)); ok {
+		return returnFunc(ctx, updateVendorScoringConfigID, input, interceptors...)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, graphclient.UpdateVendorScoringConfigInput, ...clientv2.RequestInterceptor) *graphclient.UpdateVendorScoringConfig); ok {
+		r0 = returnFunc(ctx, updateVendorScoringConfigID, input, interceptors...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*graphclient.UpdateVendorScoringConfig)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string, graphclient.UpdateVendorScoringConfigInput, ...clientv2.RequestInterceptor) error); ok {
+		r1 = returnFunc(ctx, updateVendorScoringConfigID, input, interceptors...)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockGraphClient_UpdateVendorScoringConfig_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'UpdateVendorScoringConfig'
+type MockGraphClient_UpdateVendorScoringConfig_Call struct {
+	*mock.Call
+}
+
+// UpdateVendorScoringConfig is a helper method to define mock.On call
+//   - ctx context.Context
+//   - updateVendorScoringConfigID string
+//   - input graphclient.UpdateVendorScoringConfigInput
+//   - interceptors ...clientv2.RequestInterceptor
+func (_e *MockGraphClient_Expecter) UpdateVendorScoringConfig(ctx any, updateVendorScoringConfigID any, input any, interceptors ...any) *MockGraphClient_UpdateVendorScoringConfig_Call {
+	return &MockGraphClient_UpdateVendorScoringConfig_Call{Call: _e.mock.On("UpdateVendorScoringConfig",
+		append([]any{ctx, updateVendorScoringConfigID, input}, interceptors...)...)}
+}
+
+func (_c *MockGraphClient_UpdateVendorScoringConfig_Call) Run(run func(ctx context.Context, updateVendorScoringConfigID string, input graphclient.UpdateVendorScoringConfigInput, interceptors ...clientv2.RequestInterceptor)) *MockGraphClient_UpdateVendorScoringConfig_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 graphclient.UpdateVendorScoringConfigInput
+		if args[2] != nil {
+			arg2 = args[2].(graphclient.UpdateVendorScoringConfigInput)
+		}
+		var arg3 []clientv2.RequestInterceptor
+		var variadicArgs []clientv2.RequestInterceptor
+		if len(args) > 3 {
+			variadicArgs = args[3].([]clientv2.RequestInterceptor)
+		}
+		arg3 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockGraphClient_UpdateVendorScoringConfig_Call) Return(updateVendorScoringConfig *graphclient.UpdateVendorScoringConfig, err error) *MockGraphClient_UpdateVendorScoringConfig_Call {
+	_c.Call.Return(updateVendorScoringConfig, err)
+	return _c
+}
+
+func (_c *MockGraphClient_UpdateVendorScoringConfig_Call) RunAndReturn(run func(ctx context.Context, updateVendorScoringConfigID string, input graphclient.UpdateVendorScoringConfigInput, interceptors ...clientv2.RequestInterceptor) (*graphclient.UpdateVendorScoringConfig, error)) *MockGraphClient_UpdateVendorScoringConfig_Call {
 	_c.Call.Return(run)
 	return _c
 }

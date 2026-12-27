@@ -24,20 +24,6 @@ river:
                 pirschclientsecret: ""
                 pirschteamid: ""
                 pirschthemeid: ""
-        createpreviewdomainacmeworker:
-            config:
-                cloudflareapikey: ""
-                enabled: false
-                maxsnoozes: 0
-                openlaneapihost: ""
-                openlaneapitoken: ""
-                snoozeduration: 0
-        createpreviewdomainworker:
-            config:
-                cloudflareapikey: ""
-                enabled: false
-                openlaneapihost: ""
-                openlaneapitoken: ""
         deletecustomdomainworker:
             config:
                 cloudflareapikey: ""
@@ -54,12 +40,6 @@ river:
                 pirschclientsecret: ""
                 pirschteamid: ""
                 pirschthemeid: ""
-        deletepreviewdomainworker:
-            config:
-                cloudflareapikey: ""
-                enabled: false
-                openlaneapihost: ""
-                openlaneapitoken: ""
         emailconfig:
             companyaddress: ""
             companyname: ""
@@ -100,14 +80,6 @@ river:
                 openlaneapihost: ""
                 openlaneapitoken: ""
                 validateinterval: 0
-        validatepreviewdomainworker:
-            config:
-                cloudflareapikey: ""
-                enabled: false
-                maxsnoozes: 0
-                openlaneapihost: ""
-                openlaneapitoken: ""
-                snoozeduration: 0
         watermarkdocworker:
             config:
                 enabled: false
