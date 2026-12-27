@@ -39,8 +39,8 @@ require (
 	github.com/theopenlane/utils v0.7.6
 	github.com/yuin/goldmark v1.8.8
 	go.opentelemetry.io/otel v1.48.0
-	go.opentelemetry.io/otel/exporters/prometheus v0.69.0
-	go.opentelemetry.io/otel/sdk/metric v1.47.0
+	go.opentelemetry.io/otel/exporters/prometheus v0.70.0
+	go.opentelemetry.io/otel/sdk/metric v1.48.0
 )
 
 require (
