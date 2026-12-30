@@ -5,7 +5,7 @@ go 1.27.5
 require (
 	github.com/riverqueue/river v0.51.3
 	github.com/rs/zerolog v1.35.1
-	github.com/theopenlane/core/common v1.2.7
+	github.com/theopenlane/core/common v1.2.8
 	github.com/theopenlane/corejobs v0.4.1
 	github.com/theopenlane/riverboat v0.14.8
 )
