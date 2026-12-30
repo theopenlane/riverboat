@@ -29,9 +29,9 @@ require (
 	github.com/spf13/cobra v1.10.2
 	github.com/stoewer/go-strcase v1.4.0
 	github.com/stretchr/testify v1.12.1
-	github.com/theopenlane/core/common v1.2.7
+	github.com/theopenlane/core/common v1.2.8
 	github.com/theopenlane/emailtemplates v0.3.7
-	github.com/theopenlane/go-client v0.18.3
+	github.com/theopenlane/go-client v0.18.5
 	github.com/theopenlane/httpsling v0.3.0
 	github.com/theopenlane/iam v0.43.7
 	github.com/theopenlane/newman v0.7.0
