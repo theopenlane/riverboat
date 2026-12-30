@@ -5,9 +5,9 @@ go 1.27.5
 require (
 	github.com/riverqueue/river v0.51.3
 	github.com/rs/zerolog v1.35.1
-	github.com/theopenlane/core/common v1.2.7
-	github.com/theopenlane/corejobs v0.4.1
-	github.com/theopenlane/riverboat v0.14.8
+	github.com/theopenlane/core/common v1.2.8
+	github.com/theopenlane/corejobs v0.4.2
+	github.com/theopenlane/riverboat v0.15.0
 )
 
 require (
@@ -22,10 +22,10 @@ require (
 	github.com/gertd/go-pluralize v0.2.1 // indirect
 	github.com/go-logr/logr v1.4.4 // indirect
 	github.com/go-logr/stdr v1.2.2 // indirect
-	github.com/go-viper/mapstructure/v2 v2.5.0 // indirect
+	github.com/go-viper/mapstructure/v2 v2.6.0 // indirect
 	github.com/go-webauthn/webauthn v0.18.2 // indirect
 	github.com/go-webauthn/x v0.3.1 // indirect
-	github.com/gocarina/gocsv v0.0.0-20261012193826-401c25af6907 // indirect
+	github.com/gocarina/gocsv v0.0.0-20261129215959-9e826906d645 // indirect
 	github.com/golang-jwt/jwt/v5 v5.4.0 // indirect
 	github.com/google/go-querystring v1.2.0 // indirect
 	github.com/google/go-tpm v0.9.8 // indirect
@@ -36,8 +36,8 @@ require (
 	github.com/hhrutter/tiff v1.0.8 // indirect
 	github.com/jackc/pgpassfile v1.0.0 // indirect
 	github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761 // indirect
-	github.com/jackc/pgx/v5 v5.13.0 // indirect
-	github.com/jackc/puddle/v2 v2.2.3 // indirect
+	github.com/jackc/pgx/v5 v5.14.1 // indirect
+	github.com/jackc/puddle/v2 v2.2.4 // indirect
 	github.com/labstack/echo/v5 v5.4.7 // indirect
 	github.com/labstack/gommon v0.5.0 // indirect
 	github.com/mattn/go-colorable v0.1.16 // indirect
@@ -49,7 +49,7 @@ require (
 	github.com/philhofer/fwd v1.2.1 // indirect
 	github.com/pkg/errors v0.9.1 // indirect
 	github.com/redis/go-redis/v9 v9.24.1 // indirect
-	github.com/resend/resend-go/v3 v3.17.0 // indirect
+	github.com/resend/resend-go/v4 v4.16.1 // indirect
 	github.com/riverqueue/river/riverdriver v0.51.3 // indirect
 	github.com/riverqueue/river/riverdriver/riverpgxv5 v0.51.3 // indirect
 	github.com/riverqueue/river/rivershared v0.51.3 // indirect
@@ -61,11 +61,11 @@ require (
 	github.com/stoewer/go-strcase v1.4.0 // indirect
 	github.com/theopenlane/echox v0.4.1 // indirect
 	github.com/theopenlane/emailtemplates v0.3.7 // indirect
-	github.com/theopenlane/go-client v0.18.3 // indirect
+	github.com/theopenlane/go-client v0.18.5 // indirect
 	github.com/theopenlane/httpsling v0.3.0 // indirect
-	github.com/theopenlane/iam v0.43.3 // indirect
+	github.com/theopenlane/iam v0.43.7 // indirect
 	github.com/theopenlane/logx v0.1.1 // indirect
-	github.com/theopenlane/newman v0.5.0 // indirect
+	github.com/theopenlane/newman v0.7.0 // indirect
 	github.com/theopenlane/utils v0.7.6 // indirect
 	github.com/tidwall/gjson v1.20.7 // indirect
 	github.com/tidwall/match v1.2.0 // indirect
@@ -74,10 +74,10 @@ require (
 	github.com/tinylib/msgp v1.6.5 // indirect
 	github.com/valyala/bytebufferpool v1.0.0 // indirect
 	github.com/valyala/fasttemplate v1.2.2 // indirect
-	github.com/vektah/gqlparser/v2 v2.5.64 // indirect
+	github.com/vektah/gqlparser/v2 v2.5.67 // indirect
 	github.com/x448/float16 v0.8.4 // indirect
 	github.com/xdg-go/stringprep v1.0.4 // indirect
-	github.com/yuin/goldmark v1.8.6 // indirect
+	github.com/yuin/goldmark v1.8.8 // indirect
 	go.opentelemetry.io/auto/sdk v1.2.2 // indirect
 	go.opentelemetry.io/otel v1.48.0 // indirect
 	go.opentelemetry.io/otel/log v1.48.0 // indirect
@@ -85,7 +85,7 @@ require (
 	go.opentelemetry.io/otel/trace v1.48.0 // indirect
 	go.uber.org/atomic v1.12.0 // indirect
 	go.yaml.in/yaml/v3 v3.0.6 // indirect
-	golang.org/x/crypto v0.61.0 // indirect
+	golang.org/x/crypto v0.62.0 // indirect
 	golang.org/x/image v0.48.0 // indirect
 	golang.org/x/net v0.65.0 // indirect
 	golang.org/x/oauth2 v0.38.0 // indirect
